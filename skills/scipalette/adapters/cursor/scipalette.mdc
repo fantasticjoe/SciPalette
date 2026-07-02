@@ -1,0 +1,30 @@
+---
+description: Scientific color palettes for plotting/visualization code. Use when writing or editing matplotlib, seaborn, plotly, ggplot2, D3, or Vega code, or choosing colors for charts, heatmaps, UMAP, or categorical groups — to pick a curated, colorblind-aware palette instead of inventing hex codes or using rainbow/jet.
+globs:
+alwaysApply: false
+---
+
+# SciPalette — scientific color palettes
+
+When choosing colors in code, query the bundled SciPalette library (800+ curated,
+colorblind-aware palettes) instead of inventing hex codes. Run its standard-library
+CLI in a terminal and paste the result.
+
+Set the path once to wherever you copied `skills/scipalette`:
+
+```bash
+SCIPALETTE_CLI="/ABS/PATH/skills/scipalette/scripts/palette.py"
+```
+
+- Best starting point: `python3 "$SCIPALETTE_CLI" recommend --plot umap --n 8 --colorblind-safe`
+- Get code: `python3 "$SCIPALETTE_CLI" get "Okabe-Ito" --format python` (or `r`, `css`, `hex`)
+- Browse: `python3 "$SCIPALETTE_CLI" list --category diverging --colorblind-safe`
+- Match a color: `python3 "$SCIPALETTE_CLI" search-color "#4E79A7"`
+- Resample a ramp: `python3 "$SCIPALETTE_CLI" resample "Viridis Heatmap" 7 --format python`
+
+Match the palette category to the data (`categorical` for groups, `sequential`
+for ordered, `diverging` for signed values) and prefer `--colorblind-safe` for
+publication figures.
+
+> Prefer structured tools? This repo also ships an MCP server
+> (`skills/scipalette/adapters/mcp`) you can add to `.cursor/mcp.json`.

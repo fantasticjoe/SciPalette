@@ -43,9 +43,10 @@ const usageExamples = [
         </div>
         <div class="max-w-2xl space-y-5 text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
           <p>
-            <span class="font-semibold text-[#212c33]">scipalette</span> is a Claude Code skill. When an AI agent writes
+            <span class="font-semibold text-[#212c33]">scipalette</span> is an agent skill. When an AI agent writes
             your plotting code, it can query the full 800-palette library and drop in paste-ready colors — instead of
-            inventing hex codes or defaulting to a rainbow.
+            inventing hex codes or defaulting to a rainbow. It ships as a Claude Code plugin and adapts to Cursor,
+            Copilot, Codex, and any MCP client.
           </p>
           <p class="text-[1.08rem] leading-7 text-[rgb(33_44_51_/_0.64)]">
             It runs locally from a single standard-library Python script — no dependencies, no network — and returns
@@ -107,13 +108,46 @@ const usageExamples = [
       </div>
     </section>
 
+    <section class="sp-reveal py-14 border-b border-[#dadcd6]">
+      <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+        <div class="lg:sticky lg:top-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Works with your agent</p>
+          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Not just Claude Code.</h2>
+          <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+            The engine is one small script. Adapters wire it into other agent ecosystems — pick what you use.
+            See <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/skills/scipalette/adapters`} rel="noopener noreferrer" target="_blank">skills/scipalette/adapters</a>.
+          </p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
+            <p class="text-sm font-bold text-[#212c33]">MCP clients</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Cursor, Cline, Windsurf, Zed, Continue, Claude Code — add the bundled MCP server to the client's config.</p>
+          </div>
+          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
+            <p class="text-sm font-bold text-[#212c33]">Claude Code</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Plugin marketplace or skill folder (above).</p>
+          </div>
+          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
+            <p class="text-sm font-bold text-[#212c33]">Cursor &amp; GitHub Copilot</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Drop-in rule (<span class="font-mono">.mdc</span>) or Copilot <span class="font-mono">.instructions.md</span>.</p>
+          </div>
+          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
+            <p class="text-sm font-bold text-[#212c33]">Codex CLI, Aider, Gemini CLI</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Append the generic <span class="font-mono">AGENTS.md</span> snippet to your project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sp-reveal pb-16">
       <div class="border border-[#dadcd6] bg-[rgb(238_233_219_/_0.5)] p-8">
         <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Also available</p>
         <p class="mt-3 max-w-3xl text-[1.05rem] leading-8 text-[rgb(33_44_51_/_0.72)]">
-          Prefer to call it from your own code? The same palettes ship as a Python package under
-          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/python`} rel="noopener noreferrer" target="_blank">packages/python</a>
-          with native matplotlib helpers. Every palette on this site is browsable, filterable, and exportable from the
+          Prefer to call it from your own code? The same palettes ship as a
+          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/python`} rel="noopener noreferrer" target="_blank">Python package</a>
+          (with native matplotlib helpers) and an
+          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/r`} rel="noopener noreferrer" target="_blank">R package</a>
+          (with ggplot2 scales). Every palette on this site is browsable, filterable, and exportable from the
           <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.basePath}/palettes/`}>palette library</a>.
         </p>
       </div>

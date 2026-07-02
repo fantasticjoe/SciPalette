@@ -38,6 +38,14 @@ Verify:
 python3 ~/.claude/skills/scipalette/scripts/palette.py recommend --plot umap --n 10 --colorblind-safe
 ```
 
+### Other agents (Cursor, Copilot, Codex, MCP, …)
+
+The `palette.py` engine is agent-agnostic. [`adapters/`](./adapters) wires it into
+other ecosystems — an **MCP server** (Cursor, Cline, Windsurf, Zed, Continue,
+Claude Code), a generic **AGENTS.md** snippet (Codex CLI, Aider, Gemini CLI), a
+**Cursor** rule, and **GitHub Copilot** instructions. See
+[adapters/README.md](./adapters/README.md).
+
 ## Usage
 
 See `SKILL.md` for the full command reference. Quick examples:
