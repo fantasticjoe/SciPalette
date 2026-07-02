@@ -62,6 +62,22 @@ scipalette.resample("Viridis Heatmap", 12)     # resample the ramp to 12 colors
 scipalette.register_cmaps()                     # register as matplotlib colormaps (sci:<name>)
 ```
 
+## Use in code (R package)
+
+[`packages/r`](./packages/r) is an R package, `scipalette`, exposing every palette to R plots with built-in `ggplot2` scales (**not yet on CRAN** — install from source):
+
+```r
+remotes::install_github("fantasticjoe/SciPalette", subdir = "packages/r")
+```
+
+```r
+library(scipalette)
+sp_colors("Okabe-Ito")                 # c("#E69F00", ...)
+sp_resample("Viridis Heatmap", 12)     # resample the ramp to 12 colors (OKLab)
+ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg, colour = factor(cyl))) +
+  ggplot2::geom_point() + scale_colour_scipalette("Okabe-Ito")
+```
+
 ## Use with an AI agent (Claude Code skill)
 
 [`skills/scipalette`](./skills/scipalette) is a Claude Code skill: while an agent writes plotting code, it queries the 800+ palettes and returns paste-ready matplotlib/ggplot2/hex output. This repository is also a plugin marketplace, so it installs in one command:

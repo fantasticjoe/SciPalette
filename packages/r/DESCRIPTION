@@ -1,0 +1,21 @@
+Package: scipalette
+Type: Package
+Title: Publication-Ready Scientific Color Palettes
+Version: 0.1.0
+Authors@R: person("Zhouyue", "Zhu", role = c("aut", "cre"), email = "joe.zyzhu@gmail.com")
+Author: Zhouyue Zhu [aut, cre]
+Maintainer: Zhouyue Zhu <joe.zyzhu@gmail.com>
+Description: A curated library of 800+ scientific color palettes for figures and
+    data visualization, with colorblind-aware selection, perceptual (OKLab)
+    resampling, and optional 'ggplot2' scales. Palettes are bundled and queryable
+    offline by category, color count, colorblind-safety, or name. Companion to
+    the SciPalette web library and Python package.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports:
+    jsonlite
+Suggests:
+    ggplot2
+URL: https://scipalette.fantasticjoe.com, https://github.com/fantasticjoe/SciPalette
+BugReports: https://github.com/fantasticjoe/SciPalette/issues
+NeedsCompilation: no

@@ -62,6 +62,22 @@ scipalette.resample("Viridis Heatmap", 12)     # 沿渐变重采样为 12 色
 scipalette.register_cmaps()                     # 注册为 matplotlib colormap（sci:<name>）
 ```
 
+## 在代码中使用（R 包）
+
+仓库内 [`packages/r`](./packages/r) 提供 R 包 `scipalette`，把全部配色供 R 绘图直接调用，并内置 `ggplot2` 比例尺（**尚未发布到 CRAN**，从源码安装）：
+
+```r
+remotes::install_github("fantasticjoe/SciPalette", subdir = "packages/r")
+```
+
+```r
+library(scipalette)
+sp_colors("Okabe-Ito")                 # c("#E69F00", ...)
+sp_resample("Viridis Heatmap", 12)     # 沿渐变重采样为 12 色（OKLab 插值）
+ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg, colour = factor(cyl))) +
+  ggplot2::geom_point() + scale_colour_scipalette("Okabe-Ito")
+```
+
 ## 在 AI agent 中使用（Claude Code Skill）
 
 [`skills/scipalette`](./skills/scipalette) 是一个 Claude Code 技能：用 agent 写绘图代码时，它能查询 800+ 配色并直接给出可粘贴的 matplotlib/ggplot2/hex 代码。本仓库同时是一个插件市场，一条命令即可安装：
