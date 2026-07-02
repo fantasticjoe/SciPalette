@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6.0.2
 
@@ -44,5 +45,16 @@ jobs:
         with:
           path: ./dist
 
+      # GitHub Pages deployment flakes intermittently ("try again later").
+      # Attempt once; on transient failure, wait and retry a second time.
       - id: deploy
+        uses: actions/deploy-pages@v5.0.0
+        continue-on-error: true
+
+      - name: Wait before retrying Pages deployment
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5.0.0
