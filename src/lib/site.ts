@@ -8,5 +8,6 @@ export const siteConfig = {
     { id: "art2pal", label: "Art2Pal", href: "/art2pal/" },
     { id: "contribute", label: "Contribute", href: "/contribute/" },
     { id: "about", label: "About", href: "/about/" },
+    { id: "credits", label: "Credits", href: "/credits/" },
   ],
 } as const;
