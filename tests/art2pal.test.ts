@@ -36,8 +36,9 @@ import {
   normalizePaletteColor,
 } from "../src/lib/palette-deduplication";
 import { auditPalettes } from "../src/lib/palette-audit";
-import { filterPalettes, getPaletteSimilarityScore, getSimilarityRepresentativeIds } from "../src/lib/palette-utils";
+import { filterPalettes, getPaletteSimilarityScore, getSimilarityRepresentativeIds, searchPalettesByColor } from "../src/lib/palette-utils";
 import { getPaletteSourceGroup, sourceFilterOptions } from "../src/lib/attribution";
+import { resamplePalette } from "../src/lib/palette-resample";
 import { extractCandidateColors } from "../src/lib/art2pal/palette/extractCandidateColors";
 import {
   getResizeDimensions,
@@ -585,6 +586,40 @@ test("near-duplicate collapsing keeps a stable subset of real palette ids", () =
   for (const id of reps) {
     assert.ok(ids.has(id));
   }
+});
+
+test("resamplePalette returns exactly n valid colors and preserves endpoints", () => {
+  const ramp = ["#053061", "#4393C3", "#F7F7F7", "#D6604D", "#67001F"];
+  const hex = /^#[0-9A-F]{6}$/;
+  const channels = (color: string) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  const closeHex = (a: string, b: string) =>
+    channels(a).every((value, index) => Math.abs(value - channels(b)[index]) <= 2);
+
+  for (const n of [1, 2, 3, 7, 12, 20]) {
+    const out = resamplePalette(ramp, n);
+    assert.strictEqual(out.length, n);
+    assert.ok(out.every((color) => hex.test(color)));
+  }
+
+  const five = resamplePalette(ramp, 5);
+  assert.ok(closeHex(five[0], ramp[0]), "first stop preserved");
+  assert.ok(closeHex(five[five.length - 1], ramp[ramp.length - 1]), "last stop preserved");
+  assert.deepStrictEqual(resamplePalette([], 5), []);
+});
+
+test("searchPalettesByColor ranks palettes containing a near color and ignores bad input", () => {
+  const all = filterPalettes("", "all", "all", false, "all", "all");
+
+  // Exact color from a known palette must match and rank that palette highly.
+  const target = all.find((palette) => palette.colors.includes("#4E79A7"));
+  assert.ok(target);
+  const matches = searchPalettesByColor(all, "#4E79A7");
+  assert.ok(matches.length > 0);
+  assert.ok(matches.length < all.length);
+  assert.ok(matches.some((palette) => palette.id === target!.id));
+
+  // Invalid hex is a no-op that returns the input list unchanged.
+  assert.strictEqual(searchPalettesByColor(all, "not-a-color"), all);
 });
 
 test("compares palettes by overlap, use cases, and grayscale contrast", () => {

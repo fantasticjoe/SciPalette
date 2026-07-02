@@ -17,6 +17,8 @@ interface PaletteFiltersProps {
   onSourceChange: (source: string) => void;
   hideSimilar: boolean;
   onHideSimilarChange: (value: boolean) => void;
+  colorQuery: string;
+  onColorQueryChange: (value: string) => void;
   hasActiveFilters: boolean;
   onReset: () => void;
 }
@@ -36,9 +38,12 @@ export function PaletteFilters({
   onSourceChange,
   hideSimilar,
   onHideSimilarChange,
+  colorQuery,
+  onColorQueryChange,
   hasActiveFilters,
   onReset,
 }: PaletteFiltersProps) {
+  const colorPickerValue = /^#[0-9a-fA-F]{6}$/.test(colorQuery) ? colorQuery : "#4E79A7";
   const controlClass =
     "sp-control px-3 py-2.5 text-sm font-semibold";
 
@@ -133,7 +138,7 @@ export function PaletteFilters({
         </div>
       </div>
 
-      <div className="mt-3 border-t border-[#dadcd6] pt-3">
+      <div className="mt-3 flex flex-col gap-3 border-t border-[#dadcd6] pt-3 sm:flex-row sm:items-center sm:justify-between">
         <label className="inline-flex cursor-pointer items-center gap-3 text-sm font-semibold text-[rgb(33_44_51_/_0.72)]">
           <input
             type="checkbox"
@@ -143,6 +148,35 @@ export function PaletteFilters({
           />
           <span>Hide near-duplicate palettes</span>
         </label>
+
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Find by color</span>
+          <input
+            type="color"
+            value={colorPickerValue}
+            onChange={(e) => onColorQueryChange(e.target.value.toUpperCase())}
+            aria-label="Pick a color to search palettes"
+            className="h-9 w-10 cursor-pointer rounded border border-[#dadcd6] bg-transparent p-0.5"
+          />
+          <input
+            type="text"
+            value={colorQuery}
+            onChange={(e) => onColorQueryChange(e.target.value)}
+            placeholder="#4E79A7"
+            spellCheck={false}
+            className="sp-control w-28 px-2 py-1.5 text-sm font-semibold placeholder:text-[rgb(33_44_51_/_0.42)]"
+          />
+          {colorQuery && (
+            <button
+              type="button"
+              onClick={() => onColorQueryChange("")}
+              className="sp-button-subtle px-2 py-1.5 text-xs"
+              aria-label="Clear color search"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

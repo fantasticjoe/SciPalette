@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { palettes } from "../lib/palettes";
-import { filterPalettes, getRandomPalette, getSimilarityRepresentativeIds } from "../lib/palette-utils";
+import { filterPalettes, getRandomPalette, getSimilarityRepresentativeIds, searchPalettesByColor } from "../lib/palette-utils";
 import type { PaletteCategory, PlotType } from "../lib/types";
 import { PaletteLibrarySection } from "./PaletteLibrarySection";
 
@@ -12,6 +12,7 @@ export default function PaletteBrowser() {
   const [colorCount, setColorCount] = useState("all");
   const [source, setSource] = useState("all");
   const [hideSimilar, setHideSimilar] = useState(false);
+  const [colorQuery, setColorQuery] = useState("");
   const [copiedPaletteName, setCopiedPaletteName] = useState<string | null>(null);
 
   useEffect(() => {
@@ -19,11 +20,16 @@ export default function PaletteBrowser() {
   }, []);
 
   const filteredPalettes = useMemo(() => {
-    const base = filterPalettes(searchQuery, category, plotType, colorblindOnly, colorCount, source);
-    if (!hideSimilar) return base;
-    const representatives = getSimilarityRepresentativeIds();
-    return base.filter((palette) => representatives.has(palette.id));
-  }, [searchQuery, category, plotType, colorblindOnly, colorCount, source, hideSimilar]);
+    let base = filterPalettes(searchQuery, category, plotType, colorblindOnly, colorCount, source);
+    if (hideSimilar) {
+      const representatives = getSimilarityRepresentativeIds();
+      base = base.filter((palette) => representatives.has(palette.id));
+    }
+    if (colorQuery.trim()) {
+      base = searchPalettesByColor(base, colorQuery.trim());
+    }
+    return base;
+  }, [searchQuery, category, plotType, colorblindOnly, colorCount, source, hideSimilar, colorQuery]);
 
   const hasActiveFilters =
     Boolean(searchQuery) ||
@@ -32,7 +38,8 @@ export default function PaletteBrowser() {
     colorblindOnly ||
     colorCount !== "all" ||
     source !== "all" ||
-    hideSimilar;
+    hideSimilar ||
+    Boolean(colorQuery);
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -42,6 +49,7 @@ export default function PaletteBrowser() {
     setColorCount("all");
     setSource("all");
     setHideSimilar(false);
+    setColorQuery("");
   };
 
   const handleRandomPalette = () => {
@@ -70,6 +78,8 @@ export default function PaletteBrowser() {
         onSourceChange={setSource}
         hideSimilar={hideSimilar}
         onHideSimilarChange={setHideSimilar}
+        colorQuery={colorQuery}
+        onColorQueryChange={setColorQuery}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
         copiedPaletteName={copiedPaletteName}

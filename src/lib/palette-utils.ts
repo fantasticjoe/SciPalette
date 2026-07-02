@@ -20,6 +20,43 @@ export function getSimilarityRepresentativeIds(): Set<string> {
   return cachedRepresentativeIds;
 }
 
+/** Perceptual (OKLab) distance from `queryHex` to the nearest color in a palette. */
+export function getNearestColorDistance(colors: string[], queryHex: string): number {
+  const query = rgbToOklab(parseHexColor(queryHex));
+  let nearest = Number.POSITIVE_INFINITY;
+  for (const color of colors) {
+    const distance = oklabDistance(rgbToOklab(parseHexColor(color)), query);
+    if (distance < nearest) nearest = distance;
+  }
+  return nearest;
+}
+
+/**
+ * Keep palettes that contain a color within `threshold` OKLab distance of the
+ * query color, sorted by closeness. Invalid hex input returns the list unchanged.
+ */
+export function searchPalettesByColor(list: Palette[], queryHex: string, threshold = 0.12): Palette[] {
+  let query;
+  try {
+    query = rgbToOklab(parseHexColor(queryHex));
+  } catch {
+    return list;
+  }
+
+  return list
+    .map((palette) => {
+      let nearest = Number.POSITIVE_INFINITY;
+      for (const color of palette.colors) {
+        const distance = oklabDistance(rgbToOklab(parseHexColor(color)), query);
+        if (distance < nearest) nearest = distance;
+      }
+      return { palette, distance: nearest };
+    })
+    .filter((entry) => entry.distance <= threshold)
+    .sort((first, second) => first.distance - second.distance)
+    .map((entry) => entry.palette);
+}
+
 export interface PaletteSimilarityScore {
   total: number;
   metadata: number;

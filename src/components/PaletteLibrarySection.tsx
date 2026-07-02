@@ -20,6 +20,8 @@ interface PaletteLibrarySectionProps {
   onSourceChange: (source: string) => void;
   hideSimilar: boolean;
   onHideSimilarChange: (value: boolean) => void;
+  colorQuery: string;
+  onColorQueryChange: (value: string) => void;
   hasActiveFilters: boolean;
   onResetFilters: () => void;
   copiedPaletteName: string | null;
@@ -43,6 +45,8 @@ export function PaletteLibrarySection({
   onSourceChange,
   hideSimilar,
   onHideSimilarChange,
+  colorQuery,
+  onColorQueryChange,
   hasActiveFilters,
   onResetFilters,
   copiedPaletteName,
@@ -89,6 +93,8 @@ export function PaletteLibrarySection({
           onSourceChange={onSourceChange}
           hideSimilar={hideSimilar}
           onHideSimilarChange={onHideSimilarChange}
+          colorQuery={colorQuery}
+          onColorQueryChange={onColorQueryChange}
           hasActiveFilters={hasActiveFilters}
           onReset={onResetFilters}
         />
