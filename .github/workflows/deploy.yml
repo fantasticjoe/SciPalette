@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url || steps.deploy_retry2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6.0.2
 
@@ -45,16 +45,26 @@ jobs:
         with:
           path: ./dist
 
-      # GitHub Pages deployment flakes intermittently ("try again later").
-      # Attempt once; on transient failure, wait and retry a second time.
+      # GitHub Pages deployment flakes intermittently ("try again later"), and a
+      # flaky window can outlast one short wait. Try up to three times with
+      # escalating backoff; only the final attempt can fail the job.
       - id: deploy
         uses: actions/deploy-pages@v5.0.0
         continue-on-error: true
 
-      - name: Wait before retrying Pages deployment
+      - name: Wait before Pages deploy retry 1
         if: steps.deploy.outcome == 'failure'
-        run: sleep 45
+        run: sleep 30
 
       - id: deploy_retry
         if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5.0.0
+        continue-on-error: true
+
+      - name: Wait before Pages deploy retry 2
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome == 'failure'
+        run: sleep 90
+
+      - id: deploy_retry2
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome == 'failure'
         uses: actions/deploy-pages@v5.0.0
