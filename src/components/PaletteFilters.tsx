@@ -1,5 +1,5 @@
 import { PaletteCategory, PlotType } from "../lib/types";
-import { categoryOptions, colorCountOptions, plotTypeOptions } from "../lib/filter-options";
+import { categoryOptions, colorCountOptions, plotTypeOptions, sourceOptions } from "../lib/filter-options";
 import { Search, X } from "lucide-react";
 
 interface PaletteFiltersProps {
@@ -13,6 +13,8 @@ interface PaletteFiltersProps {
   onColorblindOnlyChange: (value: boolean) => void;
   colorCount: string;
   onColorCountChange: (count: string) => void;
+  source: string;
+  onSourceChange: (source: string) => void;
   hasActiveFilters: boolean;
   onReset: () => void;
 }
@@ -28,6 +30,8 @@ export function PaletteFilters({
   onColorblindOnlyChange,
   colorCount,
   onColorCountChange,
+  source,
+  onSourceChange,
   hasActiveFilters,
   onReset,
 }: PaletteFiltersProps) {
@@ -58,7 +62,7 @@ export function PaletteFilters({
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <label className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Category</label>
           <select
@@ -67,6 +71,19 @@ export function PaletteFilters({
             className={controlClass}
           >
             {categoryOptions.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Source</label>
+          <select
+            value={source}
+            onChange={(e) => onSourceChange(e.target.value)}
+            className={controlClass}
+          >
+            {sourceOptions.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
             ))}
           </select>

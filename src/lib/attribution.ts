@@ -5,6 +5,8 @@ export type AttributionKind = "collection" | "aggregator" | "original";
 export interface AttributionGroup {
   key: string;
   name: string;
+  /** Short label used in compact UI such as the source filter dropdown. */
+  shortLabel: string;
   url?: string;
   license: string;
   kind: AttributionKind;
@@ -17,6 +19,7 @@ export interface AttributionGroup {
 interface GroupSpec {
   key: string;
   name: string;
+  shortLabel: string;
   url?: string;
   license: string;
   kind: AttributionKind;
@@ -34,6 +37,7 @@ const GROUP_SPECS: GroupSpec[] = [
   {
     key: "colorlab",
     name: "ColorLab (lab.peptide.ink)",
+    shortLabel: "ColorLab",
     url: "https://lab.peptide.ink/color/",
     license: "Community collection — attributed to ColorLab",
     kind: "collection",
@@ -44,6 +48,7 @@ const GROUP_SPECS: GroupSpec[] = [
   {
     key: "paletteer",
     name: "paletteer R ecosystem",
+    shortLabel: "paletteer",
     url: "https://github.com/EmilHvitfeldt/paletteer",
     license: "Per-package upstream licenses — see each package",
     kind: "aggregator",
@@ -54,6 +59,7 @@ const GROUP_SPECS: GroupSpec[] = [
   {
     key: "lcpmgh",
     name: "lcpmgh/colors",
+    shortLabel: "lcpmgh/colors",
     url: "https://github.com/lcpmgh/colors",
     license: "MIT",
     kind: "collection",
@@ -64,6 +70,7 @@ const GROUP_SPECS: GroupSpec[] = [
   {
     key: "amfe",
     name: "color.amfe.space",
+    shortLabel: "amfe.space",
     url: "https://color.amfe.space",
     license: "Community collection — attributed to color.amfe.space",
     kind: "collection",
@@ -74,6 +81,7 @@ const GROUP_SPECS: GroupSpec[] = [
   {
     key: "bioinformatics",
     name: "Chinese traditional colors (bioinformatics.com.cn)",
+    shortLabel: "Chinese traditional",
     url: "https://www.bioinformatics.com.cn/static/others/colorsets/colors.html",
     license: "Traditional color references — via bioinformatics.com.cn",
     kind: "collection",
@@ -86,6 +94,7 @@ const GROUP_SPECS: GroupSpec[] = [
 const ORIGINAL_GROUP: Omit<AttributionGroup, "count"> = {
   key: "original",
   name: "Original SciPalette palettes",
+  shortLabel: "Original",
   url: "https://github.com/fantasticjoe/SciPalette",
   license: "MIT (part of SciPalette)",
   kind: "original",
@@ -95,6 +104,13 @@ const ORIGINAL_GROUP: Omit<AttributionGroup, "count"> = {
 
 function packageOf(source: string): string {
   return source.slice(0, source.length - PALETTEER_SUFFIX.length).trim();
+}
+
+/** Classify a palette's `source` string into an attribution group key. */
+export function getPaletteSourceGroup(source: string | undefined): string {
+  const value = (source ?? "").trim();
+  if (!value) return ORIGINAL_GROUP.key;
+  return GROUP_SPECS.find((spec) => spec.match(value))?.key ?? ORIGINAL_GROUP.key;
 }
 
 /**
@@ -107,11 +123,10 @@ export function buildAttributionGroups(): AttributionGroup[] {
 
   for (const palette of palettes) {
     const source = (palette.source ?? "").trim();
-    const spec = source ? GROUP_SPECS.find((candidate) => candidate.match(source)) : undefined;
-    const key = spec?.key ?? ORIGINAL_GROUP.key;
+    const key = getPaletteSourceGroup(source);
     counts.set(key, (counts.get(key) ?? 0) + 1);
 
-    if (spec?.key === "paletteer") {
+    if (key === "paletteer") {
       const pkg = packageOf(source);
       packageCounts.set(pkg, (packageCounts.get(pkg) ?? 0) + 1);
     }
@@ -124,6 +139,7 @@ export function buildAttributionGroups(): AttributionGroup[] {
   const groups: AttributionGroup[] = GROUP_SPECS.map((spec) => ({
     key: spec.key,
     name: spec.name,
+    shortLabel: spec.shortLabel,
     url: spec.url,
     license: spec.license,
     kind: spec.kind,
@@ -140,3 +156,9 @@ export function buildAttributionGroups(): AttributionGroup[] {
 export const attributionGroups: AttributionGroup[] = buildAttributionGroups();
 
 export const totalAttributedPalettes: number = palettes.length;
+
+/** Options for the palette browser source/collection filter, sorted by size. */
+export const sourceFilterOptions: { value: string; label: string }[] = [
+  { value: "all", label: "All sources" },
+  ...attributionGroups.map((group) => ({ value: group.key, label: group.shortLabel })),
+];

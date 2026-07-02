@@ -1,5 +1,7 @@
 import type { PaletteCategory, PlotType } from "./types";
 
+export { sourceFilterOptions as sourceOptions } from "./attribution";
+
 export const categoryOptions: { value: PaletteCategory | "all"; label: string }[] = [
   { value: "all", label: "All categories" },
   { value: "categorical", label: "Categorical" },

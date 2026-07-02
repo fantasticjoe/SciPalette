@@ -1,5 +1,6 @@
 import { Palette, PaletteCategory, PlotType } from "./types";
 import { palettes } from "./palettes";
+import { getPaletteSourceGroup } from "./attribution";
 import { hexToRgb as parseHexColor, oklabDistance, rgbToOklab } from "./art2pal/color";
 
 export interface PaletteSimilarityScore {
@@ -75,7 +76,8 @@ export function filterPalettes(
   category: PaletteCategory | "all",
   plotType: PlotType | "all",
   colorblindOnly: boolean,
-  colorCount: string
+  colorCount: string,
+  source: string = "all"
 ): Palette[] {
   let filtered = [...palettes];
 
@@ -87,9 +89,15 @@ export function filterPalettes(
         p.name.toLowerCase().includes(query) ||
         p.description.toLowerCase().includes(query) ||
         p.category.toLowerCase().includes(query) ||
+        (p.source?.toLowerCase().includes(query) ?? false) ||
         p.tags.some(tag => tag.toLowerCase().includes(query)) ||
         p.recommendedFor.some(plotType => plotType.toLowerCase().includes(query))
     );
+  }
+
+  // Source / collection filter
+  if (source !== "all") {
+    filtered = filtered.filter(p => getPaletteSourceGroup(p.source) === source);
   }
 
   // Category filter

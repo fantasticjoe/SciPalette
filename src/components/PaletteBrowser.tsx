@@ -10,6 +10,7 @@ export default function PaletteBrowser() {
   const [plotType, setPlotType] = useState<PlotType | "all">("all");
   const [colorblindOnly, setColorblindOnly] = useState(false);
   const [colorCount, setColorCount] = useState("all");
+  const [source, setSource] = useState("all");
   const [copiedPaletteName, setCopiedPaletteName] = useState<string | null>(null);
 
   useEffect(() => {
@@ -17,8 +18,8 @@ export default function PaletteBrowser() {
   }, []);
 
   const filteredPalettes = useMemo(
-    () => filterPalettes(searchQuery, category, plotType, colorblindOnly, colorCount),
-    [searchQuery, category, plotType, colorblindOnly, colorCount]
+    () => filterPalettes(searchQuery, category, plotType, colorblindOnly, colorCount, source),
+    [searchQuery, category, plotType, colorblindOnly, colorCount, source]
   );
 
   const hasActiveFilters =
@@ -26,7 +27,8 @@ export default function PaletteBrowser() {
     category !== "all" ||
     plotType !== "all" ||
     colorblindOnly ||
-    colorCount !== "all";
+    colorCount !== "all" ||
+    source !== "all";
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -34,6 +36,7 @@ export default function PaletteBrowser() {
     setPlotType("all");
     setColorblindOnly(false);
     setColorCount("all");
+    setSource("all");
   };
 
   const handleRandomPalette = () => {
@@ -58,6 +61,8 @@ export default function PaletteBrowser() {
         onColorblindOnlyChange={setColorblindOnly}
         colorCount={colorCount}
         onColorCountChange={setColorCount}
+        source={source}
+        onSourceChange={setSource}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}
         copiedPaletteName={copiedPaletteName}

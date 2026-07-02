@@ -37,6 +37,7 @@ import {
 } from "../src/lib/palette-deduplication";
 import { auditPalettes } from "../src/lib/palette-audit";
 import { filterPalettes, getPaletteSimilarityScore } from "../src/lib/palette-utils";
+import { getPaletteSourceGroup, sourceFilterOptions } from "../src/lib/attribution";
 import { extractCandidateColors } from "../src/lib/art2pal/palette/extractCandidateColors";
 import {
   getResizeDimensions,
@@ -547,6 +548,30 @@ test("categorical color-count filtering accepts larger palettes for smaller grou
 
   assert.ok(filtered.some((palette) => palette.name === "Immune States 15"));
   assert.ok(recommended.some((item) => item.palette.name === "Immune States 15"));
+});
+
+test("source filter narrows the library to a single collection", () => {
+  const all = filterPalettes("", "all", "all", false, "all", "all");
+  const paletteer = filterPalettes("", "all", "all", false, "all", "paletteer");
+
+  assert.ok(paletteer.length > 0);
+  assert.ok(paletteer.length < all.length);
+  assert.ok(paletteer.every((palette) => getPaletteSourceGroup(palette.source) === "paletteer"));
+  // ColorLab palettes must not leak into the paletteer collection.
+  assert.ok(paletteer.every((palette) => palette.source !== "lab.peptide.ink"));
+});
+
+test("source filter options cover every palette's collection with no empty groups", () => {
+  const keys = new Set(sourceFilterOptions.map((option) => option.value));
+  assert.ok(keys.has("all"));
+  for (const option of sourceFilterOptions) {
+    if (option.value === "all") continue;
+    const filtered = filterPalettes("", "all", "all", false, "all", option.value);
+    assert.ok(filtered.length > 0, `source group ${option.value} should have palettes`);
+  }
+  // Every palette classifies into one of the offered source groups.
+  const all = filterPalettes("", "all", "all", false, "all", "all");
+  assert.ok(all.every((palette) => keys.has(getPaletteSourceGroup(palette.source))));
 });
 
 test("compares palettes by overlap, use cases, and grayscale contrast", () => {
