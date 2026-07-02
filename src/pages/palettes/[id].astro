@@ -10,6 +10,7 @@ import PaletteExportSection from "../../components/PaletteExportSection.astro";
 import PalettePreviewSection from "../../components/PalettePreviewSection.astro";
 import { ColorVisionPreview } from "../../components/ColorVisionPreview";
 import { GrayscaleContrastPanel } from "../../components/GrayscaleContrastPanel";
+import { ColorResampler } from "../../components/ColorResampler";
 import SimilarPalettesSection from "../../components/SimilarPalettesSection.astro";
 
 export function getStaticPaths() {
@@ -43,6 +44,9 @@ const similarPalettes = getSimilarPalettes(palette);
         <PalettePreviewSection palette={palette} />
         <ColorVisionPreview palette={palette} client:visible />
         <GrayscaleContrastPanel palette={palette} client:visible />
+        {(palette.category === "sequential" || palette.category === "diverging" || palette.category === "heatmap") && (
+          <ColorResampler palette={palette} client:visible />
+        )}
         <PaletteExportSection palette={palette} />
         <SimilarPalettesSection palettes={similarPalettes} />
       </div>
