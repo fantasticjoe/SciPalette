@@ -1,22 +1,12 @@
 import { palettes } from "../lib/palettes";
-import { getFeaturedPaletteGroups, getPaletteCategoryCount } from "../lib/homepage";
+import { getFeaturedPaletteGroups } from "../lib/homepage";
 import { FeaturedPaletteSections } from "./FeaturedPaletteSections";
-import { HomeHero } from "./HomeHero";
 
 export default function PaletteShowcase() {
   const featuredGroups = getFeaturedPaletteGroups(palettes);
-  const categoryCount = getPaletteCategoryCount(palettes);
 
   return (
     <>
-      <HomeHero
-        className="sp-reveal"
-        specimenPalette={palettes[1]}
-        paletteCount={palettes.length}
-        categoryCount={categoryCount}
-        accessibleCount={featuredGroups.colorblindSafePalettes.length}
-      />
-
       <FeaturedPaletteSections className="sp-reveal sp-reveal-delay-1" groups={featuredGroups} />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">

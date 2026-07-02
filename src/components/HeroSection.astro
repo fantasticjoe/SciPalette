@@ -1,0 +1,52 @@
+---
+import { Database, Palette } from "lucide-react";
+import { palettes } from "../lib/palettes";
+import { getFeaturedPaletteGroups, getPaletteCategoryCount } from "../lib/homepage";
+import SpecimenSheet from "./SpecimenSheet";
+
+const categoryCount = getPaletteCategoryCount(palettes);
+const accessibleCount = getFeaturedPaletteGroups(palettes).colorblindSafePalettes.length;
+// Full-looking, varied specimens for the randomized showcase.
+const specimenPool = palettes.filter(
+  (palette) => palette.category === "categorical" && palette.colors.length >= 8
+);
+---
+
+<section class="sp-lift sp-reveal relative overflow-hidden border-b border-[#dadcd6] bg-[#f8f5ec]">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-16 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:pb-24 lg:pt-24">
+    <div class="flex flex-col justify-center">
+      <div class="sp-chip mb-7 w-fit px-3 py-1 text-sm">
+        <Palette className="h-4 w-4" />
+        Publication-ready palettes for research figures
+      </div>
+      <h1 class="font-display max-w-4xl text-5xl font-bold leading-[0.96] tracking-[-0.035em] text-[#212c33] sm:text-6xl lg:text-7xl">
+        Scientific color, composed for publication.
+      </h1>
+      <p class="mt-7 max-w-2xl text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
+        A quiet library of curated palettes for papers, single-cell atlases, clinical comparisons, heatmaps, and accessible scientific visualization.
+      </p>
+      <p class="mt-3 max-w-2xl text-base leading-7 text-[rgb(33_44_51_/_0.62)]">
+        为论文图、单细胞图、医学统计图和科研可视化整理的高质量配色方案库
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="/palettes/"
+          class="sp-button-primary px-6 py-3 text-sm shadow-[0_14px_32px_rgb(33_44_51_/_0.12)]"
+        >
+          <Database className="h-5 w-5" />
+          Explore Palettes
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <SpecimenSheet
+        client:load
+        palettes={specimenPool}
+        paletteCount={palettes.length}
+        categoryCount={categoryCount}
+        accessibleCount={accessibleCount}
+      />
+    </div>
+  </div>
+</section>
