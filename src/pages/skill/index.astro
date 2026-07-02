@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig } from "../../lib/site";
+
+const marketplaceCommands = `/plugin marketplace add fantasticjoe/SciPalette
+/plugin install scipalette@scipalette`;
+
+const manualCommands = `# copy into your personal skills (all sessions):
+cp -R skills/scipalette ~/.claude/skills/scipalette`;
+
+const usageExamples = [
+  {
+    ask: "“Pick a colorblind-safe palette for 8 UMAP clusters.”",
+    run: 'palette.py recommend --plot umap --n 8 --colorblind-safe',
+  },
+  {
+    ask: "“Give me the Okabe–Ito palette as matplotlib code.”",
+    run: 'palette.py get "Okabe-Ito" --format python',
+  },
+  {
+    ask: "“Find palettes that match my brand color #4E79A7.”",
+    run: 'palette.py search-color "#4E79A7"',
+  },
+  {
+    ask: "“Sample the Viridis ramp to exactly 7 colors.”",
+    run: 'palette.py resample "Viridis Heatmap" 7 --format python',
+  },
+];
+---
+
+<BaseLayout
+  title="Agent Skill - SciPalette"
+  description="Install SciPalette as a Claude Code skill: query 800+ scientific color palettes and get paste-ready matplotlib/ggplot2 code while an AI agent writes your plotting code."
+>
+  <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="sp-reveal border-b border-[#dadcd6] pb-14">
+      <div class="grid gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#4f6d5f]">Agent skill</p>
+          <h1 class="font-display mt-4 max-w-3xl text-5xl font-bold leading-[0.95] text-[#212c33] sm:text-6xl">
+            Use SciPalette while you code.
+          </h1>
+        </div>
+        <div class="max-w-2xl space-y-5 text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
+          <p>
+            <span class="font-semibold text-[#212c33]">scipalette</span> is a Claude Code skill. When an AI agent writes
+            your plotting code, it can query the full 800-palette library and drop in paste-ready colors — instead of
+            inventing hex codes or defaulting to a rainbow.
+          </p>
+          <p class="text-[1.08rem] leading-7 text-[rgb(33_44_51_/_0.64)]">
+            It runs locally from a single standard-library Python script — no dependencies, no network — and returns
+            matplotlib, ggplot2, CSS, or plain hex, filtered by category, color count, colorblind-safety, or nearest color.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-reveal sp-reveal-delay-1 py-14 border-b border-[#dadcd6]">
+      <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+        <div class="lg:sticky lg:top-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Install</p>
+          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Two ways in.</h2>
+          <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+            The plugin path is versioned and one command. Or copy the skill folder directly.
+          </p>
+        </div>
+
+        <div class="grid gap-8">
+          <div>
+            <p class="text-sm font-bold text-[#212c33]">Option A — Claude Code plugin (recommended)</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">This repository is a plugin marketplace. Add it once, then install:</p>
+            <pre class="mt-3 overflow-x-auto rounded-md border border-[#31404a] bg-[#212c33] p-4 text-sm leading-6 text-[#f2efe6]"><code>{marketplaceCommands}</code></pre>
+            <p class="mt-2 text-[0.9rem] leading-6 text-[rgb(33_44_51_/_0.55)]">Update later with <code class="font-mono">/plugin marketplace update scipalette</code>.</p>
+          </div>
+
+          <div>
+            <p class="text-sm font-bold text-[#212c33]">Option B — copy the skill folder</p>
+            <pre class="mt-3 overflow-x-auto rounded-md border border-[#31404a] bg-[#212c33] p-4 text-sm leading-6 text-[#f2efe6]"><code>{manualCommands}</code></pre>
+          </div>
+
+          <p class="text-[0.95rem] leading-7 text-[rgb(33_44_51_/_0.62)]">
+            Either way, the skill auto-loads and the agent invokes it when it notices color or plotting work. Source:
+            <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/skills/scipalette`} rel="noopener noreferrer" target="_blank">skills/scipalette</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-reveal sp-reveal-delay-2 py-14">
+      <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+        <div class="lg:sticky lg:top-8">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">In practice</p>
+          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Just ask.</h2>
+          <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+            Ask in plain language; the agent runs the skill and pastes the result. Under the hood it calls one script.
+          </p>
+        </div>
+
+        <div class="grid gap-4">
+          {usageExamples.map((example) => (
+            <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
+              <p class="text-[1.05rem] font-semibold leading-7 text-[#212c33]">{example.ask}</p>
+              <pre class="mt-3 overflow-x-auto rounded border border-[#dadcd6] bg-[#fbf9f2] p-3 text-xs leading-5 text-[rgb(33_44_51_/_0.82)]"><code>{example.run}</code></pre>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-reveal pb-16">
+      <div class="border border-[#dadcd6] bg-[rgb(238_233_219_/_0.5)] p-8">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Also available</p>
+        <p class="mt-3 max-w-3xl text-[1.05rem] leading-8 text-[rgb(33_44_51_/_0.72)]">
+          Prefer to call it from your own code? The same palettes ship as a Python package under
+          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/python`} rel="noopener noreferrer" target="_blank">packages/python</a>
+          with native matplotlib helpers. Every palette on this site is browsable, filterable, and exportable from the
+          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.basePath}/palettes/`}>palette library</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

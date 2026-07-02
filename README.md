@@ -62,6 +62,17 @@ scipalette.resample("Viridis Heatmap", 12)     # 沿渐变重采样为 12 色
 scipalette.register_cmaps()                     # 注册为 matplotlib colormap（sci:<name>）
 ```
 
+## 在 AI agent 中使用（Claude Code Skill）
+
+[`skills/scipalette`](./skills/scipalette) 是一个 Claude Code 技能：用 agent 写绘图代码时，它能查询 800+ 配色并直接给出可粘贴的 matplotlib/ggplot2/hex 代码。本仓库同时是一个插件市场，一条命令即可安装：
+
+```text
+/plugin marketplace add fantasticjoe/SciPalette
+/plugin install scipalette@scipalette
+```
+
+详见站点介绍页 [`/skill/`](https://scipalette.fantasticjoe.com/skill/)。
+
 ## 技术栈
 
 | 技术 | 版本 | 用途 |

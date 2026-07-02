@@ -62,6 +62,17 @@ scipalette.resample("Viridis Heatmap", 12)     # resample the ramp to 12 colors
 scipalette.register_cmaps()                     # register as matplotlib colormaps (sci:<name>)
 ```
 
+## Use with an AI agent (Claude Code skill)
+
+[`skills/scipalette`](./skills/scipalette) is a Claude Code skill: while an agent writes plotting code, it queries the 800+ palettes and returns paste-ready matplotlib/ggplot2/hex output. This repository is also a plugin marketplace, so it installs in one command:
+
+```text
+/plugin marketplace add fantasticjoe/SciPalette
+/plugin install scipalette@scipalette
+```
+
+See the site's [`/skill/`](https://scipalette.fantasticjoe.com/skill/) page for the full introduction.
+
 ## Tech Stack
 
 | Technology | Version | Purpose |
