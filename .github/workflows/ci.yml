@@ -27,3 +27,17 @@ jobs:
       - run: npm run typecheck
 
       - run: npm run build
+
+  mcp-smoke:
+    name: MCP server smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r skills/scipalette/adapters/mcp/requirements.txt
+
+      - run: python skills/scipalette/adapters/mcp/smoke_test.py
