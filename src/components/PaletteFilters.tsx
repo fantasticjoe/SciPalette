@@ -15,6 +15,8 @@ interface PaletteFiltersProps {
   onColorCountChange: (count: string) => void;
   source: string;
   onSourceChange: (source: string) => void;
+  hideSimilar: boolean;
+  onHideSimilarChange: (value: boolean) => void;
   hasActiveFilters: boolean;
   onReset: () => void;
 }
@@ -32,6 +34,8 @@ export function PaletteFilters({
   onColorCountChange,
   source,
   onSourceChange,
+  hideSimilar,
+  onHideSimilarChange,
   hasActiveFilters,
   onReset,
 }: PaletteFiltersProps) {
@@ -127,6 +131,18 @@ export function PaletteFilters({
             <span>Colorblind-safe only</span>
           </label>
         </div>
+      </div>
+
+      <div className="mt-3 border-t border-[#dadcd6] pt-3">
+        <label className="inline-flex cursor-pointer items-center gap-3 text-sm font-semibold text-[rgb(33_44_51_/_0.72)]">
+          <input
+            type="checkbox"
+            checked={hideSimilar}
+            onChange={(e) => onHideSimilarChange(e.target.checked)}
+            className="h-4 w-4 rounded border-[#dadcd6] accent-[#4f6d5f] focus:ring-2 focus:ring-[rgb(79_109_95_/_0.28)]"
+          />
+          <span>Hide near-duplicate palettes</span>
+        </label>
       </div>
     </div>
   );

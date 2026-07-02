@@ -36,7 +36,7 @@ import {
   normalizePaletteColor,
 } from "../src/lib/palette-deduplication";
 import { auditPalettes } from "../src/lib/palette-audit";
-import { filterPalettes, getPaletteSimilarityScore } from "../src/lib/palette-utils";
+import { filterPalettes, getPaletteSimilarityScore, getSimilarityRepresentativeIds } from "../src/lib/palette-utils";
 import { getPaletteSourceGroup, sourceFilterOptions } from "../src/lib/attribution";
 import { extractCandidateColors } from "../src/lib/art2pal/palette/extractCandidateColors";
 import {
@@ -572,6 +572,19 @@ test("source filter options cover every palette's collection with no empty group
   // Every palette classifies into one of the offered source groups.
   const all = filterPalettes("", "all", "all", false, "all", "all");
   assert.ok(all.every((palette) => keys.has(getPaletteSourceGroup(palette.source))));
+});
+
+test("near-duplicate collapsing keeps a stable subset of real palette ids", () => {
+  const reps = getSimilarityRepresentativeIds();
+  const all = filterPalettes("", "all", "all", false, "all", "all");
+  const ids = new Set(all.map((palette) => palette.id));
+
+  assert.ok(reps.size > 0);
+  assert.ok(reps.size <= all.length);
+  assert.strictEqual(getSimilarityRepresentativeIds(), reps); // cached identity
+  for (const id of reps) {
+    assert.ok(ids.has(id));
+  }
 });
 
 test("compares palettes by overlap, use cases, and grayscale contrast", () => {

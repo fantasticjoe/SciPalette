@@ -1,7 +1,24 @@
 import { Palette, PaletteCategory, PlotType } from "./types";
 import { palettes } from "./palettes";
 import { getPaletteSourceGroup } from "./attribution";
+import { findPaletteDuplicates } from "./palette-deduplication";
 import { hexToRgb as parseHexColor, oklabDistance, rgbToOklab } from "./art2pal/color";
+
+const SIMILARITY_COLLAPSE_DISTANCE = 0.045;
+let cachedRepresentativeIds: Set<string> | null = null;
+
+/**
+ * IDs of palettes that survive near-duplicate collapsing: for each cluster of
+ * visually near-identical palettes, only the canonical one is kept. Computed
+ * once (lazily) over the full library and cached, since it is O(n^2).
+ */
+export function getSimilarityRepresentativeIds(): Set<string> {
+  if (cachedRepresentativeIds) return cachedRepresentativeIds;
+  const { near } = findPaletteDuplicates(palettes, { nearDuplicateDistance: SIMILARITY_COLLAPSE_DISTANCE });
+  const collapsed = new Set(near.map((pair) => pair.ids[1]));
+  cachedRepresentativeIds = new Set(palettes.filter((palette) => !collapsed.has(palette.id)).map((palette) => palette.id));
+  return cachedRepresentativeIds;
+}
 
 export interface PaletteSimilarityScore {
   total: number;
