@@ -10,14 +10,27 @@
 
 ## 简介
 
-SciPalette 是一个专为科研可视化设计的静态配色方案库。它面向论文图、单细胞分析图、医学统计图、生物信息学图和其他科研图表，提供可筛选、可预览、可复制、可导出的配色方案。
+SciPalette 是一个专为科研可视化设计的静态配色方案库。它面向论文图、单细胞分析图、医学统计图、生物信息学图和其他科研图表，提供 800+ 配色方案，可筛选、可预览、可复制、可导出。
 
 核心用户包括科研人员、生物信息学家、数据科学家和医学统计师。
 
+### 配色来源
+
+SciPalette 的 800+ 配色方案整理自多个科研与社区配色集合：
+
+- ColorLab（[lab.peptide.ink](https://lab.peptide.ink)）— 171
+- paletteer R 生态（MetBrewer、MoMAColors、wesanderson、ggsci、rcartocolor 等）— 373
+- [lcpmgh/colors](https://github.com/lcpmgh/colors) — 142
+- [color.amfe.space](https://color.amfe.space) — 49
+- 中国传统色（[bioinformatics.com.cn](https://www.bioinformatics.com.cn)）— 20
+- SciPalette 原创精选与研究扩展 — 45
+
+完整的署名与许可证链接见致谢页面 [`/credits/`](/credits/)（来源与致谢）。
+
 ## 当前功能
 
-- **20+ 精选配色方案**：覆盖 categorical、sequential、diverging、heatmap 四类科研配色。
-- **多维筛选**：支持按关键词、类别、图类型、颜色数量、自动计算的色盲友好性筛选；categorical 色板按可覆盖的最小类别数筛选，因此大色板可以用于较少类别的图。
+- **800+ 配色方案**：覆盖 categorical、sequential、diverging、heatmap 四类科研配色，整理自多个科研与社区配色集合。
+- **多维筛选**：支持自由文本搜索，以及按类别、图类型、颜色数量、自动计算的色盲友好性和来源集合筛选；categorical 色板按可覆盖的最小类别数筛选，因此大色板可以用于较少类别的图。
 - **科研图预览**：详情页按推荐场景展示 bar、line、scatter、UMAP、heatmap、volcano 等预览。
 - **色盲模拟预览**：详情页可切换 Original、Protanopia、Deuteranopia、Tritanopia，检查色板在常见色觉缺陷场景下的可区分度。
 - **灰度对比度检查**：详情页计算色板转为灰度后的最小对比度，帮助判断打印或低饱和环境下是否仍可区分。

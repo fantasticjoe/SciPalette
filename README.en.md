@@ -10,14 +10,27 @@ English | [简体中文](./README.md)
 
 ## Overview
 
-SciPalette is a static palette library built for scientific visualization. It focuses on research papers, single-cell atlases, medical statistics, bioinformatics figures, and other publication figures where color needs to be readable, accessible, and easy to reuse.
+SciPalette is a static palette library built for scientific visualization. It offers 800+ palettes for research papers, single-cell atlases, medical statistics, bioinformatics figures, and other publication figures where color needs to be readable, accessible, and easy to reuse.
 
 Primary users include researchers, bioinformaticians, data scientists, and medical statisticians.
 
+### Palette sources
+
+SciPalette's 800+ palettes are curated from multiple scientific and community collections:
+
+- ColorLab ([lab.peptide.ink](https://lab.peptide.ink)) — 171
+- paletteer R ecosystem (MetBrewer, MoMAColors, wesanderson, ggsci, rcartocolor, …) — 373
+- [lcpmgh/colors](https://github.com/lcpmgh/colors) — 142
+- [color.amfe.space](https://color.amfe.space) — 49
+- Chinese traditional colors ([bioinformatics.com.cn](https://www.bioinformatics.com.cn)) — 20
+- Original SciPalette curated + research expansion — 45
+
+Full attribution and license links live on the Credits page at [`/credits/`](/credits/).
+
 ## Features
 
-- **20+ curated palettes** across categorical, sequential, diverging, and heatmap families.
-- **Multi-dimensional filtering** by search query, category, plot type, color count, and automatically calculated colorblind-safe status. Categorical palettes are filtered by minimum supported group count, so larger palettes can serve smaller categorical figures.
+- **800+ palettes** across categorical, sequential, diverging, and heatmap families, curated from multiple scientific and community collections.
+- **Free-text search plus multi-dimensional filtering** by category, plot type, color count, automatically calculated colorblind-safe status, and source collection. Categorical palettes are filtered by minimum supported group count, so larger palettes can serve smaller categorical figures.
 - **Scientific plot previews** for recommended use cases such as bar, line, scatter, UMAP, heatmap, and volcano plots.
 - **Color vision simulation** on palette detail pages with Original, Protanopia, Deuteranopia, and Tritanopia previews.
 - **Grayscale contrast checks** on palette detail pages to estimate whether colors remain separable in print or low-saturation viewing conditions.
