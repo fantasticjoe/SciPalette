@@ -7,6 +7,19 @@ A self-contained [Agent Skill](https://docs.claude.com/en/docs/claude-code/skill
 
 ## Install
 
+### Option A — Claude Code plugin (recommended)
+
+This repo is a Claude Code plugin marketplace. Add it once, then install the plugin:
+
+```text
+/plugin marketplace add fantasticjoe/SciPalette
+/plugin install scipalette@scipalette
+```
+
+Update later with `/plugin marketplace update scipalette`. This is the versioned, one-command path and works across all your projects.
+
+### Option B — copy the skill manually
+
 Copy this directory into a skills location that your agent reads:
 
 ```bash
@@ -17,7 +30,7 @@ cp -R skills/scipalette ~/.claude/skills/scipalette
 cp -R skills/scipalette /path/to/project/.claude/skills/scipalette
 ```
 
-The skill auto-loads; the agent invokes it when it detects color/plotting work (see the `description` in `SKILL.md`). You can also trigger it explicitly, e.g. "use scipalette to pick a colorblind-safe palette for 8 groups."
+Either way, the skill auto-loads; the agent invokes it when it detects color/plotting work (see the `description` in `SKILL.md`). You can also trigger it explicitly, e.g. "use scipalette to pick a colorblind-safe palette for 8 groups."
 
 Verify:
 

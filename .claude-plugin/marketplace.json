@@ -1,0 +1,21 @@
+{
+  "name": "scipalette",
+  "description": "SciPalette for Claude Code — publication-ready scientific color palettes as an installable skill.",
+  "owner": {
+    "name": "Zhouyue Zhu"
+  },
+  "plugins": [
+    {
+      "name": "scipalette",
+      "source": "./skills/scipalette",
+      "description": "Publication-ready scientific color palettes for figures and data visualization. Query 800+ curated, colorblind-aware palettes and get paste-ready matplotlib/ggplot2/hex output while writing plotting code.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Zhouyue Zhu"
+      },
+      "homepage": "https://scipalette.fantasticjoe.com/",
+      "license": "MIT",
+      "keywords": ["color", "palette", "visualization", "matplotlib", "ggplot2", "science", "data-viz"]
+    }
+  ]
+}

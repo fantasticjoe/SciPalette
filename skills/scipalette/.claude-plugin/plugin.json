@@ -1,0 +1,11 @@
+{
+  "name": "scipalette",
+  "description": "Publication-ready scientific color palettes for figures and data visualization. Query 800+ curated, colorblind-aware palettes and get paste-ready matplotlib/ggplot2/hex output while writing plotting code.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Zhouyue Zhu"
+  },
+  "homepage": "https://scipalette.fantasticjoe.com/",
+  "repository": "https://github.com/fantasticjoe/SciPalette",
+  "license": "MIT"
+}
