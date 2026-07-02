@@ -47,6 +47,21 @@ Full attribution and license links live on the Credits page at [`/credits/`](/cr
 - **Static deployment** through Astro, suitable for GitHub Pages and other static hosts.
 - **Responsive UI** for desktop, tablet, and mobile browsing.
 
+## Use in code (Python package)
+
+[`packages/python`](./packages/python) ships a local Python package, `scipalette`, that bundles every palette for direct use in matplotlib and other plotting libraries (**not yet published to PyPI** — install from source):
+
+```bash
+pip install -e "packages/python[mpl]"
+```
+
+```python
+import scipalette
+scipalette.get_colors("Nature Muted 8")        # ['#4E79A7', ...]
+scipalette.resample("Viridis Heatmap", 12)     # resample the ramp to 12 colors
+scipalette.register_cmaps()                     # register as matplotlib colormaps (sci:<name>)
+```
+
 ## Tech Stack
 
 | Technology | Version | Purpose |

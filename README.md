@@ -47,6 +47,21 @@ SciPalette 的 800+ 配色方案整理自多个科研与社区配色集合：
 - **静态部署**：基于 Astro 静态生成，可部署到 GitHub Pages 等静态托管平台。
 - **响应式界面**：桌面、平板和手机均可浏览和复制配色。
 
+## 在代码中使用（Python 包）
+
+仓库内 [`packages/python`](./packages/python) 提供一个本地 Python 包 `scipalette`，把全部配色打包供 matplotlib 等绘图库直接调用（**尚未发布到 PyPI**，本地安装即可）：
+
+```bash
+pip install -e "packages/python[mpl]"
+```
+
+```python
+import scipalette
+scipalette.get_colors("Nature Muted 8")        # ['#4E79A7', ...]
+scipalette.resample("Viridis Heatmap", 12)     # 沿渐变重采样为 12 色
+scipalette.register_cmaps()                     # 注册为 matplotlib colormap（sci:<name>）
+```
+
 ## 技术栈
 
 | 技术 | 版本 | 用途 |
