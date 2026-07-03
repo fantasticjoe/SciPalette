@@ -1,5 +1,5 @@
 ---
-import { FlaskConical, GitCompare, Heart, Info, Menu, Palette, Send, Sparkles, Terminal } from "lucide-react";
+import { ChevronDown, FlaskConical, GitCompare, Heart, Info, Menu, Palette, Send, Sparkles, Terminal } from "lucide-react";
 import { siteConfig } from "../lib/site";
 import SiteMark from "./SiteMark.astro";
 
@@ -13,6 +13,11 @@ const navIcons = {
   about: Info,
   credits: Heart,
 } as const;
+
+// Keep the core tools on the bar; tuck resource/meta links under a "More" dropdown.
+const primaryIds = new Set(["palettes", "recommend", "compare", "art2pal"]);
+const primaryNav = siteConfig.navigation.filter((item) => primaryIds.has(item.id));
+const moreNav = siteConfig.navigation.filter((item) => !primaryIds.has(item.id));
 ---
 
 <header class="relative z-50 border-b border-[#dadcd6] bg-[rgb(248_245_236_/_0.94)]">
@@ -22,7 +27,7 @@ const navIcons = {
       SciPalette
     </a>
     <div class="hidden items-center gap-1 text-sm font-semibold text-[rgb(33_44_51_/_0.68)] md:flex">
-      {siteConfig.navigation.map((item) => {
+      {primaryNav.map((item) => {
         const Icon = navIcons[item.id];
         return (
           <a
@@ -34,6 +39,29 @@ const navIcons = {
           </a>
         );
       })}
+      <details class="sp-nav-more relative">
+        <summary
+          class="inline-flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 transition-colors hover:bg-[rgb(122_158_141_/_0.1)] hover:text-[#212c33] [&::-webkit-details-marker]:hidden"
+          aria-label="More navigation"
+        >
+          More
+          <ChevronDown class="h-3.5 w-3.5 transition-transform" aria-hidden="true" />
+        </summary>
+        <div class="absolute right-0 top-12 z-[60] w-52 border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
+          {moreNav.map((item) => {
+            const Icon = navIcons[item.id];
+            return (
+              <a
+                href={item.href}
+                class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-[rgb(33_44_51_/_0.72)] transition-colors hover:bg-[rgb(122_158_141_/_0.12)] hover:text-[#212c33]"
+              >
+                <Icon class="h-4 w-4 text-[#4f6d5f]" aria-hidden="true" />
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+      </details>
     </div>
     <details class="relative md:hidden">
       <summary
@@ -60,3 +88,23 @@ const navIcons = {
     </details>
   </nav>
 </header>
+
+<style is:global>
+  .sp-nav-more[open] > summary svg {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script is:inline>
+  // Close any open header dropdown when clicking outside it or pressing Escape.
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll("header details[open]").forEach((menu) => {
+      if (!menu.contains(event.target)) menu.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document.querySelectorAll("header details[open]").forEach((menu) => menu.removeAttribute("open"));
+    }
+  });
+</script>
