@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Violet Blue 6",
+  name: "Twilight Orchid",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#099A63", "#55A0FB", "#91BFFA", "#A09FA4", "#AD07E3", "#FEA0A0"],

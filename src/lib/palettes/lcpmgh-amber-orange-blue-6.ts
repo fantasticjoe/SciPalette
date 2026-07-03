@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Amber Orange Blue 6",
+  name: "Kite Festival",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#478AC1", "#8A9B6D", "#98C9D5", "#C198B3", "#E4B78A", "#FFEEC0"],

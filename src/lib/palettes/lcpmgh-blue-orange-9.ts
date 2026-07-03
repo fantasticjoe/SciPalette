@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Blue Orange 9",
+  name: "Coastal Fair",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#508D40", "#65A8EC", "#8C4E29", "#96A4C7", "#A9B233", "#B7C6E5", "#D38386", "#DB9C4D", "#DDA5C8"],

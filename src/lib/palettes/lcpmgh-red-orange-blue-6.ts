@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Orange Blue 6",
+  name: "Desert Dusk",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#B6B3D6", "#CFCFD0", "#DAD7E9", "#E9687A", "#F58F7A", "#FDE2D8"],

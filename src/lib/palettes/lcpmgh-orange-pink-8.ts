@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Orange Pink 8",
+  name: "Sunset Bloom",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#34183E", "#4D779B", "#585D5E", "#606060", "#82093B", "#C45C69", "#CD3B42", "#FFC04D"],

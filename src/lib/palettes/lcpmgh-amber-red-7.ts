@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Amber Red 7",
+  name: "Carnival Lights",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#4485C7", "#682487", "#7ABBDB", "#84BA42", "#A51C36", "#D4562E", "#DBB428"],

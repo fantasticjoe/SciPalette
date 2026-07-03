@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Green Orange 8",
+  name: "Citrus Grove",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#8DAD95", "#9DA190", "#A6BA89", "#C2D794", "#C4A880", "#D0FFB1", "#DAD184", "#EBA782"],

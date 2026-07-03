@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Cyan Red 8",
+  name: "Macaw",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#7DC69B", "#9BD7F3", "#D5EAD9", "#D8EEFB", "#DCD7EB", "#F2A1A7", "#FBDDDD", "#FCE6CF"],

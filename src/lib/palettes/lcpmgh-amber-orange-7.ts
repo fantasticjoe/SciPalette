@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Amber Orange 7",
+  name: "Peach Orchard",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#979998", "#C69287", "#DDDDDF", "#E4CD87", "#E79A90", "#EFBC91", "#FAE5B8"],

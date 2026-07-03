@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Orange Blue Slate 6",
+  name: "Weathered Dock",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#3E6790", "#646774", "#6483A4", "#858892", "#AF873E", "#BD9E64"],

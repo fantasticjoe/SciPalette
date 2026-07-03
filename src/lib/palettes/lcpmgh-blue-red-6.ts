@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Blue Red 6",
+  name: "Aurora",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#391A53", "#3B4293", "#828387", "#8F1B26", "#91C6F2", "#974F91"],

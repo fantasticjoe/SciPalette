@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Orange 5",
+  name: "Sunrise Harbor",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#9BBBE1", "#BABABC", "#C8C2E4", "#E0B77F", "#F09BA0"],

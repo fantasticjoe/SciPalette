@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Pink Orange 6",
+  name: "Mauve Evening",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#000000", "#345684", "#878787", "#A21549", "#C3752B", "#DAC1A2"],

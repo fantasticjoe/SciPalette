@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Cyan Lime 7",
+  name: "Rainforest",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#004600", "#18BECF", "#78B428", "#7F7F7F", "#BCBD23", "#C8E63C", "#FFE494"],

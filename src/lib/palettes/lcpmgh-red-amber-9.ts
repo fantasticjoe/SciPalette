@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Amber 9",
+  name: "Adobe",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#389AB3", "#5CA9BB", "#858786", "#87BBAF", "#CAC658", "#E1B224", "#E7C21C", "#E97123", "#ED2225"],

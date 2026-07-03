@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Cyan 6",
+  name: "Reef Bloom",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#3AB5B3", "#5567B1", "#80C66D", "#954F97", "#B3D5F1", "#F0686C"],

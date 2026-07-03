@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Cyan Orange 7",
+  name: "Poolside",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#00ADEF", "#63BA45", "#D7DCBE", "#D9DDBA", "#E69C81", "#E6BA9D", "#E7CEA5"],

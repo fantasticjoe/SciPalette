@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Blue Amber Red 5",
+  name: "Big Top",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#2673EF", "#CD5257", "#E8E8E8", "#F2BA2F", "#FAEADF"],

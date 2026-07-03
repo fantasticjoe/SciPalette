@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Orange Red Amber 6",
+  name: "Bonfire Bay",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#3C9BC9", "#76CBB4", "#F88455", "#FC757B", "#FDCA93", "#FFE59B"],

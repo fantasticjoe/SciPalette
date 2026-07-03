@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Blue Orange 5",
+  name: "Dusk Ferry",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#0A87D7", "#6F5B9B", "#81AA2A", "#AEA3CD", "#B5711E"],

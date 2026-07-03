@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Pink 6",
+  name: "Velvet Night",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#000000", "#32183C", "#36659E", "#40B7AD", "#A21A54", "#E7724F"],

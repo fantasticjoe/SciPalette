@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Orange Amber 6",
+  name: "Mango Lassi",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#257D8B", "#68BED9", "#BFDFD2", "#EAA558", "#ED8D5A", "#EFCE87"],

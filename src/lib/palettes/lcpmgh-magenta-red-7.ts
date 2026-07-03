@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Magenta Red 7",
+  name: "Dried Rose",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#581036", "#6E8E9D", "#777777", "#97A4AA", "#A65655", "#B98E95", "#F3EAE1"],

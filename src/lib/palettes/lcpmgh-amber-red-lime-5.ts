@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Amber Red Lime 5",
+  name: "Chili & Lime",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#4F7D78", "#CC141E", "#D2D699", "#FFD153", "#FFECC2"],

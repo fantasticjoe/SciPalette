@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Teal 6",
+  name: "Harbor Sunset",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#168676", "#27447C", "#4871B3", "#991F22", "#B88640", "#E73C36"],

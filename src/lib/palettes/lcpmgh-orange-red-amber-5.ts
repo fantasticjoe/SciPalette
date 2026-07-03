@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Orange Red Amber 5",
+  name: "Campfire",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#95B6EC", "#D3D3D3", "#E98D83", "#FFCBAA", "#FFFBED"],

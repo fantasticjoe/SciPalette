@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Red Orange Green 6",
+  name: "Roadside Stand",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#547BB4", "#629C35", "#6C61AF", "#6F6F6F", "#C0321A", "#DD7C4F"],

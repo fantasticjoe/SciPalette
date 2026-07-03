@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Blue Red Orange 5",
+  name: "Fisherman's Wharf",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#000000", "#0071BD", "#C2272B", "#DAE9E4", "#FFF2D8"],

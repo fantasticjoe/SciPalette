@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Indigo Red 8",
+  name: "Velvet Bazaar",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#38917E", "#3C518F", "#4D0085", "#989ED9", "#A1D4A2", "#A47DC0", "#C6A550", "#DB7272"],

@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Amber Red 5",
+  name: "Coral Reef",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#237B9F", "#71BFB2", "#AD0B08", "#EC817E", "#FEE066"],

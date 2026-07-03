@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "Orange Green 6",
+  name: "Kitchen Garden",
   description: "Community-curated aesthetic palette from the lcpmgh scientific color collection. Balanced hues for clean multi-group categorical figures.",
   category: "categorical",
   colors: ["#4A4F7E", "#719AAC", "#72B063", "#94C6CD", "#B8DBB3", "#E29135"],
