@@ -1,0 +1,57 @@
+name: Publish Python package
+
+# Publishes packages/python to PyPI via Trusted Publishing (OIDC, no API token).
+# One-time PyPI setup required — see packages/python/RELEASING.md:
+#   PyPI project 'scipalette' -> Publishing -> add a GitHub publisher:
+#     owner: fantasticjoe, repo: SciPalette,
+#     workflow: publish-python.yml, environment: pypi
+# For the very first release, add it as a "pending publisher" before tagging.
+#
+# Trigger: push a tag like 'py-v0.1.0', or run manually.
+
+on:
+  push:
+    tags: ["py-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install build twine
+
+      - run: python -m build packages/python
+
+      - run: twine check packages/python/dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: packages/python/dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/scipalette/
+    permissions:
+      id-token: write # required for Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

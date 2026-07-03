@@ -9,7 +9,32 @@ your PyPI account. As of prep, the name **`scipalette` is available on PyPI**.
 - `twine check dist/*` → **PASSED** for both artifacts.
 - Metadata is complete (readme, license, classifiers, URLs, `Typed`).
 
-## One-time setup
+## Automated release via GitHub Actions (recommended)
+
+`.github/workflows/publish-python.yml` builds and publishes to PyPI with
+**Trusted Publishing** (OIDC — no API token stored anywhere).
+
+**One-time setup on PyPI** (before the first release):
+
+1. Sign in to PyPI → for a brand-new project, go to *Your projects → Publishing*
+   and add a **pending publisher** (or, once the project exists, its *Publishing*
+   tab). Values:
+   - Owner: `fantasticjoe`  ·  Repository: `SciPalette`
+   - Workflow: `publish-python.yml`  ·  Environment: `pypi`
+2. In GitHub → repo *Settings → Environments*, create an environment named
+   `pypi` (optionally add required reviewers to gate releases).
+
+**Each release:** bump `version` in `pyproject.toml`, then push a tag:
+
+```bash
+git tag py-v0.1.0
+git push origin py-v0.1.0
+```
+
+The workflow builds, runs `twine check`, and publishes. (Or trigger it manually
+from the Actions tab.) Prefer this over the manual steps below.
+
+## Manual release (one-time setup)
 
 ```bash
 python3 -m pip install --upgrade build twine
