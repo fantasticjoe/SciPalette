@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "munch",
+  name: "Munch",
   description: "Qualitative palette “munch” from the rtist collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#D03908", "#193236", "#7E724C", "#B8A463", "#DA7618"],

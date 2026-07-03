@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "desert",
+  name: "Desert",
   description: "Sequential palette “desert” from calecopal. Ordered light-to-dark progression for continuous data and heatmaps.",
   category: "sequential",
   colors: ["#F6EECF", "#ECD6AB", "#B09175", "#632D1F", "#291611"],

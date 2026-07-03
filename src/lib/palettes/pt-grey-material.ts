@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "grey material",
+  name: "Grey Material",
   description: "Sequential palette “grey material” from ggsci. Ordered light-to-dark progression for continuous data and heatmaps.",
   category: "sequential",
   colors: ["#FAFAFA", "#F5F5F5", "#EEEEEE", "#E0E0E0", "#BDBDBD", "#9E9E9E", "#757575", "#616161", "#424242", "#212121"],

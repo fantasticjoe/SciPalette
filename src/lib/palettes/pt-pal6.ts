@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "pal6",
+  name: "Carousel",
   description: "Qualitative palette “pal6” from the jcolors collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#558AA6", "#B1740F", "#D5006A", "#08585A", "#FFFD98", "#9449D2", "#BBBE64", "#D7263D"],

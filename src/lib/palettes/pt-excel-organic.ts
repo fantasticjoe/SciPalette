@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "excel Organic",
+  name: "Excel Organic",
   description: "Qualitative palette “excel Organic” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#83992A", "#3C9770", "#44709D", "#A23C33", "#D97828", "#DEB340"],

@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "up",
+  name: "Skyward",
   description: "Qualitative palette “up” from the yarrr collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#5F8CF4", "#DCD6FC", "#E27A48", "#605646", "#434159"],

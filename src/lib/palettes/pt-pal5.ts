@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "pal5",
+  name: "Pinwheel",
   description: "Qualitative palette “pal5” from the jcolors collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#628395", "#C5D86D", "#DB2763", "#17377A", "#FC471E", "#55DDE0"],

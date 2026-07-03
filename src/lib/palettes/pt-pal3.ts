@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "pal3",
+  name: "Spring Fair",
   description: "Qualitative palette “pal3” from the jcolors collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#66CD00", "#009ACD", "#FF4500", "#9A32CD", "#F5E400"],

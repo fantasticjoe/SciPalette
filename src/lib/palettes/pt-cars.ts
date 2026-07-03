@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "cars",
+  name: "Cars",
   description: "Qualitative palette “cars” from the yarrr collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#E7B08F", "#884C49", "#E0363A", "#6A1D1A", "#9DDAE6"],

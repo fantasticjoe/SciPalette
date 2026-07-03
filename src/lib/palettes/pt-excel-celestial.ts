@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "excel Celestial",
+  name: "Excel Celestial",
   description: "Qualitative palette “excel Celestial” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#AC3EC1", "#477BD1", "#46B298", "#90BA4C", "#DD9D31", "#E25247"],

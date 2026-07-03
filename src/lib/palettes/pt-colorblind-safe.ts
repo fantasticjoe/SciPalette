@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "colorblind safe",
+  name: "Colorblind Safe",
   description: "Qualitative palette “colorblind safe” from the ggprism collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#000000", "#FF0066", "#107F80", "#40007F", "#AA66FF", "#66CCFE"],

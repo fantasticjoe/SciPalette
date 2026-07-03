@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "earth",
+  name: "Terra",
   description: "Qualitative palette “earth” from the futurevisions collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#3B4B42", "#75AC42", "#B0D9CB", "#FFFFFE", "#FCF063", "#935932", "#642E2A"],

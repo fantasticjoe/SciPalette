@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "ADVANCED MATERIALS",
+  name: "Advanced Materials",
   description: "Community-curated aesthetic palette “ADVANCED MATERIALS” from color.amfe.space. Balanced hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#0A6DAF", "#A72061", "#926AAD", "#059244", "#AC5326", "#848385", "#D4E5F4", "#FBB9BA", "#F5EBF4", "#C2E3D0", "#F6E4D0", "#C9C9C9"],

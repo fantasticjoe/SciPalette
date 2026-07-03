@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "grand tour",
+  name: "Grand Tour",
   description: "Qualitative palette “grand tour” from the futurevisions collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#418D87", "#2B5E3D", "#73224E", "#AD2E37", "#E37D41", "#E9A144", "#F6EBD1"],

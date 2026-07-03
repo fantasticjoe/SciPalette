@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "titan",
+  name: "Titan",
   description: "Sequential palette “titan” from futurevisions. Ordered light-to-dark progression for continuous data and heatmaps.",
   category: "sequential",
   colors: ["#0C0C0B", "#58271A", "#752021", "#DF5730", "#DC942F", "#FDEE92"],

@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "shades of gray",
+  name: "Shades of Gray",
   description: "Qualitative palette “shades of gray” from the ggprism collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#000000", "#A0A0A4", "#808080", "#606060"],

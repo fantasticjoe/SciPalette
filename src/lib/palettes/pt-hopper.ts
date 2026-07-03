@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "hopper",
+  name: "Hopper",
   description: "Qualitative palette “hopper” from the rtist collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#772F19", "#EAE48D", "#629073", "#0F2732", "#1B2320"],

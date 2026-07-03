@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "SCIENCE",
+  name: "Science",
   description: "Community-curated aesthetic palette “SCIENCE” from color.amfe.space. Balanced hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#BD4DA3", "#8182BA", "#B58581", "#88C6E2", "#FBF065", "#C5E4E7"],

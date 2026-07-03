@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "spalette",
+  name: "Piñata",
   description: "Qualitative palette “spalette” from the awtools collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#9F248F", "#FFCE4E", "#017A4A", "#F9791E", "#244579", "#C6242D"],

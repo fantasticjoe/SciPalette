@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "excel Office Theme",
+  name: "Excel Office Theme",
   description: "Qualitative palette “excel Office Theme” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47"],

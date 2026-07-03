@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "raphael",
+  name: "Raphael",
   description: "Qualitative palette “raphael” from the rtist collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#FBE6C0", "#6B502C", "#BF2A1D", "#666581", "#E5A55E"],

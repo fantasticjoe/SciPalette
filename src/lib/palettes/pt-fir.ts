@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "fir",
+  name: "Fir",
   description: "Qualitative palette “fir” from the ggprism collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#336666", "#20B2AA", "#99CCCC", "#000000"],

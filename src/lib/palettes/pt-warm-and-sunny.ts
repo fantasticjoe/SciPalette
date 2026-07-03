@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "warm and sunny",
+  name: "Warm and Sunny",
   description: "Qualitative palette “warm and sunny” from the ggprism collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#F94040", "#FF6000", "#FFFF06", "#FCA92E", "#000000", "#FFC080", "#FF8000", "#CE0665"],

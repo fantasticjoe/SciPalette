@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "bigsur2",
+  name: "Big Sur 2",
   description: "Qualitative palette “bigsur2” from the calecopal collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#20618D", "#91AAC4", "#6B6C58", "#464724", "#83932D", "#CAB89F"],

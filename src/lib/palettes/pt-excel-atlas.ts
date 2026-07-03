@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "excel Atlas",
+  name: "Excel Atlas",
   description: "Qualitative palette “excel Atlas” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#F81B02", "#FC7715", "#AFBF41", "#50C49F", "#3B95C4", "#B560D4"],

@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "nolan ned",
+  name: "Nolan Ned",
   description: "Qualitative palette “nolan ned” from the ochRe collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#A89030", "#004878", "#78A890", "#000000", "#481800"],

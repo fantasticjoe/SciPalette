@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "mediumcontrast",
+  name: "Medium Contrast",
   description: "Qualitative palette “mediumcontrast” from the khroma collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#EECC66", "#EE99AA", "#6699CC", "#997700", "#994455", "#004488"],

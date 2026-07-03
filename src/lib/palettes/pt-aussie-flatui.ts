@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "aussie flatui",
+  name: "Aussie Flat UI",
   description: "Qualitative palette “aussie flatui” from the ggsci collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#F9CA24", "#F0932B", "#EB4D4B", "#6AB04C", "#C7ECEE", "#22A6B3", "#BE2EDD", "#4834D4", "#130F40", "#535C68"],

@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "excel Slipstream",
+  name: "Excel Slipstream",
   description: "Qualitative palette “excel Slipstream” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#4E67C8", "#5ECCF3", "#A7EA52", "#5DCEAF", "#FF8021", "#F14124"],

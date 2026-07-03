@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "bryce",
+  name: "Bryce",
   description: "Qualitative palette “bryce” from the werpals collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#9AD1EB", "#0097D6", "#A79998", "#032129", "#B98F00", "#883F39", "#FF692C", "#FFC78E", "#F5CEAF", "#F6F5F1"],

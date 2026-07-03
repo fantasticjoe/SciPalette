@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "excel Vapor Trail",
+  name: "Excel Vapor Trail",
   description: "Qualitative palette “excel Vapor Trail” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#DF2E28", "#FE801A", "#E9BF35", "#81BB42", "#32C7A9", "#4A9BDC"],

@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "jupiter",
+  name: "Jupiter",
   description: "Qualitative palette “jupiter” from the futurevisions collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#882B6A", "#EB9FAF", "#4E9678", "#303251", "#0C0D0E", "#BDC1D4"],

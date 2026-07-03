@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "candy bright",
+  name: "Candy Bright",
   description: "Qualitative palette “candy bright” from the ggprism collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#F71480", "#FF8000", "#808000", "#008000", "#0000FF", "#76069A"],

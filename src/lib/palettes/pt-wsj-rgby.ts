@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "wsj rgby",
+  name: "WSJ RGBY",
   description: "Qualitative palette “wsj rgby” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#D3BA68", "#D5695D", "#5D8CA8", "#65A479"],

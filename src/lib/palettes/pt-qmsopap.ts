@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "qMSOPap",
+  name: "Manila",
   description: "Qualitative palette “qMSOPap” from the Redmonder collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#FEFAC9", "#444D26", "#A5B592", "#F3A447", "#E7BC29", "#D092A7", "#9C85C0", "#809EC2"],

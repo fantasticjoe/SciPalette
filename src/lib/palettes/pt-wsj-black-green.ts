@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "wsj black green",
+  name: "WSJ Black Green",
   description: "Qualitative palette “wsj black green” from the ggthemes collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#000000", "#595959", "#59A77F", "#008856"],

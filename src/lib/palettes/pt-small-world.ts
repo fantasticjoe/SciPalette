@@ -1,7 +1,7 @@
 import type { PaletteSource } from "../types";
 
 const palette = {
-  name: "small world",
+  name: "Small World",
   description: "Qualitative palette “small world” from the werpals collection. Well-separated hues for multi-group categorical figures.",
   category: "categorical",
   colors: ["#00A2CE", "#B3331D", "#B6A756", "#122753", "#B86117", "#4D430C"],
