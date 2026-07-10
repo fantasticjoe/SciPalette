@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JournalThemes from "../../components/JournalThemes";
+---
+
+<BaseLayout
+  title="Journal Themes - Figure Styles for Major Journals"
+  description="Complete figure-style presets modeled on Nature, Science, Cell, NEJM, Lancet, and JAMA house styles, with copy-ready matplotlib rcParams and ggplot2 themes."
+>
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <JournalThemes client:load />
+  </main>
+</BaseLayout>

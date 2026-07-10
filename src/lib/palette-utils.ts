@@ -199,6 +199,22 @@ export function getSimilarPalettes(palette: Palette, limit: number = 4): Palette
   return similar;
 }
 
+/**
+ * Rank library palettes by perceptual color similarity to an arbitrary set of
+ * colors (e.g. hex codes pasted into the Palette Checker). Returns the closest
+ * palettes with a 0–1 similarity score, best first.
+ */
+export function findClosestPalettesByColors(colors: string[], limit = 6): { palette: Palette; similarity: number }[] {
+  if (colors.length === 0) {
+    return [];
+  }
+
+  return palettes
+    .map((palette) => ({ palette, similarity: getPaletteColorSimilarity(colors, palette.colors) }))
+    .sort((a, b) => b.similarity - a.similarity || a.palette.name.localeCompare(b.palette.name))
+    .slice(0, limit);
+}
+
 function getPaletteColorSimilarity(first: string[], second: string[]): number {
   const firstLabs = first.map(hexToOklabOrNull).filter((color): color is NonNullable<typeof color> => color !== null);
   const secondLabs = second.map(hexToOklabOrNull).filter((color): color is NonNullable<typeof color> => color !== null);

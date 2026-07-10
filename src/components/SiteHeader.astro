@@ -1,6 +1,6 @@
 ---
-import { ChevronDown, FlaskConical, GitCompare, Heart, Info, Menu, Palette, Send, Sparkles, Terminal } from "lucide-react";
-import { siteConfig } from "../lib/site";
+import { BadgeCheck, ChevronDown, FlaskConical, GitCompare, Heart, Info, Menu, Palette, Send, SlidersHorizontal, Sparkles, Star, Terminal, Waves } from "lucide-react";
+import { siteConfig, navItemsByGroup } from "../lib/site";
 import SiteMark from "./SiteMark.astro";
 
 const navIcons = {
@@ -8,16 +8,24 @@ const navIcons = {
   recommend: Sparkles,
   compare: GitCompare,
   art2pal: FlaskConical,
+  checker: BadgeCheck,
+  ramp: Waves,
+  themes: SlidersHorizontal,
+  favorites: Star,
   skill: Terminal,
   contribute: Send,
   about: Info,
   credits: Heart,
 } as const;
 
-// Keep the core tools on the bar; tuck resource/meta links under a "More" dropdown.
-const primaryIds = new Set(["palettes", "recommend", "compare", "art2pal"]);
-const primaryNav = siteConfig.navigation.filter((item) => primaryIds.has(item.id));
-const moreNav = siteConfig.navigation.filter((item) => !primaryIds.has(item.id));
+const primaryNav = navItemsByGroup("primary");
+const studioNav = navItemsByGroup("studio");
+const resourcesNav = navItemsByGroup("resources");
+
+const dropdowns = [
+  { label: "Studio", items: studioNav },
+  { label: "Resources", items: resourcesNav },
+];
 ---
 
 <header class="relative z-50 border-b border-[#dadcd6] bg-[rgb(248_245_236_/_0.94)]">
@@ -39,29 +47,31 @@ const moreNav = siteConfig.navigation.filter((item) => !primaryIds.has(item.id))
           </a>
         );
       })}
-      <details class="sp-nav-more relative">
-        <summary
-          class="inline-flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 transition-colors hover:bg-[rgb(122_158_141_/_0.1)] hover:text-[#212c33] [&::-webkit-details-marker]:hidden"
-          aria-label="More navigation"
-        >
-          More
-          <ChevronDown class="h-3.5 w-3.5 transition-transform" aria-hidden="true" />
-        </summary>
-        <div class="absolute right-0 top-12 z-[60] w-52 border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
-          {moreNav.map((item) => {
-            const Icon = navIcons[item.id];
-            return (
-              <a
-                href={item.href}
-                class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-[rgb(33_44_51_/_0.72)] transition-colors hover:bg-[rgb(122_158_141_/_0.12)] hover:text-[#212c33]"
-              >
-                <Icon class="h-4 w-4 text-[#4f6d5f]" aria-hidden="true" />
-                {item.label}
-              </a>
-            );
-          })}
-        </div>
-      </details>
+      {dropdowns.map((dropdown) => (
+        <details class="sp-nav-more relative">
+          <summary
+            class="inline-flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 transition-colors hover:bg-[rgb(122_158_141_/_0.1)] hover:text-[#212c33] [&::-webkit-details-marker]:hidden"
+            aria-label={`${dropdown.label} menu`}
+          >
+            {dropdown.label}
+            <ChevronDown class="h-3.5 w-3.5 transition-transform" aria-hidden="true" />
+          </summary>
+          <div class="absolute right-0 top-12 z-[60] w-56 border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
+            {dropdown.items.map((item) => {
+              const Icon = navIcons[item.id];
+              return (
+                <a
+                  href={item.href}
+                  class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-[rgb(33_44_51_/_0.72)] transition-colors hover:bg-[rgb(122_158_141_/_0.12)] hover:text-[#212c33]"
+                >
+                  <Icon class="h-4 w-4 text-[#4f6d5f]" aria-hidden="true" />
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+        </details>
+      ))}
     </div>
     <details class="relative md:hidden">
       <summary
@@ -71,7 +81,7 @@ const moreNav = siteConfig.navigation.filter((item) => !primaryIds.has(item.id))
         <Menu class="h-4 w-4" aria-hidden="true" />
         Menu
       </summary>
-      <div class="absolute right-0 top-12 z-[60] w-56 border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
+      <div class="absolute right-0 top-12 z-[60] max-h-[70vh] w-60 overflow-y-auto border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
         {siteConfig.navigation.map((item) => {
           const Icon = navIcons[item.id];
           return (

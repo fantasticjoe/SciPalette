@@ -1,6 +1,7 @@
 import type { PaletteCardData } from "../lib/types";
 import { BadgeList } from "./BadgeList";
 import { CopyButton } from "./CopyButton";
+import { FavoriteButton } from "./FavoriteButton";
 import { CheckCircle2, Code2, Eye } from "lucide-react";
 import { generatePythonCode, generateRCode } from "../lib/palette-format";
 
@@ -26,6 +27,7 @@ export default function PaletteCard({ palette, className }: PaletteCardProps) {
         <div className="absolute right-6 top-6 whitespace-nowrap border border-[#dadcd6] bg-[rgb(248_245_236_/_0.92)] px-2.5 py-1 text-xs font-bold text-[#212c33] shadow-sm">
           {palette.colors.length} colors
         </div>
+        <FavoriteButton paletteId={palette.id} className="absolute left-6 top-6" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

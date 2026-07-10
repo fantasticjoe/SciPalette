@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RampStudio from "../../components/RampStudio";
+---
+
+<BaseLayout
+  title="Ramp Studio - Build Custom Color Ramps"
+  description="Generate perceptually even sequential and diverging color ramps from your own anchor colors, with live quality checks for uniformity, lightness ordering, and colorblind separation."
+>
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <RampStudio client:load />
+  </main>
+</BaseLayout>

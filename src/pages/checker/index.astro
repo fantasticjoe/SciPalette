@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PaletteChecker from "../../components/PaletteChecker";
+---
+
+<BaseLayout
+  title="Palette Checker - Audit Your Figure Colors"
+  description="Paste the colors from an existing figure (or extract them from an image) and get a colorblind and grayscale accessibility report plus the closest publication-ready SciPalette alternatives."
+>
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <PaletteChecker client:load />
+  </main>
+</BaseLayout>

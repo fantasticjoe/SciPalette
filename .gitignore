@@ -48,6 +48,7 @@ next-env.d.ts
 /.claude/
 /.codex/
 /.trellis/
+/.omc/
 
 # python artifacts
 __pycache__/
