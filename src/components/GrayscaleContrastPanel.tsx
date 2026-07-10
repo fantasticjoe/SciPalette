@@ -2,7 +2,7 @@ import type { Palette } from "../lib/types";
 import { getGrayscaleContrastReport, rgbToGrayscaleLuminance } from "../lib/grayscale-contrast";
 
 interface GrayscaleContrastPanelProps {
-  palette: Palette;
+  palette: Pick<Palette, "colors">;
 }
 
 function formatRatio(value: number): string {

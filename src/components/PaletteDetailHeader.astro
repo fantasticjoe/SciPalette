@@ -42,14 +42,14 @@ const { palette } = Astro.props;
   {palette.recommendedFor.length > 0 && (
     <div class="mb-4">
       <h3 class="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Recommended for</h3>
-      <BadgeList items={palette.recommendedFor} client:load />
+      <BadgeList items={palette.recommendedFor} />
     </div>
   )}
 
   {palette.tags.length > 0 && (
     <div>
       <h3 class="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Tags</h3>
-      <BadgeList items={palette.tags} variant="default" client:load />
+      <BadgeList items={palette.tags} variant="default" />
     </div>
   )}
 </section>

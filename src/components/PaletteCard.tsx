@@ -1,11 +1,11 @@
-import type { Palette } from "../lib/types";
+import type { PaletteCardData } from "../lib/types";
 import { BadgeList } from "./BadgeList";
 import { CopyButton } from "./CopyButton";
 import { CheckCircle2, Code2, Eye } from "lucide-react";
-import { generatePythonCode, generateRCode } from "../lib/palette-utils";
+import { generatePythonCode, generateRCode } from "../lib/palette-format";
 
 interface PaletteCardProps {
-  palette: Palette;
+  palette: PaletteCardData;
   className?: string;
 }
 

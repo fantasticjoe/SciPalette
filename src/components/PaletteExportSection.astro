@@ -10,5 +10,5 @@ const { palette } = Astro.props;
 ---
 
 <section class="sp-panel sp-lift border-[#dadcd6] bg-[rgb(251_249_242_/_0.78)] p-6 sm:p-8">
-  <CodeExport palette={palette} client:visible />
+  <CodeExport palette={{ name: palette.name, colors: palette.colors }} client:visible />
 </section>

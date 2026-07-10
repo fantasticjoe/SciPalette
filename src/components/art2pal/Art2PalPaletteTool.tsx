@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Check, FlaskConical, Sparkles } from "lucide-react";
 import type { CandidateColorSet, GeneratedPalette } from "../../lib/art2pal/palette";
-import { generateArt2PalPalettes } from "../../lib/art2pal/palette";
+import { extractArt2PalCandidates, generateArt2PalPalettes } from "../../lib/art2pal/palette";
 import { isSupportedImage, loadImageToCanvas, type ImageProcessingResult } from "../../lib/art2pal/image";
 import type { PaletteExportFormat } from "../../lib/art2pal/export";
 import { safeCopyText } from "../../lib/art2pal/clipboard";
@@ -63,6 +63,19 @@ export default function Art2PalPaletteTool() {
   const [seed, setSeed] = useState(11);
   const [formats, setFormats] = useState(INITIAL_FORMATS);
   const [copyStatus, setCopyStatus] = useState<{ message: string; ok: boolean } | undefined>();
+  // Candidate extraction (the expensive k-means pass) is cached per image+seed so
+  // changing the categorical count only re-selects colors from the same candidates.
+  const candidatesCache = useRef<{ pixels: ImageProcessingResult["pixels"]; seed: number; candidates: CandidateColorSet } | null>(null);
+
+  useEffect(() => {
+    // Release the uploaded image preview when it is replaced or on unmount.
+    const url = image?.previewUrl;
+    return () => {
+      if (url?.startsWith("blob:")) {
+        URL.revokeObjectURL(url);
+      }
+    };
+  }, [image?.previewUrl]);
 
   const paletteList = useMemo(() => (palettes ? [palettes.categorical, palettes.sequential, palettes.diverging, palettes.neutral] : []), [palettes]);
 
@@ -79,7 +92,11 @@ export default function Art2PalPaletteTool() {
     setState("calculating");
     window.setTimeout(() => {
       try {
-        const result = generateArt2PalPalettes(pixels, { categoricalCount: nextCount, seed: nextSeed });
+        const cached = candidatesCache.current;
+        const candidates =
+          cached && cached.pixels === pixels && cached.seed === nextSeed ? cached.candidates : extractArt2PalCandidates(pixels, nextSeed);
+        candidatesCache.current = { pixels, seed: nextSeed, candidates };
+        const result = generateArt2PalPalettes(pixels, { categoricalCount: nextCount, seed: nextSeed, candidates });
         setPalettes({
           status: result.status,
           candidates: result.candidates,

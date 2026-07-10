@@ -51,12 +51,25 @@ function seededRandom(seed: number): () => number {
 
 export function sampleImageData(data: Uint8ClampedArray, width: number, height: number, maxSamples: number, seed = 42): RgbColor[] {
   const totalPixels = width * height;
-  const targetSamples = Math.min(totalPixels, maxSamples);
-  const random = seededRandom(seed);
-  const sampledIndexes = new Set<number>();
   const pixels: RgbColor[] = [];
 
-  while (sampledIndexes.size < targetSamples) {
+  // Small images need every pixel anyway; skip the random draw (which would
+  // behave like a coupon-collector loop when the target is the whole image).
+  if (totalPixels <= maxSamples) {
+    for (let sampledIndex = 0; sampledIndex < totalPixels; sampledIndex += 1) {
+      const index = sampledIndex * 4;
+      if (data[index + 3] < 24) {
+        continue;
+      }
+      pixels.push({ r: data[index], g: data[index + 1], b: data[index + 2] });
+    }
+    return pixels;
+  }
+
+  const random = seededRandom(seed);
+  const sampledIndexes = new Set<number>();
+
+  while (sampledIndexes.size < maxSamples) {
     sampledIndexes.add(Math.floor(random() * totalPixels));
   }
 
@@ -105,6 +118,8 @@ export async function loadImageToCanvas(file: File, options: ImageProcessingOpti
     originalWidth,
     originalHeight,
     wasResized: dimensions.wasResized,
-    previewUrl: canvas.toDataURL("image/jpeg", 0.9),
+    // Show the original file directly: no blocking JPEG re-encode, and PNG/WebP
+    // transparency is preserved. The caller revokes the URL when done.
+    previewUrl: URL.createObjectURL(file),
   };
 }

@@ -1,4 +1,4 @@
-import { hexToRgb } from "../lib/palette-utils";
+import { hexToRgb } from "../lib/palette-format";
 import { CopyButton } from "./CopyButton";
 
 interface ColorSwatchProps {

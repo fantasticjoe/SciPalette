@@ -8,7 +8,7 @@ import {
 import { PlotPreview } from "./PlotPreview";
 
 interface ColorVisionPreviewProps {
-  palette: Palette;
+  palette: Pick<Palette, "colors" | "recommendedFor">;
 }
 
 export function ColorVisionPreview({ palette }: ColorVisionPreviewProps) {

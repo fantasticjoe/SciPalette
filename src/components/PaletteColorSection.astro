@@ -1,5 +1,5 @@
 ---
-import { ColorSwatch } from "./ColorSwatch";
+import { PaletteColorGrid } from "./PaletteColorGrid";
 import { SwatchBook } from "lucide-react";
 import type { Palette } from "../lib/types";
 
@@ -15,9 +15,5 @@ const { palette } = Astro.props;
     <SwatchBook class="h-6 w-6 text-[#4f6d5f]" aria-hidden="true" />
     Colors
   </h2>
-  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-    {palette.colors.map((color) => (
-      <ColorSwatch color={color} showDetails client:visible />
-    ))}
-  </div>
+  <PaletteColorGrid colors={palette.colors} client:visible />
 </section>

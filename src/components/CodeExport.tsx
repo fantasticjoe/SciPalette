@@ -8,12 +8,12 @@ import {
   generateSeuratCode,
   generateGraphPadCode,
   generateHexList,
-} from "../lib/palette-utils";
+} from "../lib/palette-format";
 import { createAdobeAseBuffer, createAdobeAseFilename } from "../lib/adobe-ase";
 import { CopyButton } from "./CopyButton";
 
 interface CodeExportProps {
-  palette: Palette;
+  palette: Pick<Palette, "name" | "colors">;
 }
 
 type CodeTab = "hex" | "python" | "r" | "scanpy" | "seurat" | "graphpad";

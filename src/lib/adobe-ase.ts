@@ -1,4 +1,4 @@
-import { hexToRgb } from "./palette-utils";
+import { hexToRgb } from "./palette-format";
 
 type AseColor = {
   name: string;

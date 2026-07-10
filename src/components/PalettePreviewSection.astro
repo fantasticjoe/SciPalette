@@ -31,7 +31,7 @@ const visiblePreviews = previewTypes.filter(({ type }) => palette.recommendedFor
       {visiblePreviews.map(({ type, label }) => (
         <div class="sp-panel sp-lift border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
           <h3 class="mb-3 text-sm font-bold text-[#212c33]">{label}</h3>
-          <PlotPreview palette={palette} type={type} client:visible />
+          <PlotPreview palette={{ colors: palette.colors }} type={type} client:visible />
         </div>
       ))}
     </div>

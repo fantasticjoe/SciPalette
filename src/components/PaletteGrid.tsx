@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import type { Palette } from "../lib/types";
+import type { PaletteCardData } from "../lib/types";
 import PaletteCard from "./PaletteCard";
 
 interface PaletteGridProps {
-  palettes: Palette[];
+  palettes: PaletteCardData[];
   /** How many cards to render before a "show more" control appears. */
   pageSize?: number;
 }

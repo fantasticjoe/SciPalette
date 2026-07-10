@@ -1,6 +1,7 @@
 ---
 import { GitCompare } from "lucide-react";
 import PaletteGrid from "./PaletteGrid";
+import { toPaletteCardData } from "../lib/palette-format";
 import type { Palette } from "../lib/types";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { palettes } = Astro.props;
+const cardPalettes = palettes.map(toPaletteCardData);
 ---
 
 {palettes.length > 0 && (
@@ -16,6 +18,6 @@ const { palettes } = Astro.props;
       <GitCompare class="h-6 w-6 text-[#4f6d5f]" aria-hidden="true" />
       Similar palettes
     </h2>
-    <PaletteGrid palettes={palettes} client:visible />
+    <PaletteGrid palettes={cardPalettes} client:visible />
   </section>
 )}

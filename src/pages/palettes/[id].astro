@@ -42,10 +42,10 @@ const similarPalettes = getSimilarPalettes(palette);
         <PaletteDetailHeader palette={palette} />
         <PaletteColorSection palette={palette} />
         <PalettePreviewSection palette={palette} />
-        <ColorVisionPreview palette={palette} client:visible />
-        <GrayscaleContrastPanel palette={palette} client:visible />
+        <ColorVisionPreview palette={{ colors: palette.colors, recommendedFor: palette.recommendedFor }} client:visible />
+        <GrayscaleContrastPanel palette={{ colors: palette.colors }} client:visible />
         {(palette.category === "sequential" || palette.category === "diverging" || palette.category === "heatmap") && (
-          <ColorResampler palette={palette} client:visible />
+          <ColorResampler palette={{ colors: palette.colors }} client:visible />
         )}
         <PaletteExportSection palette={palette} />
         <SimilarPalettesSection palettes={similarPalettes} />

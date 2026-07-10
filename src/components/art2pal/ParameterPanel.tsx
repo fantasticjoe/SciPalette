@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 
 type ParameterPanelProps = {
@@ -8,11 +9,28 @@ type ParameterPanelProps = {
 };
 
 export function ParameterPanel({ categoricalCount, canRegenerate, onCategoricalCountChange, onRegenerate }: ParameterPanelProps) {
+  // The number field keeps a local draft while typing so intermediate values
+  // like the "1" in "12" are not clamped (and recomputed) on every keystroke.
+  const [draft, setDraft] = useState(String(categoricalCount));
+
+  useEffect(() => {
+    setDraft(String(categoricalCount));
+  }, [categoricalCount]);
+
   const setCount = (value: number) => {
     if (!Number.isFinite(value)) {
       return;
     }
     onCategoricalCountChange(Math.max(4, Math.min(20, value)));
+  };
+
+  const commitDraft = () => {
+    const value = Number(draft);
+    if (Number.isFinite(value) && draft.trim() !== "") {
+      setCount(value);
+    } else {
+      setDraft(String(categoricalCount));
+    }
   };
 
   return (
@@ -30,10 +48,15 @@ export function ParameterPanel({ categoricalCount, canRegenerate, onCategoricalC
               type="number"
               min={4}
               max={20}
-              value={categoricalCount}
+              value={draft}
               aria-label="Categorical color count"
-              onInput={(event) => setCount(Number(event.currentTarget.value))}
-              onChange={(event) => setCount(Number(event.target.value))}
+              onChange={(event) => setDraft(event.target.value)}
+              onBlur={commitDraft}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  commitDraft();
+                }
+              }}
             />
           </span>
           <input
@@ -46,7 +69,6 @@ export function ParameterPanel({ categoricalCount, canRegenerate, onCategoricalC
             step={1}
             value={categoricalCount}
             className="mt-3 w-full accent-[#4f6d5f]"
-            onInput={(event) => setCount(Number(event.currentTarget.value))}
             onChange={(event) => setCount(Number(event.target.value))}
           />
           <span className="mt-1 block text-xs font-medium text-[rgb(33_44_51_/_0.56)]">Use 4-20 colors for cell types, groups, or clusters. When the image has fewer distinct hues than requested categories, Art2Pal expands additional colors from the source palette.</span>

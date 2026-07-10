@@ -37,7 +37,20 @@ type SeedOption = {
 
 type Art2PalGenerateOptions = SeedOption & {
   categoricalCount?: number;
+  /** Reuse candidates from a previous extraction of the same pixels+seed, skipping the k-means pass. */
+  candidates?: CandidateColorSet;
 };
+
+/**
+ * Candidate extraction is independent of the requested categorical count so
+ * the result can be cached: changing the count slider only re-selects colors
+ * from the same candidate set instead of re-clustering the image.
+ */
+const CANDIDATE_CLUSTER_COUNT = 64;
+
+export function extractArt2PalCandidates(pixels: RgbColor[], seed = 42): CandidateColorSet {
+  return extractCandidateColors(pixels, { k: CANDIDATE_CLUSTER_COUNT, seed });
+}
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -351,8 +364,7 @@ export function generateArt2PalPalettes(
   options: Art2PalGenerateOptions = {}
 ): Art2PalPaletteResult {
   const categoricalCount = clampCategoricalCount(options.categoricalCount);
-  const candidateClusterCount = clamp(Math.max(32, categoricalCount * 3), 32, 64);
-  const candidates = extractCandidateColors(pixels, { k: candidateClusterCount, seed: options.seed ?? 42 });
+  const candidates = options.candidates ?? extractArt2PalCandidates(pixels, options.seed ?? 42);
   const hasEnoughMainColors = candidates.main.length >= 3;
   const hasAnyCategoricalSource =
     (candidates.main.length >= 2 ? candidates.main : candidates.all.filter((candidate) => candidate.pool !== "rejected")).length > 0;

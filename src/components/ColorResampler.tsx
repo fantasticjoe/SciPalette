@@ -4,7 +4,7 @@ import { resamplePalette } from "../lib/palette-resample";
 import { Check, Copy } from "lucide-react";
 
 interface ColorResamplerProps {
-  palette: Palette;
+  palette: Pick<Palette, "colors">;
 }
 
 const MIN_COLORS = 2;

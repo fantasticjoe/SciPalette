@@ -3,7 +3,7 @@ import * as d3 from "d3";
 import type { Palette } from "../lib/types";
 
 interface PlotPreviewProps {
-  palette: Palette;
+  palette: Pick<Palette, "colors">;
   type: "bar" | "line" | "scatter" | "umap" | "heatmap" | "volcano";
   colors?: string[];
 }
