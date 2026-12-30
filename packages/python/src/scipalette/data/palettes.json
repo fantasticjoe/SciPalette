@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-05-24T00:00:00.000Z",
-  "count": 800,
+  "generatedAt": "2026-12-27T13:16:30.000Z",
+  "count": 940,
   "palettes": [
     {
       "id": "sp-mfaoogfvb5tr",
@@ -4895,6 +4895,7 @@
         "umap"
       ],
       "tags": [
+        "clinical",
         "publication",
         "categorical",
         "multi-group",
@@ -5093,7 +5094,7 @@
     {
       "id": "sp-cgk78ocjoxg1",
       "name": "GSEA",
-      "description": "Discrete qualitative palette in the GSEA journal style, as packaged in ggsci. Ideal for multi-group comparisons in publication figures.",
+      "description": "Blue to red palette from GSEA GenePattern via ggsci for comparing expression values across samples.",
       "category": "categorical",
       "colors": [
         "#4500AC",
@@ -5121,7 +5122,8 @@
         "categorical",
         "multi-group",
         "lcpmgh",
-        "journal"
+        "expression",
+        "enrichment"
       ],
       "colorblindSafe": false,
       "colorblindScore": 2,
@@ -5258,6 +5260,7 @@
         "boxplot"
       ],
       "tags": [
+        "clinical",
         "publication",
         "categorical",
         "multi-group",
@@ -5295,6 +5298,7 @@
         "umap"
       ],
       "tags": [
+        "clinical",
         "publication",
         "categorical",
         "multi-group",
@@ -5331,6 +5335,7 @@
         "umap"
       ],
       "tags": [
+        "clinical",
         "publication",
         "categorical",
         "multi-group",
@@ -5434,6 +5439,7 @@
         "umap"
       ],
       "tags": [
+        "clinical",
         "publication",
         "categorical",
         "multi-group",
@@ -19660,6 +19666,7 @@
         "umap"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "amfe",
@@ -19695,6 +19702,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "amfe",
@@ -19728,6 +19736,8 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
+        "clinical",
         "categorical",
         "multi-group",
         "amfe",
@@ -19769,6 +19779,8 @@
         "umap"
       ],
       "tags": [
+        "journal",
+        "clinical",
         "categorical",
         "multi-group",
         "amfe",
@@ -19915,6 +19927,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "amfe",
@@ -19950,6 +19963,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "amfe",
@@ -22045,6 +22059,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "peptide",
@@ -22075,6 +22090,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "peptide",
@@ -22105,6 +22121,8 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
+        "clinical",
         "categorical",
         "multi-group",
         "peptide",
@@ -22135,6 +22153,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "peptide",
@@ -22165,6 +22184,8 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
+        "clinical",
         "categorical",
         "multi-group",
         "peptide",
@@ -22195,6 +22216,8 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
+        "clinical",
         "categorical",
         "multi-group",
         "peptide",
@@ -22285,6 +22308,8 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
+        "clinical",
         "categorical",
         "multi-group",
         "peptide",
@@ -22795,6 +22820,7 @@
         "boxplot"
       ],
       "tags": [
+        "journal",
         "categorical",
         "multi-group",
         "peptide",
@@ -25481,6 +25507,4527 @@
       "background": "white",
       "source": "lab.peptide.ink",
       "url": "/palettes/sp-h00tcrm1j046/"
+    },
+    {
+      "id": "sp-9tm4yvpm1tx5",
+      "name": "Nature style · Atlas compartments",
+      "description": "Use one hue per tissue compartment and repeat it across the embedding and spatial map.",
+      "category": "categorical",
+      "colors": [
+        "#275887",
+        "#D96B49",
+        "#38A18A",
+        "#8460A3",
+        "#D7AC43",
+        "#844449",
+        "#81B7D0"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter",
+        "bar"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Nature",
+        "single-cell",
+        "spatial",
+        "clusters"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 67,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Nature-inspired figure design",
+      "url": "/palettes/sp-9tm4yvpm1tx5/"
+    },
+    {
+      "id": "sp-mf1pfesc0y4d",
+      "name": "Nature style · Spatial abundance",
+      "description": "Map increasing abundance across tissue spots on a light canvas.",
+      "category": "sequential",
+      "colors": [
+        "#FAF9E8",
+        "#D9EFC1",
+        "#A2D79D",
+        "#6EBF87",
+        "#38A179",
+        "#0E7C66",
+        "#135557",
+        "#132E3F"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "heatmap",
+        "umap"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Nature",
+        "spatial",
+        "expression",
+        "abundance"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 91,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Nature-inspired figure design",
+      "url": "/palettes/sp-mf1pfesc0y4d/"
+    },
+    {
+      "id": "sp-m4d6yftipsat",
+      "name": "Nature style · Fold changes",
+      "description": "Use blue for decreases, gray for the unselected cloud and red for increases.",
+      "category": "categorical",
+      "colors": [
+        "#33629C",
+        "#BFC3C7",
+        "#CE4937"
+      ],
+      "recommendedFor": [
+        "volcano",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Nature",
+        "differential",
+        "volcano",
+        "logFC"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 86,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Nature-inspired figure design",
+      "url": "/palettes/sp-m4d6yftipsat/"
+    },
+    {
+      "id": "sp-hktiif8qrdno",
+      "name": "Nature style · Connectivity matrix",
+      "description": "Center the scale at zero to compare negative and positive network associations.",
+      "category": "diverging",
+      "colors": [
+        "#32305F",
+        "#584F90",
+        "#8D80B2",
+        "#C5BBD6",
+        "#F7F6F5",
+        "#BBDCD1",
+        "#74B7A7",
+        "#268375",
+        "#005249"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Nature",
+        "association",
+        "correlation",
+        "network"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 53,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Nature-inspired figure design",
+      "url": "/palettes/sp-hktiif8qrdno/"
+    },
+    {
+      "id": "sp-b6gx2uqjngke",
+      "name": "Science style · Longitudinal groups",
+      "description": "Keep cohort colors fixed across visits and pair them with distinct line styles.",
+      "category": "categorical",
+      "colors": [
+        "#283B75",
+        "#BD3732",
+        "#168679",
+        "#D09026"
+      ],
+      "recommendedFor": [
+        "line",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Science",
+        "time-series",
+        "trajectories"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Science-inspired figure design",
+      "url": "/palettes/sp-b6gx2uqjngke/"
+    },
+    {
+      "id": "sp-rqdpvm4ycf9b",
+      "name": "Science style · Climate anomaly",
+      "description": "Show departures from a fixed climate baseline with an explicit zero midpoint.",
+      "category": "diverging",
+      "colors": [
+        "#24145D",
+        "#3246A9",
+        "#4785CE",
+        "#9FCDEE",
+        "#F7FAFA",
+        "#FFDDA1",
+        "#F19C54",
+        "#C64C20",
+        "#761232"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Science",
+        "environment",
+        "anomaly",
+        "climate"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 96,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Science-inspired figure design",
+      "url": "/palettes/sp-rqdpvm4ycf9b/"
+    },
+    {
+      "id": "sp-h0wxy3q7sisw",
+      "name": "Science style · Field observations",
+      "description": "Distinguish sampling regions on maps and carry the same keys into summary plots.",
+      "category": "categorical",
+      "colors": [
+        "#613683",
+        "#198C85",
+        "#D67D20",
+        "#323C4D",
+        "#B0C348"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "bar",
+        "boxplot"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Science",
+        "environment",
+        "ecology",
+        "survey"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 70,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Science-inspired figure design",
+      "url": "/palettes/sp-h0wxy3q7sisw/"
+    },
+    {
+      "id": "sp-skwbd9ck346y",
+      "name": "Science style · Photon intensity",
+      "description": "Display a single image channel from dark background to bright signal with a shared scale.",
+      "category": "sequential",
+      "colors": [
+        "#0C0B20",
+        "#251B45",
+        "#492B6F",
+        "#7D3E84",
+        "#B55173",
+        "#DE744F",
+        "#F5AA55",
+        "#F8DB8C",
+        "#FFF9DD"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Science",
+        "imaging",
+        "microscopy",
+        "intensity"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 98,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Science-inspired figure design",
+      "url": "/palettes/sp-skwbd9ck346y/"
+    },
+    {
+      "id": "sp-v02hz5ya2tx6",
+      "name": "Cell style · Lineage branches",
+      "description": "Assign one hue to each lineage and retain the labels on matching trajectories.",
+      "category": "categorical",
+      "colors": [
+        "#513786",
+        "#DC6085",
+        "#21789E",
+        "#84B865",
+        "#E29932",
+        "#953D33"
+      ],
+      "recommendedFor": [
+        "umap",
+        "line",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Cell",
+        "single-cell",
+        "trajectories",
+        "time-series"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 62,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Cell-inspired figure design",
+      "url": "/palettes/sp-v02hz5ya2tx6/"
+    },
+    {
+      "id": "sp-drrhf47u718o",
+      "name": "Cell style · Marker expression",
+      "description": "Show low to high marker intensity with a violet sequence shared across panels.",
+      "category": "heatmap",
+      "colors": [
+        "#FAF6FA",
+        "#EFDCEC",
+        "#E6AED0",
+        "#D77AB2",
+        "#C4468D",
+        "#98296F",
+        "#661855",
+        "#310F35"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "umap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Cell",
+        "expression",
+        "single-cell",
+        "markers"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 89,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Cell-inspired figure design",
+      "url": "/palettes/sp-drrhf47u718o/"
+    },
+    {
+      "id": "sp-lw5y0bwvb25v",
+      "name": "Cell style · Paired channels",
+      "description": "Use cyan and magenta for two channels on black. Include separate grayscale views.",
+      "category": "categorical",
+      "colors": [
+        "#46F3EB",
+        "#B72B82"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "bar"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Cell",
+        "imaging",
+        "microscopy",
+        "channels"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Cell-inspired figure design",
+      "url": "/palettes/sp-lw5y0bwvb25v/"
+    },
+    {
+      "id": "sp-x69naw77a17y",
+      "name": "Cell style · Cluster residuals",
+      "description": "Center residuals on zero to compare overrepresented and underrepresented clusters.",
+      "category": "diverging",
+      "colors": [
+        "#153D40",
+        "#247264",
+        "#67A685",
+        "#B4D5AF",
+        "#F5F5EE",
+        "#E7BECC",
+        "#CA7FA1",
+        "#993D77",
+        "#5C174F"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Cell",
+        "single-cell",
+        "association",
+        "residuals"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 84,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Cell-inspired figure design",
+      "url": "/palettes/sp-x69naw77a17y/"
+    },
+    {
+      "id": "sp-zxu94au75jwe",
+      "name": "NEJM style · Survival curves",
+      "description": "Use direct labels and different line styles for two Kaplan–Meier curves.",
+      "category": "categorical",
+      "colors": [
+        "#003C69",
+        "#D56937"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "NEJM",
+        "survival",
+        "clinical",
+        "Kaplan-Meier"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 100,
+      "background": "white",
+      "source": "Original SciPalette research expansion · NEJM-inspired figure design",
+      "url": "/palettes/sp-zxu94au75jwe/"
+    },
+    {
+      "id": "sp-16hbchs1irlp",
+      "name": "NEJM style · Trial arms",
+      "description": "Compare three trial groups and reuse the same colors for individual observations.",
+      "category": "categorical",
+      "colors": [
+        "#10293C",
+        "#EDB04B",
+        "#286C75"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "NEJM",
+        "clinical",
+        "cohorts",
+        "trial"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 100,
+      "background": "white",
+      "source": "Original SciPalette research expansion · NEJM-inspired figure design",
+      "url": "/palettes/sp-16hbchs1irlp/"
+    },
+    {
+      "id": "sp-kf06q98g5lel",
+      "name": "NEJM style · Follow-up visits",
+      "description": "Order follow-up visits from light to dark in paired panels.",
+      "category": "sequential",
+      "colors": [
+        "#D6F1F5",
+        "#84D1DD",
+        "#37ABC8",
+        "#137A90",
+        "#0D4F62",
+        "#0B2837"
+      ],
+      "recommendedFor": [
+        "line",
+        "bar",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "NEJM",
+        "time-series",
+        "clinical",
+        "longitudinal"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 92,
+      "background": "white",
+      "source": "Original SciPalette research expansion · NEJM-inspired figure design",
+      "url": "/palettes/sp-kf06q98g5lel/"
+    },
+    {
+      "id": "sp-dyvzh135ojwv",
+      "name": "Lancet style · Incidence by region",
+      "description": "Encode rates from low to high with a fixed legend across regional panels.",
+      "category": "sequential",
+      "colors": [
+        "#FFFADE",
+        "#FCEB9A",
+        "#F9CB57",
+        "#F59835",
+        "#E65B24",
+        "#C1242E",
+        "#811839",
+        "#440E35"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "bar",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Lancet",
+        "environment",
+        "clinical",
+        "epidemiology"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 87,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Lancet-inspired figure design",
+      "url": "/palettes/sp-dyvzh135ojwv/"
+    },
+    {
+      "id": "sp-65rzecftuwsz",
+      "name": "Lancet style · Treatment outcomes",
+      "description": "Separate outcome categories across subgroups and annotate absolute counts.",
+      "category": "categorical",
+      "colors": [
+        "#00396A",
+        "#E27645",
+        "#84B9B5",
+        "#724887"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Lancet",
+        "clinical",
+        "outcomes",
+        "risk"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 86,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Lancet-inspired figure design",
+      "url": "/palettes/sp-65rzecftuwsz/"
+    },
+    {
+      "id": "sp-nbzr8zgaxsln",
+      "name": "Lancet style · Risk difference",
+      "description": "Compare signed risk differences with zero as the reference and label the direction.",
+      "category": "diverging",
+      "colors": [
+        "#132644",
+        "#224876",
+        "#5984AC",
+        "#ACC8D8",
+        "#F7F7F7",
+        "#F0C4D8",
+        "#E47DA7",
+        "#B33065",
+        "#6E163D"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Lancet",
+        "clinical",
+        "differential",
+        "effect-size"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 92,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Lancet-inspired figure design",
+      "url": "/palettes/sp-nbzr8zgaxsln/"
+    },
+    {
+      "id": "sp-0fcqvjen7ukp",
+      "name": "JAMA style · Subgroup estimates",
+      "description": "Give each subgroup a stable hue across confidence intervals and companion panels.",
+      "category": "categorical",
+      "colors": [
+        "#202F3B",
+        "#DB9F41",
+        "#429AAC",
+        "#A6414B"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "boxplot"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JAMA",
+        "clinical",
+        "forest-plot",
+        "groups"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 87,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JAMA-inspired figure design",
+      "url": "/palettes/sp-0fcqvjen7ukp/"
+    },
+    {
+      "id": "sp-xdgmogwpyakm",
+      "name": "JAMA style · Adjusted association",
+      "description": "Encode adjusted coefficients around zero using plum and ochre.",
+      "category": "diverging",
+      "colors": [
+        "#2D1648",
+        "#63356F",
+        "#A46792",
+        "#E3B4C5",
+        "#FBF9F2",
+        "#D5DDB7",
+        "#9BA35E",
+        "#606B2D",
+        "#303B12"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JAMA",
+        "association",
+        "clinical",
+        "coefficients"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 63,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JAMA-inspired figure design",
+      "url": "/palettes/sp-xdgmogwpyakm/"
+    },
+    {
+      "id": "sp-r2xwphd0fqdc",
+      "name": "JCO style · Response groups",
+      "description": "Use three response groups in a survival panel and retain the legend order in its risk table.",
+      "category": "categorical",
+      "colors": [
+        "#175194",
+        "#D8A52A",
+        "#A44361"
+      ],
+      "recommendedFor": [
+        "line",
+        "bar",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JCO",
+        "clinical",
+        "survival",
+        "oncology"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 85,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JCO-inspired figure design",
+      "url": "/palettes/sp-r2xwphd0fqdc/"
+    },
+    {
+      "id": "sp-uk5zcow04zd1",
+      "name": "JCO style · Enrichment scores",
+      "description": "Place zero at the pale center for signed enrichment scores across cohorts.",
+      "category": "diverging",
+      "colors": [
+        "#1F2259",
+        "#264493",
+        "#6388C9",
+        "#B4CEE9",
+        "#F8F8F4",
+        "#E9E69D",
+        "#C1B127",
+        "#847215",
+        "#483907"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "bar"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JCO",
+        "expression",
+        "differential",
+        "enrichment"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 95,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JCO-inspired figure design",
+      "url": "/palettes/sp-uk5zcow04zd1/"
+    },
+    {
+      "id": "sp-2s08l9b9s0of",
+      "name": "BMJ style · Paired observations",
+      "description": "Connect baseline and follow-up measurements with neutral lines between colored points.",
+      "category": "categorical",
+      "colors": [
+        "#471368",
+        "#4BAAAD"
+      ],
+      "recommendedFor": [
+        "line",
+        "scatter",
+        "boxplot"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "BMJ",
+        "clinical",
+        "time-series",
+        "paired"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · BMJ-inspired figure design",
+      "url": "/palettes/sp-2s08l9b9s0of/"
+    },
+    {
+      "id": "sp-0aog0ri8zz0a",
+      "name": "BMJ style · Evidence strength",
+      "description": "Show increasing evidence weights in a matrix without implying a sign change.",
+      "category": "sequential",
+      "colors": [
+        "#F9F7FF",
+        "#DAE7F9",
+        "#A1CFF1",
+        "#70ACDF",
+        "#627BDC",
+        "#5642AC",
+        "#311457"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "heatmap",
+        "bar"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "BMJ",
+        "association",
+        "evidence",
+        "meta-analysis"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 86,
+      "background": "white",
+      "source": "Original SciPalette research expansion · BMJ-inspired figure design",
+      "url": "/palettes/sp-0aog0ri8zz0a/"
+    },
+    {
+      "id": "sp-9uovpzc4g5a4",
+      "name": "Scientific colour maps · batlow",
+      "description": "Compare absolute temperature fields across multiple dates with one shared legend.",
+      "category": "sequential",
+      "colors": [
+        "#011959",
+        "#114360",
+        "#226061",
+        "#4D734D",
+        "#828231",
+        "#BE9035",
+        "#F19D6B",
+        "#FDB4B4",
+        "#FACCFA"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "batlow",
+        "environment",
+        "climate",
+        "temperature"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 92,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-9uovpzc4g5a4/"
+    },
+    {
+      "id": "sp-unyy1zswens9",
+      "name": "Scientific colour maps · lajolla",
+      "description": "Display increasing image intensity with a near-black to pale yellow sequence.",
+      "category": "sequential",
+      "colors": [
+        "#191900",
+        "#372411",
+        "#67342A",
+        "#A64644",
+        "#D9604E",
+        "#E58751",
+        "#ECAC54",
+        "#F7D971",
+        "#FFFECB"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "lajolla",
+        "imaging",
+        "intensity"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 93,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-unyy1zswens9/"
+    },
+    {
+      "id": "sp-qhnyiuxcxdll",
+      "name": "Scientific colour maps · devon",
+      "description": "Display ordered expression scores from dark indigo to white on a contrasting plot background.",
+      "category": "sequential",
+      "colors": [
+        "#2C1A4C",
+        "#29386A",
+        "#29588F",
+        "#4272BC",
+        "#7E8FDD",
+        "#AFAAEE",
+        "#CAC6F4",
+        "#E4E2FA",
+        "#FFFFFF"
+      ],
+      "recommendedFor": [
+        "umap",
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "devon",
+        "single-cell",
+        "expression"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 88,
+      "background": "dark",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-qhnyiuxcxdll/"
+    },
+    {
+      "id": "sp-e1fokkjia61i",
+      "name": "Scientific colour maps · imola",
+      "description": "Compare local density across a spatial grid using a single continuous scale.",
+      "category": "sequential",
+      "colors": [
+        "#1A33B3",
+        "#2549A8",
+        "#305E9D",
+        "#3F718E",
+        "#54867F",
+        "#70A377",
+        "#91C36F",
+        "#BDE667",
+        "#FFFF66"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "heatmap"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "imola",
+        "spatial",
+        "environment",
+        "density"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 46,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-e1fokkjia61i/"
+    },
+    {
+      "id": "sp-0ekc83nmvvdu",
+      "name": "Scientific colour maps · oslo",
+      "description": "Use a dark background and a bright high end to display a single intensity channel.",
+      "category": "sequential",
+      "colors": [
+        "#010101",
+        "#0E1E2E",
+        "#15395B",
+        "#26578C",
+        "#507BBC",
+        "#7B98CA",
+        "#A2B0CA",
+        "#CED1D7",
+        "#FFFFFF"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "oslo",
+        "imaging",
+        "microscopy"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 100,
+      "background": "dark",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-0ekc83nmvvdu/"
+    },
+    {
+      "id": "sp-tn0nyli4hn1z",
+      "name": "Scientific colour maps · hawaii",
+      "description": "Order locations along a continuous trajectory from the start to the end of pseudotime.",
+      "category": "sequential",
+      "colors": [
+        "#8C0273",
+        "#922E55",
+        "#974E3E",
+        "#9B6F28",
+        "#9C961C",
+        "#8ABC48",
+        "#6CD48C",
+        "#66E8D3",
+        "#B3F2FD"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter",
+        "line"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "hawaii",
+        "time-series",
+        "single-cell",
+        "pseudotime"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 39,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-tn0nyli4hn1z/"
+    },
+    {
+      "id": "sp-og5pbdz7xcqb",
+      "name": "Scientific colour maps · acton",
+      "description": "Compare nonnegative abundance across samples using a continuous violet to rose scale.",
+      "category": "heatmap",
+      "colors": [
+        "#260D40",
+        "#413362",
+        "#595481",
+        "#7E638E",
+        "#A86690",
+        "#CF789E",
+        "#DDA1C2",
+        "#E8CAE1",
+        "#F0EAFA"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "acton",
+        "expression",
+        "abundance"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 83,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-og5pbdz7xcqb/"
+    },
+    {
+      "id": "sp-k6lz5xyjvrja",
+      "name": "Scientific colour maps · nuuk",
+      "description": "Compare scalar fields on geographic grids without a categorical boundary.",
+      "category": "heatmap",
+      "colors": [
+        "#05598C",
+        "#2D6483",
+        "#537785",
+        "#7D8F91",
+        "#A1A698",
+        "#B5B591",
+        "#C3C285",
+        "#DCDB8A",
+        "#FEFEB2"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "nuuk",
+        "environment",
+        "spatial"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 54,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-k6lz5xyjvrja/"
+    },
+    {
+      "id": "sp-v54ovmmtu92m",
+      "name": "Scientific colour maps · vik",
+      "description": "Compare signed differences against a reference using a light midpoint.",
+      "category": "diverging",
+      "colors": [
+        "#001261",
+        "#034481",
+        "#307DA6",
+        "#94BED2",
+        "#ECE5E0",
+        "#DCAC90",
+        "#C37243",
+        "#942F06",
+        "#590008"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "vik",
+        "environment",
+        "differential",
+        "climate"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 95,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-v54ovmmtu92m/"
+    },
+    {
+      "id": "sp-t0j6eyrj2ca0",
+      "name": "Scientific colour maps · broc",
+      "description": "Compare correlation coefficients with blue and olive endpoints and a neutral midpoint.",
+      "category": "diverging",
+      "colors": [
+        "#2C1A4C",
+        "#294B7D",
+        "#5B82A9",
+        "#A5BBD0",
+        "#EBEEEC",
+        "#D4D4AA",
+        "#9B9B62",
+        "#5D5D2D",
+        "#262600"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "broc",
+        "association",
+        "correlation"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 91,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-t0j6eyrj2ca0/"
+    },
+    {
+      "id": "sp-tv0eq6ie34ja",
+      "name": "Scientific colour maps · managua",
+      "description": "Map negative and positive log fold changes using symmetric limits and a dark zero.",
+      "category": "diverging",
+      "colors": [
+        "#FFCF67",
+        "#D89353",
+        "#B16243",
+        "#813939",
+        "#572949",
+        "#4C457F",
+        "#5775B3",
+        "#6BAADA",
+        "#81E7FF"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "managua",
+        "differential",
+        "expression"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "dark",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-tv0eq6ie34ja/"
+    },
+    {
+      "id": "sp-mie90dh0rdfi",
+      "name": "Scientific colour maps · roma",
+      "description": "Show signed lag correlations with a fixed center and common limits for every panel.",
+      "category": "diverging",
+      "colors": [
+        "#7E1700",
+        "#9D5818",
+        "#B68C32",
+        "#D0CA72",
+        "#C0EAC3",
+        "#79D2D7",
+        "#399DC7",
+        "#226AB1",
+        "#033198"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "line"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "roma",
+        "association",
+        "time-series"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 82,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-mie90dh0rdfi/"
+    },
+    {
+      "id": "sp-luffrgp4x53y",
+      "name": "Scientific colour maps · bam",
+      "description": "Compare spatial residuals with a pale center separating signs.",
+      "category": "diverging",
+      "colors": [
+        "#65024B",
+        "#A5438C",
+        "#D17FBC",
+        "#ECC6E2",
+        "#F6F1F0",
+        "#D8E8C2",
+        "#8DB565",
+        "#4C812F",
+        "#0D4C00"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "bam",
+        "spatial",
+        "differential"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 71,
+      "background": "white",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-luffrgp4x53y/"
+    },
+    {
+      "id": "sp-xtzfegc8efc4",
+      "name": "Scientific colour maps · berlin",
+      "description": "Use a dark midpoint for a signed difference image with bright extremes.",
+      "category": "diverging",
+      "colors": [
+        "#9EB0FF",
+        "#519FD3",
+        "#286886",
+        "#14303E",
+        "#190C09",
+        "#3F1201",
+        "#7B321C",
+        "#BC6D61",
+        "#FFADAD"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "berlin",
+        "imaging",
+        "differential"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 94,
+      "background": "dark",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-xtzfegc8efc4/"
+    },
+    {
+      "id": "sp-o7s3inxjk5ad",
+      "name": "Scientific colour maps · lisbon",
+      "description": "Compare signed spatial associations with a dark zero and contrasting bright tails.",
+      "category": "diverging",
+      "colors": [
+        "#E6E5FF",
+        "#90A7CC",
+        "#416A97",
+        "#16334F",
+        "#171919",
+        "#433F28",
+        "#7F784C",
+        "#C1BA87",
+        "#FFFFD9"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "lisbon",
+        "association",
+        "imaging"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 95,
+      "background": "dark",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-o7s3inxjk5ad/"
+    },
+    {
+      "id": "sp-asox1jbh68e5",
+      "name": "Scientific colour maps · tofino",
+      "description": "Show deviations through time with the reference value at the dark midpoint.",
+      "category": "diverging",
+      "colors": [
+        "#DED9FF",
+        "#889DD9",
+        "#3E5E9A",
+        "#1D2D4A",
+        "#0D1613",
+        "#1C3B1F",
+        "#37733C",
+        "#7CB369",
+        "#DBE69B"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "scientific-colour-maps",
+        "tofino",
+        "environment",
+        "time-series"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 94,
+      "background": "dark",
+      "source": "Scientific colour maps 8.0 · Fabio Crameri · cmcrameri 1.9",
+      "url": "/palettes/sp-asox1jbh68e5/"
+    },
+    {
+      "id": "sp-wpsu8423t091",
+      "name": "NEJM style · Matched cohorts",
+      "description": "Carry the same two cohort colors from a matching diagram into the endpoint plot.",
+      "category": "categorical",
+      "colors": [
+        "#003B63",
+        "#A1425E"
+      ],
+      "recommendedFor": [
+        "bar",
+        "scatter",
+        "boxplot"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "NEJM",
+        "clinical",
+        "matched",
+        "cohorts"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 89,
+      "background": "white",
+      "source": "Original SciPalette research expansion · NEJM-inspired figure design",
+      "url": "/palettes/sp-wpsu8423t091/"
+    },
+    {
+      "id": "sp-v21ofczhku8u",
+      "name": "Nature style · Fluorescence overlays",
+      "description": "Label each channel and show its intensity separately beside the composite.",
+      "category": "categorical",
+      "colors": [
+        "#00D9DD",
+        "#FF7588",
+        "#989CFF"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "bar"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Nature",
+        "imaging",
+        "microscopy",
+        "channels"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 77,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Nature-inspired figure design",
+      "url": "/palettes/sp-v21ofczhku8u/"
+    },
+    {
+      "id": "sp-iuymgc9m1f40",
+      "name": "Cell style · Cell state transitions",
+      "description": "Keep cell-state labels stable when an embedding is split across visits.",
+      "category": "categorical",
+      "colors": [
+        "#003D75",
+        "#D5777B",
+        "#00897F",
+        "#782C8F"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter",
+        "line"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Cell",
+        "single-cell",
+        "trajectories",
+        "time-series"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Cell-inspired figure design",
+      "url": "/palettes/sp-iuymgc9m1f40/"
+    },
+    {
+      "id": "sp-vqjbh32rcrca",
+      "name": "Science style · Sampling sites",
+      "description": "Use one color per sampling site and repeat its marker shape on the map.",
+      "category": "categorical",
+      "colors": [
+        "#005E39",
+        "#DB7448",
+        "#4C449D",
+        "#A57A00"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "bar",
+        "boxplot"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Science",
+        "environment",
+        "spatial",
+        "ecology"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 82,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Science-inspired figure design",
+      "url": "/palettes/sp-vqjbh32rcrca/"
+    },
+    {
+      "id": "sp-cx7xqig2d5jc",
+      "name": "JAMA style · Outcome strata",
+      "description": "Label the strata directly and preserve row order in companion tables.",
+      "category": "categorical",
+      "colors": [
+        "#00559D",
+        "#A85E10",
+        "#00655B"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JAMA",
+        "clinical",
+        "strata",
+        "outcomes"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JAMA-inspired figure design",
+      "url": "/palettes/sp-cx7xqig2d5jc/"
+    },
+    {
+      "id": "sp-9s5mukew7opg",
+      "name": "Lancet style · Regional comparisons",
+      "description": "Keep each region’s color and line pattern fixed across age strata.",
+      "category": "categorical",
+      "colors": [
+        "#00355E",
+        "#C65B3B",
+        "#756CBC",
+        "#009D8A"
+      ],
+      "recommendedFor": [
+        "line",
+        "scatter",
+        "bar"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Lancet",
+        "clinical",
+        "spatial",
+        "population"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Lancet-inspired figure design",
+      "url": "/palettes/sp-9s5mukew7opg/"
+    },
+    {
+      "id": "sp-1qz8953g69tr",
+      "name": "BMJ style · Visit windows",
+      "description": "Assign a color to each visit window and place the observations in time order.",
+      "category": "categorical",
+      "colors": [
+        "#66468B",
+        "#00783E",
+        "#DA7288"
+      ],
+      "recommendedFor": [
+        "line",
+        "boxplot",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "BMJ",
+        "time-series",
+        "clinical",
+        "visits"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 81,
+      "background": "white",
+      "source": "Original SciPalette research expansion · BMJ-inspired figure design",
+      "url": "/palettes/sp-1qz8953g69tr/"
+    },
+    {
+      "id": "sp-vfxrp015ablp",
+      "name": "JCO style · Response strata",
+      "description": "Compare response strata with a shared legend in paired panels.",
+      "category": "categorical",
+      "colors": [
+        "#106E77",
+        "#A14229"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JCO",
+        "clinical",
+        "cohorts",
+        "oncology"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JCO-inspired figure design",
+      "url": "/palettes/sp-vfxrp015ablp/"
+    },
+    {
+      "id": "sp-fpalwqczbcqe",
+      "name": "Nature style · Residual correlation",
+      "description": "Center the scale on zero and use matching limits for negative and positive residuals.",
+      "category": "diverging",
+      "colors": [
+        "#00326C",
+        "#34618F",
+        "#7491B1",
+        "#B4C1D2",
+        "#F8F4F4",
+        "#D4BAC3",
+        "#AF8195",
+        "#894C69",
+        "#611340"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Nature",
+        "association",
+        "correlation",
+        "residuals"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 84,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Nature-inspired figure design",
+      "url": "/palettes/sp-fpalwqczbcqe/"
+    },
+    {
+      "id": "sp-fzjkwz0hg33z",
+      "name": "Cell style · Spatial gradients",
+      "description": "Show local abundance with increasing darkness and one shared legend for all regions.",
+      "category": "sequential",
+      "colors": [
+        "#DEF4EF",
+        "#AFDAE0",
+        "#80C0D1",
+        "#4BA6C2",
+        "#008BB2",
+        "#0E6D98",
+        "#204F7F",
+        "#233266",
+        "#1F154E"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter",
+        "umap"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Cell",
+        "spatial",
+        "expression",
+        "abundance"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Cell-inspired figure design",
+      "url": "/palettes/sp-fzjkwz0hg33z/"
+    },
+    {
+      "id": "sp-hifj7vd14zjg",
+      "name": "Science style · Sensor drift",
+      "description": "Show deviations on either side of a dark reference. Match the scale between sensors.",
+      "category": "diverging",
+      "colors": [
+        "#FFC073",
+        "#BD915A",
+        "#7D6442",
+        "#433B2B",
+        "#101514",
+        "#274239",
+        "#3F7564",
+        "#58AC91",
+        "#72E7C2"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "Science",
+        "time-series",
+        "differential",
+        "calibration"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 84,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Science-inspired figure design",
+      "url": "/palettes/sp-hifj7vd14zjg/"
+    },
+    {
+      "id": "sp-21dnj68h7r2z",
+      "name": "JAMA style · Absolute rate",
+      "description": "Use a shared sequential scale for nonnegative rates and show missing values separately.",
+      "category": "sequential",
+      "colors": [
+        "#F9EDDD",
+        "#F1CDB7",
+        "#E7AD91",
+        "#DC8D6C",
+        "#CF6D45",
+        "#AD5747",
+        "#8D4146",
+        "#6E2B42",
+        "#51153C"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "bar",
+        "scatter"
+      ],
+      "tags": [
+        "journal-inspired",
+        "publication",
+        "JAMA",
+        "clinical",
+        "spatial",
+        "epidemiology"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 73,
+      "background": "white",
+      "source": "Original SciPalette research expansion · JAMA-inspired figure design",
+      "url": "/palettes/sp-21dnj68h7r2z/"
+    },
+    {
+      "id": "sp-eejmxxti3lt9",
+      "name": "Petroff cycle 6",
+      "description": "Set six series in the published cycle order. Pair lines with distinct markers when curves overlap.",
+      "category": "categorical",
+      "colors": [
+        "#5790FC",
+        "#F89C20",
+        "#E42536",
+        "#964A8B",
+        "#9C9CA1",
+        "#7A21DD"
+      ],
+      "recommendedFor": [
+        "line",
+        "scatter",
+        "bar"
+      ],
+      "tags": [
+        "petroff",
+        "publication",
+        "time-series",
+        "trajectories"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 25,
+      "background": "white",
+      "source": "Petroff · Accessible Color Sequences for Data Visualization",
+      "url": "/palettes/sp-eejmxxti3lt9/"
+    },
+    {
+      "id": "sp-eyiubvxg3yt5",
+      "name": "Petroff cycle 8",
+      "description": "Color eight populations across an embedding and its companion bar chart. Keep the same order in both legends.",
+      "category": "categorical",
+      "colors": [
+        "#1845FB",
+        "#FF5E02",
+        "#C91F16",
+        "#C849A9",
+        "#ADAD7D",
+        "#86C8DD",
+        "#578DFF",
+        "#656364"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter",
+        "bar"
+      ],
+      "tags": [
+        "petroff",
+        "publication",
+        "single-cell",
+        "clusters"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 44,
+      "background": "white",
+      "source": "Petroff · Accessible Color Sequences for Data Visualization",
+      "url": "/palettes/sp-eyiubvxg3yt5/"
+    },
+    {
+      "id": "sp-ian78w8sk8qv",
+      "name": "Petroff cycle 10",
+      "description": "Distinguish ten sampling sites on a map. Include a shape key for smaller marks.",
+      "category": "categorical",
+      "colors": [
+        "#3F90DA",
+        "#FFA90E",
+        "#BD1F01",
+        "#94A4A2",
+        "#832DB6",
+        "#A96B59",
+        "#E76300",
+        "#B9AC70",
+        "#717581",
+        "#92DADD"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "bar",
+        "boxplot"
+      ],
+      "tags": [
+        "petroff",
+        "publication",
+        "spatial",
+        "environment",
+        "sites"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 49,
+      "background": "white",
+      "source": "Petroff · Accessible Color Sequences for Data Visualization",
+      "url": "/palettes/sp-ian78w8sk8qv/"
+    },
+    {
+      "id": "sp-eshbgjg9joqq",
+      "name": "cmocean · algae",
+      "description": "Compare nonnegative chlorophyll concentrations across transects with darker greens for larger values.",
+      "category": "sequential",
+      "colors": [
+        "#D7F9D0",
+        "#AFDDA2",
+        "#84C47A",
+        "#50AD59",
+        "#129450",
+        "#0C7849",
+        "#185B3B",
+        "#194029",
+        "#122414"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "algae",
+        "expression",
+        "environment",
+        "chlorophyll"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 76,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-eshbgjg9joqq/"
+    },
+    {
+      "id": "sp-v4iosxu4aevy",
+      "name": "cmocean · amp",
+      "description": "Show increasing amplitudes with a light-to-dark red scale. Keep the limits fixed between panels.",
+      "category": "sequential",
+      "colors": [
+        "#F1EDEC",
+        "#E2C7BF",
+        "#D7A291",
+        "#CC7E64",
+        "#C0583B",
+        "#AF3024",
+        "#901029",
+        "#650F24",
+        "#3C0912"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "amp",
+        "expression",
+        "spatial",
+        "amplitude"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 83,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-v4iosxu4aevy/"
+    },
+    {
+      "id": "sp-nkznpv1ez4u8",
+      "name": "cmocean · balance",
+      "description": "Show a signed anomaly with a pale center at zero and blue and red tails.",
+      "category": "diverging",
+      "colors": [
+        "#181C43",
+        "#2548B0",
+        "#3888BA",
+        "#98BAC5",
+        "#F1ECEB",
+        "#D8A493",
+        "#C05A3C",
+        "#901029",
+        "#3C0912"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "balance",
+        "differential",
+        "environment",
+        "anomaly"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 93,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-nkznpv1ez4u8/"
+    },
+    {
+      "id": "sp-00jt372o1gvl",
+      "name": "cmocean · curl",
+      "description": "Distinguish opposite directions of rotation with teal and magenta and label the zero reference.",
+      "category": "diverging",
+      "colors": [
+        "#151D44",
+        "#1B5968",
+        "#2C947F",
+        "#A3C2A2",
+        "#FEF6F5",
+        "#E2A891",
+        "#C45A61",
+        "#862060",
+        "#340D35"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "curl",
+        "environment",
+        "spatial",
+        "rotation"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 92,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-00jt372o1gvl/"
+    },
+    {
+      "id": "sp-y9unafrndel9",
+      "name": "cmocean · deep",
+      "description": "Display depth increasing from shallow water to the darkest basins. Mark land separately.",
+      "category": "sequential",
+      "colors": [
+        "#FDFECC",
+        "#BBE6AC",
+        "#78CEA3",
+        "#55AEA3",
+        "#488E9E",
+        "#3F6F97",
+        "#404D8C",
+        "#3B325C",
+        "#281A2C"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "deep",
+        "spatial",
+        "environment",
+        "bathymetry"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-y9unafrndel9/"
+    },
+    {
+      "id": "sp-837p21kxap5e",
+      "name": "cmocean · delta",
+      "description": "Center differences in salinity on a common reference shared by all seasons.",
+      "category": "diverging",
+      "colors": [
+        "#112040",
+        "#1C529D",
+        "#3391A9",
+        "#97C5BE",
+        "#FFFDCD",
+        "#CBBB46",
+        "#61920B",
+        "#0B602D",
+        "#172313"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "delta",
+        "environment",
+        "differential",
+        "salinity"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 96,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-837p21kxap5e/"
+    },
+    {
+      "id": "sp-vkmt3cxq661t",
+      "name": "cmocean · dense",
+      "description": "Show the density of observations on a spatial grid using increasing darkness.",
+      "category": "sequential",
+      "colors": [
+        "#E6F1F1",
+        "#B1D6E3",
+        "#86B9E3",
+        "#7397E4",
+        "#7871D5",
+        "#784EB3",
+        "#6F2E85",
+        "#5A1851",
+        "#360E24"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "dense",
+        "spatial",
+        "environment",
+        "density"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 77,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-vkmt3cxq661t/"
+    },
+    {
+      "id": "sp-yloufcbeopf6",
+      "name": "cmocean · haline",
+      "description": "Use the full salinity range across stations and distinguish missing measurements with a border.",
+      "category": "sequential",
+      "colors": [
+        "#2A186C",
+        "#2034A2",
+        "#0F5B90",
+        "#297789",
+        "#3C9387",
+        "#4FAF7E",
+        "#78CB68",
+        "#C1DD64",
+        "#FDEF9A"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "haline",
+        "environment",
+        "spatial",
+        "salinity"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 54,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-yloufcbeopf6/"
+    },
+    {
+      "id": "sp-wywn5kx470q4",
+      "name": "cmocean · ice",
+      "description": "Show increasing ice cover using a dark-to-light scale. Use a separate symbol for missing pixels.",
+      "category": "sequential",
+      "colors": [
+        "#040613",
+        "#212041",
+        "#383975",
+        "#3F57A3",
+        "#427BB7",
+        "#579CC3",
+        "#79BED0",
+        "#AFDDE1",
+        "#EAFDFD"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "ice",
+        "imaging",
+        "environment",
+        "ice"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 93,
+      "background": "dark",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-wywn5kx470q4/"
+    },
+    {
+      "id": "sp-z7grhsnasvzw",
+      "name": "cmocean · matter",
+      "description": "Map relative abundance using a shared scale from pale yellow to deep violet.",
+      "category": "sequential",
+      "colors": [
+        "#FEEDB0",
+        "#F9C187",
+        "#F29567",
+        "#E66A54",
+        "#CE4356",
+        "#AC2A60",
+        "#841C63",
+        "#591757",
+        "#2F0F3E"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "matter",
+        "expression",
+        "spatial",
+        "matter"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 81,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-z7grhsnasvzw/"
+    },
+    {
+      "id": "sp-58a4v21dwjop",
+      "name": "cmocean · solar",
+      "description": "Compare irradiance fields across dates with a common calibration and a bright high end.",
+      "category": "sequential",
+      "colors": [
+        "#331418",
+        "#5B2023",
+        "#822D22",
+        "#A04519",
+        "#B66413",
+        "#C78616",
+        "#D4AB23",
+        "#DDD236",
+        "#E1FD4B"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "solar",
+        "imaging",
+        "environment",
+        "radiation"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 70,
+      "background": "dark",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-58a4v21dwjop/"
+    },
+    {
+      "id": "sp-po7p4uru3xha",
+      "name": "cmocean · tarn",
+      "description": "Separate negative and positive deviations with a light reference at zero. Label both directions.",
+      "category": "diverging",
+      "colors": [
+        "#17230E",
+        "#4F5514",
+        "#A97731",
+        "#DDB18E",
+        "#FCF7F6",
+        "#B7C3A3",
+        "#579285",
+        "#1A5C6F",
+        "#101E4F"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "tarn",
+        "differential",
+        "association",
+        "anomaly"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 96,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-po7p4uru3xha/"
+    },
+    {
+      "id": "sp-7irkv48hy3im",
+      "name": "cmocean · tempo",
+      "description": "Encode elapsed time with an ordered teal scale. Add timestamps for selected observations.",
+      "category": "sequential",
+      "colors": [
+        "#FFF6F4",
+        "#D2D9C7",
+        "#A1C1A1",
+        "#69AB89",
+        "#2A937F",
+        "#117777",
+        "#1B5968",
+        "#1B3C56",
+        "#151D44"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter",
+        "line"
+      ],
+      "tags": [
+        "cmocean",
+        "tempo",
+        "time-series",
+        "environment",
+        "elapsed"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 82,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-7irkv48hy3im/"
+    },
+    {
+      "id": "sp-3o9sk8r5u5vo",
+      "name": "cmocean · thermal",
+      "description": "Map absolute temperatures using the same limits for all panels. Use a diverging scale for changes.",
+      "category": "sequential",
+      "colors": [
+        "#042333",
+        "#19337C",
+        "#563B9C",
+        "#83508F",
+        "#B15F82",
+        "#DE7065",
+        "#F99242",
+        "#F9C441",
+        "#E8FA5B"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "thermal",
+        "imaging",
+        "environment",
+        "temperature"
+      ],
+      "colorblindSafe": false,
+      "colorblindScore": 83,
+      "background": "dark",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-3o9sk8r5u5vo/"
+    },
+    {
+      "id": "sp-6vsi6rrggp5z",
+      "name": "cmocean · turbid",
+      "description": "Compare turbidity between sites with a light-to-dark sequence and units on the legend.",
+      "category": "sequential",
+      "colors": [
+        "#E9F6AB",
+        "#D8D17E",
+        "#CAAE58",
+        "#B98C42",
+        "#A1703B",
+        "#845A39",
+        "#634634",
+        "#423329",
+        "#221F1B"
+      ],
+      "recommendedFor": [
+        "heatmap",
+        "scatter"
+      ],
+      "tags": [
+        "cmocean",
+        "turbid",
+        "environment",
+        "spatial",
+        "turbidity"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "cmocean 4.0.3 · Kristen M. Thyng",
+      "url": "/palettes/sp-6vsi6rrggp5z/"
+    },
+    {
+      "id": "sp-fgmjb7pafjqp",
+      "name": "Cell labels on charcoal",
+      "description": "Show nine cell types on a dark embedding. Label each cluster directly and keep the same dark background when exporting.",
+      "category": "categorical",
+      "colors": [
+        "#00D7FF",
+        "#C64F6F",
+        "#FFDC5E",
+        "#6360BC",
+        "#63992E",
+        "#FE9EDC",
+        "#019ABB",
+        "#F6984C",
+        "#88FCBC"
+      ],
+      "recommendedFor": [
+        "umap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "single-cell",
+        "cell-types",
+        "scRNA-seq",
+        "clusters",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-fgmjb7pafjqp/"
+    },
+    {
+      "id": "sp-iqcay06m4hk6",
+      "name": "Centered expression",
+      "description": "Show standardized expression below the mean in olive and above it in blue. Keep zero at the gray center and use symmetric limits.",
+      "category": "heatmap",
+      "colors": [
+        "#534E00",
+        "#667A00",
+        "#8AA648",
+        "#B9CA9C",
+        "#ECECEC",
+        "#AAC7E4",
+        "#6BA0D6",
+        "#4375B6",
+        "#34498A"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "expression",
+        "z-score",
+        "residuals"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-iqcay06m4hk6/"
+    },
+    {
+      "id": "sp-19ped3nlqand",
+      "name": "Channel trio",
+      "description": "Use gold, violet and cyan for three segmented channels on charcoal. Include single-channel views when the signals overlap.",
+      "category": "categorical",
+      "colors": [
+        "#FADC68",
+        "#AE67B8",
+        "#27CBE3"
+      ],
+      "recommendedFor": [
+        "scatter"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "imaging",
+        "channels",
+        "microscopy",
+        "fluorescence",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 81,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-19ped3nlqand/"
+    },
+    {
+      "id": "sp-24g15n49qb80",
+      "name": "Compartment labels",
+      "description": "Outline four segmented compartments against dark tissue. Use direct labels and avoid transparent fills over bright pixels.",
+      "category": "categorical",
+      "colors": [
+        "#8A80EA",
+        "#00F5D8",
+        "#D15641",
+        "#FFBE58"
+      ],
+      "recommendedFor": [
+        "scatter"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "imaging",
+        "channels",
+        "microscopy",
+        "segmentation",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-24g15n49qb80/"
+    },
+    {
+      "id": "sp-taba0wc844cc",
+      "name": "Daily rhythms",
+      "description": "Track four daily profiles on a common time axis. Label the lines at their endpoints and mark the sampling times.",
+      "category": "categorical",
+      "colors": [
+        "#7C203D",
+        "#9E8205",
+        "#03246A",
+        "#0079B4"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "time-series",
+        "longitudinal",
+        "circadian",
+        "series"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-taba0wc844cc/"
+    },
+    {
+      "id": "sp-8cg3jejf1sje",
+      "name": "Effect direction",
+      "description": "Read negative associations in blue and positive ones in red. Use the same absolute limit on both sides of zero.",
+      "category": "diverging",
+      "colors": [
+        "#213F95",
+        "#2B6ECB",
+        "#509FF6",
+        "#9DC9FA",
+        "#ECECEC",
+        "#F8B2A0",
+        "#EC745B",
+        "#BC413B",
+        "#86132A"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "association",
+        "journal-inspired",
+        "Lancet",
+        "correlation",
+        "coefficients",
+        "signed"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 86,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Lancet style",
+      "url": "/palettes/sp-8cg3jejf1sje/"
+    },
+    {
+      "id": "sp-0p4b6fbg09tc",
+      "name": "Field transects",
+      "description": "Distinguish five transects in field observations. Use the same site order for measurements and distribution summaries.",
+      "category": "categorical",
+      "colors": [
+        "#004E26",
+        "#B98137",
+        "#8B4367",
+        "#4D85BF",
+        "#4F0D00"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "boxplot"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "environment",
+        "journal-inspired",
+        "Science",
+        "ecology",
+        "field",
+        "sites"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Science style",
+      "url": "/palettes/sp-0p4b6fbg09tc/"
+    },
+    {
+      "id": "sp-acf3nkqobvdv",
+      "name": "Fold response",
+      "description": "Use violet for negative log fold changes and ochre for positive changes. Set zero at the light gray center.",
+      "category": "diverging",
+      "colors": [
+        "#3A2089",
+        "#6152BE",
+        "#8D86EA",
+        "#BCBCF5",
+        "#F0F0F0",
+        "#C9C58A",
+        "#A29610",
+        "#766400",
+        "#503500"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "differential",
+        "logFC",
+        "effect-size",
+        "fold-change"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 85,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-acf3nkqobvdv/"
+    },
+    {
+      "id": "sp-l4crbz1nwtfb",
+      "name": "Four survival curves",
+      "description": "Carry four cohort colors into the risk table. Use solid, dashed, dotted and dash-dot lines where curves overlap.",
+      "category": "categorical",
+      "colors": [
+        "#003274",
+        "#B07E00",
+        "#86355F",
+        "#008BA9"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "survival",
+        "journal-inspired",
+        "JCO",
+        "clinical",
+        "Kaplan-Meier",
+        "oncology",
+        "groups"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · JCO style",
+      "url": "/palettes/sp-l4crbz1nwtfb/"
+    },
+    {
+      "id": "sp-ggnpkv0bibt7",
+      "name": "Habitat classes",
+      "description": "Compare six habitat classes. Use the same class names and legend order on maps and abundance charts.",
+      "category": "categorical",
+      "colors": [
+        "#00174B",
+        "#968F32",
+        "#8D4B00",
+        "#C2749A",
+        "#006666",
+        "#562E67"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "environment",
+        "ecology",
+        "habitats",
+        "land-cover"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-ggnpkv0bibt7/"
+    },
+    {
+      "id": "sp-gqjnfip3019m",
+      "name": "Habitat suitability",
+      "description": "Map increasing suitability from pale green through amber to plum. Keep the same legend limits for each prediction period.",
+      "category": "sequential",
+      "colors": [
+        "#E5ECCE",
+        "#E8CC84",
+        "#E3A543",
+        "#D67D10",
+        "#BF5817",
+        "#A33934",
+        "#812042",
+        "#581548",
+        "#31074A"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "environment",
+        "ecology",
+        "suitability",
+        "prediction"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 83,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-gqjnfip3019m/"
+    },
+    {
+      "id": "sp-6f2xfq8qbpr0",
+      "name": "Immune census",
+      "description": "Distinguish eight immune populations on white. Use centered cluster labels and keep rare populations opaque.",
+      "category": "categorical",
+      "colors": [
+        "#231466",
+        "#099F7F",
+        "#A43D31",
+        "#005689",
+        "#C27E21",
+        "#660C41",
+        "#7C75CD",
+        "#004400"
+      ],
+      "recommendedFor": [
+        "umap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "single-cell",
+        "journal-inspired",
+        "Science",
+        "cell-types",
+        "scRNA-seq",
+        "clusters",
+        "immune"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Science style",
+      "url": "/palettes/sp-6f2xfq8qbpr0/"
+    },
+    {
+      "id": "sp-mip5k2253j6i",
+      "name": "Lineage atlas",
+      "description": "Label six cell lineages on a UMAP. Reuse this order in the cell composition chart beside it.",
+      "category": "categorical",
+      "colors": [
+        "#00397F",
+        "#C57B23",
+        "#006B2E",
+        "#814288",
+        "#670503",
+        "#0095C8"
+      ],
+      "recommendedFor": [
+        "umap",
+        "bar"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "single-cell",
+        "journal-inspired",
+        "Cell",
+        "cell-types",
+        "scRNA-seq",
+        "clusters"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 77,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Cell style",
+      "url": "/palettes/sp-mip5k2253j6i/"
+    },
+    {
+      "id": "sp-a5nfnaa7eox9",
+      "name": "Live traces",
+      "description": "Separate three sensor traces on a dark display. Use a shared time origin and label each trace with the sensor ID.",
+      "category": "categorical",
+      "colors": [
+        "#31F7EC",
+        "#A34E8F",
+        "#DB9700"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "time-series",
+        "longitudinal",
+        "sensors",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-a5nfnaa7eox9/"
+    },
+    {
+      "id": "sp-bkl4yvaubm7n",
+      "name": "Marker panels",
+      "description": "Compare marker levels across four sample groups. Keep the groups in the same left-to-right order across markers.",
+      "category": "categorical",
+      "colors": [
+        "#003F0D",
+        "#A86493",
+        "#88450D",
+        "#008BC0"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "expression",
+        "journal-inspired",
+        "Cell",
+        "abundance",
+        "markers",
+        "groups"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 87,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Cell style",
+      "url": "/palettes/sp-bkl4yvaubm7n/"
+    },
+    {
+      "id": "sp-jkc9gmi7bvho",
+      "name": "Model estimates",
+      "description": "Distinguish unadjusted and adjusted estimates with brick and blue. Add open and filled symbols for black-and-white copies.",
+      "category": "categorical",
+      "colors": [
+        "#5A1311",
+        "#3E84B8"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "boxplot"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "association",
+        "print",
+        "journal-inspired",
+        "NEJM",
+        "coefficients",
+        "models",
+        "clinical"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 85,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · NEJM style",
+      "url": "/palettes/sp-jkc9gmi7bvho/"
+    },
+    {
+      "id": "sp-ogh75irlqpgf",
+      "name": "Mulberry & jade",
+      "description": "Compare two survival curves using solid mulberry and dashed jade. Repeat the colors and row order in the risk table.",
+      "category": "categorical",
+      "colors": [
+        "#520421",
+        "#009495"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "survival",
+        "print",
+        "clinical",
+        "Kaplan-Meier",
+        "cohorts"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-ogh75irlqpgf/"
+    },
+    {
+      "id": "sp-uxjiqrvmoixe",
+      "name": "Paired time courses",
+      "description": "Follow the same two groups across visits in olive and lavender. Use different line patterns for crossing trajectories.",
+      "category": "categorical",
+      "colors": [
+        "#2D3900",
+        "#8072AB"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "time-series",
+        "print",
+        "longitudinal",
+        "repeated-measures"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 95,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-uxjiqrvmoixe/"
+    },
+    {
+      "id": "sp-8mas5tpdj2hy",
+      "name": "Partial correlation",
+      "description": "Use cyan and peach for opposite signed coefficients on charcoal. The dark center marks zero. Give missing cells a separate symbol.",
+      "category": "diverging",
+      "colors": [
+        "#81DFFF",
+        "#40A5E7",
+        "#0E6CB6",
+        "#1A3F65",
+        "#181818",
+        "#602B35",
+        "#AA4355",
+        "#DE7E77",
+        "#FFC199"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "association",
+        "correlation",
+        "coefficients",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 93,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-8mas5tpdj2hy/"
+    },
+    {
+      "id": "sp-59io1ou6ajo2",
+      "name": "Protein shifts",
+      "description": "Use mint for decreases and orchid for increases on charcoal. Gray marks proteins that miss either cutoff.",
+      "category": "categorical",
+      "colors": [
+        "#00E5B8",
+        "#6B6B6B",
+        "#E78DEB"
+      ],
+      "recommendedFor": [
+        "volcano"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "differential",
+        "proteomics",
+        "volcano",
+        "logFC",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-59io1ou6ajo2/"
+    },
+    {
+      "id": "sp-k0kj2qn398ct",
+      "name": "Recruitment sites",
+      "description": "Track five study centers from enrollment through follow-up. Put site codes on bars to preserve identity in print.",
+      "category": "categorical",
+      "colors": [
+        "#004E7E",
+        "#D27065",
+        "#0D1658",
+        "#577B1C",
+        "#975596"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot",
+        "scatter"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "clinical",
+        "journal-inspired",
+        "Nature",
+        "sites",
+        "multicenter",
+        "cohorts"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Nature style",
+      "url": "/palettes/sp-k0kj2qn398ct/"
+    },
+    {
+      "id": "sp-dylknifygqc6",
+      "name": "Risk strata",
+      "description": "Use three step curves with distinct gray levels. Label the final plateau of each stratum directly.",
+      "category": "categorical",
+      "colors": [
+        "#002445",
+        "#454181",
+        "#BE7B54"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "survival",
+        "print",
+        "clinical",
+        "Kaplan-Meier",
+        "strata"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 91,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-dylknifygqc6/"
+    },
+    {
+      "id": "sp-4zlkrzvyghjk",
+      "name": "Signal intensity",
+      "description": "Map signal strength from midnight blue through teal to pale peach. Use the same intensity limits across fields of view.",
+      "category": "sequential",
+      "colors": [
+        "#0A1023",
+        "#0D2A44",
+        "#054666",
+        "#006680",
+        "#0C868B",
+        "#5B9E7D",
+        "#96B368",
+        "#CEC57E",
+        "#FFD2AF"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "imaging",
+        "microscopy",
+        "intensity",
+        "fluorescence",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 91,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-4zlkrzvyghjk/"
+    },
+    {
+      "id": "sp-pmb6bms5ug57",
+      "name": "Spatial niches",
+      "description": "Mark seven spatial neighborhoods against charcoal. Keep a short label inside each larger region.",
+      "category": "categorical",
+      "colors": [
+        "#FFAB85",
+        "#5086D0",
+        "#B9FFC0",
+        "#A65990",
+        "#5DC8FF",
+        "#AF8D1F",
+        "#007B54"
+      ],
+      "recommendedFor": [
+        "umap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "spatial",
+        "niches",
+        "tissue",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-pmb6bms5ug57/"
+    },
+    {
+      "id": "sp-2vel40vrhysa",
+      "name": "Three trial arms",
+      "description": "Use navy for the control arm, then brick and sage for the two interventions. Keep the same fill order at follow-up.",
+      "category": "categorical",
+      "colors": [
+        "#001A4D",
+        "#7C2F26",
+        "#659965"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "clinical",
+        "print",
+        "journal-inspired",
+        "Lancet",
+        "trial",
+        "groups",
+        "interventions"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Lancet style",
+      "url": "/palettes/sp-2vel40vrhysa/"
+    },
+    {
+      "id": "sp-qj56glvv8hb1",
+      "name": "Tissue density",
+      "description": "Show low spot density in pale cream through green to deep teal at high density. Share the same limits across sections.",
+      "category": "heatmap",
+      "colors": [
+        "#FFF3E4",
+        "#F1D69D",
+        "#DAB953",
+        "#9FAD3D",
+        "#5F9B4B",
+        "#2F8159",
+        "#006356",
+        "#004444",
+        "#00272F"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "spatial",
+        "density",
+        "abundance",
+        "tissue"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 97,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-qj56glvv8hb1/"
+    },
+    {
+      "id": "sp-og7gq3pdbhot",
+      "name": "Tissue mosaic",
+      "description": "Identify five tissue regions in a section and its embedding. Use an untextured white backing behind small spots.",
+      "category": "categorical",
+      "colors": [
+        "#00581B",
+        "#C56A82",
+        "#003066",
+        "#998315",
+        "#6C5EA9"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "spatial",
+        "journal-inspired",
+        "Nature",
+        "domains",
+        "histology",
+        "regions"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Nature style",
+      "url": "/palettes/sp-og7gq3pdbhot/"
+    },
+    {
+      "id": "sp-38isvr0ir3hr",
+      "name": "Transcript abundance",
+      "description": "Encode increasing abundance from blush to deep violet. Keep all panels on the same scale and mark missing values separately.",
+      "category": "sequential",
+      "colors": [
+        "#FFF3ED",
+        "#FFCBC1",
+        "#F6A2A0",
+        "#E37C99",
+        "#C35C97",
+        "#9A4697",
+        "#70318F",
+        "#481F76",
+        "#241256"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "expression",
+        "journal-inspired",
+        "Cell",
+        "transcripts",
+        "abundance",
+        "RNA"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 86,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Cell style",
+      "url": "/palettes/sp-38isvr0ir3hr/"
+    },
+    {
+      "id": "sp-vb8tupa5yfl5",
+      "name": "Transcript shifts",
+      "description": "Use blue for lower expression and copper for higher expression. Gray marks genes that miss either cutoff.",
+      "category": "categorical",
+      "colors": [
+        "#004089",
+        "#858585",
+        "#A74503"
+      ],
+      "recommendedFor": [
+        "volcano"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "differential",
+        "journal-inspired",
+        "Lancet",
+        "RNA",
+        "volcano",
+        "logFC"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies · Lancet style",
+      "url": "/palettes/sp-vb8tupa5yfl5/"
+    },
+    {
+      "id": "sp-m691gebj3n5k",
+      "name": "Violet & ochre",
+      "description": "Use violet for the reference cohort and ochre for the comparison. Keep this order in paired panels and tables.",
+      "category": "categorical",
+      "colors": [
+        "#411A5B",
+        "#A67418"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar"
+      ],
+      "tags": [
+        "figure-studies",
+        "publication",
+        "clinical",
+        "print",
+        "cohorts",
+        "baseline",
+        "follow-up"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 86,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure studies",
+      "url": "/palettes/sp-m691gebj3n5k/"
+    },
+    {
+      "id": "sp-qiti9bps2h4n",
+      "name": "Slate & clay",
+      "description": "Compare a reference cohort in slate blue with an intervention group in clay. Keep the pair in the same order in follow-up panels.",
+      "category": "categorical",
+      "colors": [
+        "#32405B",
+        "#9D7368"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "clinical",
+        "journal-inspired",
+        "NEJM",
+        "print",
+        "cohorts",
+        "control",
+        "intervention",
+        "paired"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · NEJM style",
+      "url": "/palettes/sp-qiti9bps2h4n/"
+    },
+    {
+      "id": "sp-uhcstz2g04jq",
+      "name": "Plum & camel",
+      "description": "Use ink for the control arm and plum and camel for two interventions. Keep this order in the legend and outcome table.",
+      "category": "categorical",
+      "colors": [
+        "#1C2638",
+        "#5C3C56",
+        "#A38964"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "clinical",
+        "journal-inspired",
+        "Lancet",
+        "print",
+        "trial",
+        "groups",
+        "interventions"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Lancet style",
+      "url": "/palettes/sp-uhcstz2g04jq/"
+    },
+    {
+      "id": "sp-booncchn79sv",
+      "name": "Four clinic sites",
+      "description": "Track four sites across enrollment and follow-up. Put a short site code under each bar so it remains identifiable in print.",
+      "category": "categorical",
+      "colors": [
+        "#1F1F3E",
+        "#4E889D",
+        "#905A4B",
+        "#B38366"
+      ],
+      "recommendedFor": [
+        "bar",
+        "scatter"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "clinical",
+        "journal-inspired",
+        "JAMA",
+        "multicenter",
+        "study-sites",
+        "recruitment"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · JAMA style",
+      "url": "/palettes/sp-booncchn79sv/"
+    },
+    {
+      "id": "sp-ebny5qmxdpy2",
+      "name": "Ink & lichen",
+      "description": "Draw the first cohort in solid aubergine and the second in dashed lichen. Match the risk table to the order of the curves.",
+      "category": "categorical",
+      "colors": [
+        "#2F2039",
+        "#717E5E"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "survival",
+        "journal-inspired",
+        "JCO",
+        "print",
+        "Kaplan-Meier",
+        "cohorts",
+        "clinical",
+        "oncology"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · JCO style",
+      "url": "/palettes/sp-ebny5qmxdpy2/"
+    },
+    {
+      "id": "sp-1b402ucqtexs",
+      "name": "Harbor strata",
+      "description": "Separate three risk strata with navy, deep teal and dusty rose. Label the final plateau of each curve.",
+      "category": "categorical",
+      "colors": [
+        "#1F263C",
+        "#305758",
+        "#A68487"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "survival",
+        "journal-inspired",
+        "Lancet",
+        "print",
+        "Kaplan-Meier",
+        "strata",
+        "clinical"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Lancet style",
+      "url": "/palettes/sp-1b402ucqtexs/"
+    },
+    {
+      "id": "sp-zx4i4mrphmpc",
+      "name": "Iris survival",
+      "description": "Use plum, iris, pine and terracotta for four cohorts. Vary the line pattern so curves stay distinct at early visits.",
+      "category": "categorical",
+      "colors": [
+        "#49456A",
+        "#6582AF",
+        "#1F3E1F",
+        "#BB7E76"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "survival",
+        "journal-inspired",
+        "BMJ",
+        "Kaplan-Meier",
+        "groups",
+        "clinical"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · BMJ style",
+      "url": "/palettes/sp-zx4i4mrphmpc/"
+    },
+    {
+      "id": "sp-7dd0p3kvsy2m",
+      "name": "Marrow lineages",
+      "description": "Map four broad lineages in a marrow atlas. Match labels and colors between the embedding and the composition chart.",
+      "category": "categorical",
+      "colors": [
+        "#1A321A",
+        "#B37D97",
+        "#42547A",
+        "#827847"
+      ],
+      "recommendedFor": [
+        "umap",
+        "bar"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "single-cell",
+        "journal-inspired",
+        "Cell",
+        "scRNA-seq",
+        "clusters",
+        "hematopoiesis",
+        "cell-types"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Cell style",
+      "url": "/palettes/sp-7dd0p3kvsy2m/"
+    },
+    {
+      "id": "sp-tinvv7e0oyi5",
+      "name": "Glial atlas",
+      "description": "Compare five labeled cell populations. Place each name on its own cluster and keep the points opaque.",
+      "category": "categorical",
+      "colors": [
+        "#2C3456",
+        "#5B977A",
+        "#97604E",
+        "#A082B3",
+        "#142814"
+      ],
+      "recommendedFor": [
+        "umap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "single-cell",
+        "journal-inspired",
+        "Nature",
+        "scRNA-seq",
+        "clusters",
+        "cell-types",
+        "glia"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-tinvv7e0oyi5/"
+    },
+    {
+      "id": "sp-gz5vuovwwouj",
+      "name": "Cortical layers",
+      "description": "Use six colors for discrete layer identities. Pair each color with a layer number in the legend and on the embedding.",
+      "category": "categorical",
+      "colors": [
+        "#3C1F3C",
+        "#6292B1",
+        "#5B582E",
+        "#BC7C86",
+        "#142714",
+        "#8E894F"
+      ],
+      "recommendedFor": [
+        "umap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "single-cell",
+        "journal-inspired",
+        "Science",
+        "scRNA-seq",
+        "clusters",
+        "cell-types",
+        "cortex"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Science style",
+      "url": "/palettes/sp-gz5vuovwwouj/"
+    },
+    {
+      "id": "sp-q87aqx295fra",
+      "name": "Stromal bands",
+      "description": "Compare four tissue domains on white. Keep each region label in the same position across aligned sections.",
+      "category": "categorical",
+      "colors": [
+        "#1C1D38",
+        "#8C7047",
+        "#6C3736",
+        "#8F86BC"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "spatial",
+        "journal-inspired",
+        "Nature",
+        "domains",
+        "histology",
+        "stroma"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-q87aqx295fra/"
+    },
+    {
+      "id": "sp-x8wsujj3h5s8",
+      "name": "Lobular zones",
+      "description": "Mark five anatomical zones on a white backing. Use short labels in small regions and carry them into the legend.",
+      "category": "categorical",
+      "colors": [
+        "#2E4E29",
+        "#9D83B4",
+        "#2C162C",
+        "#4B7493",
+        "#AB7B56"
+      ],
+      "recommendedFor": [
+        "umap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "spatial",
+        "journal-inspired",
+        "Cell",
+        "regions",
+        "histology",
+        "tissue"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Cell style",
+      "url": "/palettes/sp-x8wsujj3h5s8/"
+    },
+    {
+      "id": "sp-t5omzl1f945w",
+      "name": "Shale & rose",
+      "description": "Show lower expression in shale and higher expression in muted rose. Reserve gray for points that miss either cutoff.",
+      "category": "categorical",
+      "colors": [
+        "#1D2B39",
+        "#8D8D8D",
+        "#6D4F4E"
+      ],
+      "recommendedFor": [
+        "volcano"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "differential",
+        "journal-inspired",
+        "Nature",
+        "RNA",
+        "volcano",
+        "logFC"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-t5omzl1f945w/"
+    },
+    {
+      "id": "sp-99fwx8a82klt",
+      "name": "Pine & heather",
+      "description": "Mark decreases in pine and increases in heather. Use gray for proteins that miss either the effect or significance cutoff.",
+      "category": "categorical",
+      "colors": [
+        "#1A341A",
+        "#8C8C8C",
+        "#4B2B51"
+      ],
+      "recommendedFor": [
+        "volcano"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "differential",
+        "journal-inspired",
+        "Science",
+        "proteomics",
+        "volcano",
+        "logFC"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Science style",
+      "url": "/palettes/sp-99fwx8a82klt/"
+    },
+    {
+      "id": "sp-un2jgslltwah",
+      "name": "Serum markers",
+      "description": "Compare three groups across serum marker panels with oxblood, slate and sage. Repeat the same group order at each visit.",
+      "category": "categorical",
+      "colors": [
+        "#2E1818",
+        "#424765",
+        "#7D9383"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "expression",
+        "journal-inspired",
+        "JAMA",
+        "print",
+        "markers",
+        "clinical",
+        "groups",
+        "assay"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · JAMA style",
+      "url": "/palettes/sp-un2jgslltwah/"
+    },
+    {
+      "id": "sp-zqwyepn16t7q",
+      "name": "Forest estimates",
+      "description": "Use forest green for unadjusted estimates and mauve for adjusted estimates. Pair open and filled markers with their intervals.",
+      "category": "categorical",
+      "colors": [
+        "#284938",
+        "#95748B"
+      ],
+      "recommendedFor": [
+        "scatter"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "association",
+        "journal-inspired",
+        "NEJM",
+        "print",
+        "models",
+        "coefficients",
+        "clinical",
+        "regression"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 84,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · NEJM style",
+      "url": "/palettes/sp-zqwyepn16t7q/"
+    },
+    {
+      "id": "sp-rfzqkmie1iaa",
+      "name": "Dusk channels",
+      "description": "Use ivory, dusty violet and blue teal for three labeled channels on charcoal. Show overlapping channels in separate panels.",
+      "category": "categorical",
+      "colors": [
+        "#DEDEC1",
+        "#A28FAF",
+        "#487A81"
+      ],
+      "recommendedFor": [
+        "scatter"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "imaging",
+        "journal-inspired",
+        "Cell",
+        "channels",
+        "microscopy",
+        "fluorescence",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Muted Journals · Cell style",
+      "url": "/palettes/sp-rfzqkmie1iaa/"
+    },
+    {
+      "id": "sp-k446jknre4sn",
+      "name": "Membrane traces",
+      "description": "Outline four compartments on charcoal. Use opaque boundaries and direct labels to keep small segments legible.",
+      "category": "categorical",
+      "colors": [
+        "#9C755D",
+        "#D9ECD9",
+        "#496F88",
+        "#D1AEC5"
+      ],
+      "recommendedFor": [
+        "scatter"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "imaging",
+        "journal-inspired",
+        "Nature",
+        "channels",
+        "microscopy",
+        "segmentation",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-k446jknre4sn/"
+    },
+    {
+      "id": "sp-6kl2qlhjfr16",
+      "name": "Auburn series",
+      "description": "Track two groups in auburn and steel blue. Draw one trace as a dashed line where the trajectories cross.",
+      "category": "categorical",
+      "colors": [
+        "#492727",
+        "#63839F"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "time-series",
+        "journal-inspired",
+        "BMJ",
+        "print",
+        "longitudinal",
+        "groups",
+        "visits"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · BMJ style",
+      "url": "/palettes/sp-6kl2qlhjfr16/"
+    },
+    {
+      "id": "sp-jsmnndmp7ekb",
+      "name": "Tidal visits",
+      "description": "Compare three visit profiles with distinct tones of olive, mulberry and slate. Keep the visit axis fixed between panels.",
+      "category": "categorical",
+      "colors": [
+        "#272814",
+        "#5D4050",
+        "#838DA4"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "time-series",
+        "journal-inspired",
+        "Lancet",
+        "print",
+        "longitudinal",
+        "repeated-measures"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 77,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Lancet style",
+      "url": "/palettes/sp-jsmnndmp7ekb/"
+    },
+    {
+      "id": "sp-lni2mx37l3x0",
+      "name": "Circadian ink",
+      "description": "Follow four daily rhythms. Assign a distinct line pattern to each series and label the sampling times.",
+      "category": "categorical",
+      "colors": [
+        "#183018",
+        "#856A97",
+        "#424D78",
+        "#AD815B"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "time-series",
+        "journal-inspired",
+        "Science",
+        "longitudinal",
+        "circadian",
+        "rhythms"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Science style",
+      "url": "/palettes/sp-lni2mx37l3x0/"
+    },
+    {
+      "id": "sp-17xfqli7tbgb",
+      "name": "Mineral survey",
+      "description": "Distinguish five sampling sites in a field survey. Keep the site order consistent between raw observations and box plots.",
+      "category": "categorical",
+      "colors": [
+        "#321919",
+        "#B08461",
+        "#224444",
+        "#9486B5",
+        "#62683D"
+      ],
+      "recommendedFor": [
+        "scatter",
+        "boxplot"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "environment",
+        "journal-inspired",
+        "Science",
+        "field",
+        "geology",
+        "sites",
+        "transects"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Science style",
+      "url": "/palettes/sp-17xfqli7tbgb/"
+    },
+    {
+      "id": "sp-r40r80ndjjvx",
+      "name": "Estuary habitats",
+      "description": "Use six colors for habitat classes. Match class codes and their order between abundance charts and map legends.",
+      "category": "categorical",
+      "colors": [
+        "#132613",
+        "#B7806F",
+        "#2C2C58",
+        "#456C86",
+        "#592C2C",
+        "#8688BD"
+      ],
+      "recommendedFor": [
+        "bar"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "environment",
+        "journal-inspired",
+        "Nature",
+        "habitats",
+        "ecology",
+        "land-cover"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-r40r80ndjjvx/"
+    },
+    {
+      "id": "sp-nxn8rvitgj0t",
+      "name": "Porcelain depth",
+      "description": "Map increasing tissue density from pale blue through teal to dark moss. Keep the same limits across sections.",
+      "category": "heatmap",
+      "colors": [
+        "#F5F9FA",
+        "#D2D9E9",
+        "#AABCD6",
+        "#76A7B8",
+        "#469192",
+        "#3A7662",
+        "#34593A",
+        "#283C23",
+        "#1B2110"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "spatial",
+        "journal-inspired",
+        "Cell",
+        "density",
+        "gradients",
+        "tissue"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 92,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Cell style",
+      "url": "/palettes/sp-nxn8rvitgj0t/"
+    },
+    {
+      "id": "sp-e81h8ehgv45z",
+      "name": "Patina shift",
+      "description": "Map negative log fold changes to deep teal and positive changes to umber. Center zero on the fifth stop.",
+      "category": "diverging",
+      "colors": [
+        "#223D45",
+        "#376E72",
+        "#54A2A5",
+        "#A4CECF",
+        "#F8F8F8",
+        "#D6C0AB",
+        "#B28965",
+        "#7E5940",
+        "#4B2E24"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "differential",
+        "journal-inspired",
+        "Nature",
+        "logFC",
+        "fold-change",
+        "effect-size"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 85,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-e81h8ehgv45z/"
+    },
+    {
+      "id": "sp-1zimqv15pwn6",
+      "name": "Sage & mulberry",
+      "description": "Read negative associations in sage and positive associations in mulberry. Keep the center neutral and the limits symmetric.",
+      "category": "diverging",
+      "colors": [
+        "#1D3319",
+        "#42633E",
+        "#6E966A",
+        "#ABC5A8",
+        "#F1F1F1",
+        "#C8B5D4",
+        "#9E7CAF",
+        "#704B78",
+        "#43213F"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "association",
+        "journal-inspired",
+        "JAMA",
+        "correlation",
+        "coefficients",
+        "signed"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 78,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · JAMA style",
+      "url": "/palettes/sp-1zimqv15pwn6/"
+    },
+    {
+      "id": "sp-krxexakro2v2",
+      "name": "Dusk correlation",
+      "description": "On charcoal, place zero at the dark center. Use cool blue for negative coefficients and sandstone for positive ones.",
+      "category": "diverging",
+      "colors": [
+        "#A9C1D5",
+        "#7D8DAE",
+        "#545C7E",
+        "#2F3344",
+        "#0F0F0F",
+        "#422F24",
+        "#7A533D",
+        "#AA8166",
+        "#D0B79D"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "association",
+        "journal-inspired",
+        "Science",
+        "correlation",
+        "coefficients",
+        "residuals",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 82,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Muted Journals · Science style",
+      "url": "/palettes/sp-krxexakro2v2/"
+    },
+    {
+      "id": "sp-df5s4oh0a0y9",
+      "name": "Loess profile",
+      "description": "Map increasing sediment concentration from pale sand through ochre to plum. Use a common range across survey dates.",
+      "category": "sequential",
+      "colors": [
+        "#F0EAE7",
+        "#DEC9BC",
+        "#C9AA8F",
+        "#AF905B",
+        "#9A714E",
+        "#875352",
+        "#6B3847",
+        "#492534",
+        "#291420"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "environment",
+        "journal-inspired",
+        "Nature",
+        "climate",
+        "ecology",
+        "concentration"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 82,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-df5s4oh0a0y9/"
+    },
+    {
+      "id": "sp-0rp3azjug1ag",
+      "name": "Ochre & iris",
+      "description": "Map standardized expression below the mean to ochre and above the mean to iris. Use symmetric limits around zero.",
+      "category": "heatmap",
+      "colors": [
+        "#483523",
+        "#725F37",
+        "#A18D51",
+        "#C8BD99",
+        "#ECECEC",
+        "#BCB7D9",
+        "#8B84BA",
+        "#5A5988",
+        "#2D3254"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "expression",
+        "journal-inspired",
+        "Cell",
+        "z-score",
+        "residuals",
+        "markers"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 80,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Cell style",
+      "url": "/palettes/sp-0rp3azjug1ag/"
+    },
+    {
+      "id": "sp-muj2zf65u5zc",
+      "name": "Silver stain",
+      "description": "Increase signal strength from deep plum through violet to pale ice. Apply the same intensity limits across fields of view.",
+      "category": "sequential",
+      "colors": [
+        "#1B1118",
+        "#3C2034",
+        "#5B3354",
+        "#6C4F7F",
+        "#776FA6",
+        "#7F93B9",
+        "#8BB6C6",
+        "#B4D4DB",
+        "#E6EDF2"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "imaging",
+        "journal-inspired",
+        "Science",
+        "microscopy",
+        "intensity",
+        "fluorescence",
+        "dark"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 85,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Muted Journals · Science style",
+      "url": "/palettes/sp-muj2zf65u5zc/"
+    },
+    {
+      "id": "sp-02c7mlf30pvz",
+      "name": "Garnet wash",
+      "description": "Show increasing abundance from pale blush to deep garnet. Use a separate mark for missing measurements.",
+      "category": "sequential",
+      "colors": [
+        "#FAF6F6",
+        "#E3D3D1",
+        "#CDB1AF",
+        "#BA8E93",
+        "#A56C7E",
+        "#825276",
+        "#5E3B68",
+        "#3D284A",
+        "#1F162C"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "muted-journals",
+        "low-chroma",
+        "muted",
+        "publication",
+        "expression",
+        "journal-inspired",
+        "Nature",
+        "RNA",
+        "abundance",
+        "counts"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 88,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Muted Journals · Nature style",
+      "url": "/palettes/sp-02c7mlf30pvz/"
+    },
+    {
+      "id": "sp-uwh7ogd3pswd",
+      "name": "Gauge stations",
+      "description": "Compare three sampling sites with navy, teal and ochre. Keep this order in the legend and the table.",
+      "category": "categorical",
+      "colors": [
+        "#182553",
+        "#1F5E58",
+        "#AB8748"
+      ],
+      "recommendedFor": [
+        "bar",
+        "boxplot"
+      ],
+      "tags": [
+        "figure-notes",
+        "water-trio",
+        "environment",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "print",
+        "sites",
+        "groups",
+        "water-quality"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 79,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 自由巯基-",
+      "url": "/palettes/sp-uwh7ogd3pswd/"
+    },
+    {
+      "id": "sp-43voraoolmqr",
+      "name": "Reed to inlet",
+      "description": "Read low concentrations in pale sand and high concentrations in deep navy. Use one range across sites and seasons.",
+      "category": "sequential",
+      "colors": [
+        "#F2E5D6",
+        "#E5C3A7",
+        "#D5A271",
+        "#9B9B6B",
+        "#5D8E6F",
+        "#347368",
+        "#1B565A",
+        "#143942",
+        "#0D1E2B"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-notes",
+        "water-trio",
+        "environment",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "abundance",
+        "water-quality",
+        "concentration"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 89,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 自由巯基-",
+      "url": "/palettes/sp-43voraoolmqr/"
+    },
+    {
+      "id": "sp-ioedmu4h8zjw",
+      "name": "Cortical pairs",
+      "description": "Use three pairs of related hues for six subtypes. Label each cluster and keep relatives next to each other in the legend.",
+      "category": "categorical",
+      "colors": [
+        "#893B31",
+        "#C7734A",
+        "#1A113A",
+        "#9683C2",
+        "#1F5F6B",
+        "#459C78"
+      ],
+      "recommendedFor": [
+        "umap",
+        "bar"
+      ],
+      "tags": [
+        "figure-notes",
+        "cortex-families",
+        "single-cell",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "clusters",
+        "scRNA-seq",
+        "cortex",
+        "cell-types"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 科研绘图酱",
+      "url": "/palettes/sp-ioedmu4h8zjw/"
+    },
+    {
+      "id": "sp-em7pbf3bpqe0",
+      "name": "Layer map",
+      "description": "Use separate hues for five tissue regions. Repeat the labels on adjacent sections so readers can follow small regions.",
+      "category": "categorical",
+      "colors": [
+        "#601C20",
+        "#BC7F40",
+        "#30669C",
+        "#1A5A38",
+        "#9C80C1"
+      ],
+      "recommendedFor": [
+        "umap",
+        "scatter"
+      ],
+      "tags": [
+        "figure-notes",
+        "cortex-families",
+        "spatial",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "tissue",
+        "cortex",
+        "regions"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 科研绘图酱",
+      "url": "/palettes/sp-em7pbf3bpqe0/"
+    },
+    {
+      "id": "sp-27ihobtr7tvg",
+      "name": "Southern dipole",
+      "description": "Place zero at the fifth stop. Use violet for negative values and brick for positive values, with the same absolute limits on both sides.",
+      "category": "diverging",
+      "colors": [
+        "#431A56",
+        "#4B5593",
+        "#5490CC",
+        "#A1C4E3",
+        "#F4F4F4",
+        "#E1B59A",
+        "#C47646",
+        "#8A4329",
+        "#50181D"
+      ],
+      "recommendedFor": [
+        "heatmap"
+      ],
+      "tags": [
+        "figure-notes",
+        "polar-scale",
+        "association",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "correlation",
+        "environment",
+        "anomalies"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 87,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by slandarer",
+      "url": "/palettes/sp-27ihobtr7tvg/"
+    },
+    {
+      "id": "sp-vg5w4r8r7v1s",
+      "name": "Indigo & ember",
+      "description": "Use indigo for decreases and ember for increases. Gray marks points that miss either cutoff.",
+      "category": "categorical",
+      "colors": [
+        "#2B255C",
+        "#8C8C8C",
+        "#B26250"
+      ],
+      "recommendedFor": [
+        "volcano",
+        "scatter"
+      ],
+      "tags": [
+        "figure-notes",
+        "polar-scale",
+        "differential",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "logFC",
+        "downregulated",
+        "upregulated"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by slandarer",
+      "url": "/palettes/sp-vg5w4r8r7v1s/"
+    },
+    {
+      "id": "sp-aakxgo3ii747",
+      "name": "Mint lineages",
+      "description": "Separate two families with green and blue, then give each family a dark and a light shade. Use opaque points for small clusters.",
+      "category": "categorical",
+      "colors": [
+        "#113714",
+        "#7F9550",
+        "#254472",
+        "#4E91B7"
+      ],
+      "recommendedFor": [
+        "umap",
+        "bar"
+      ],
+      "tags": [
+        "figure-notes",
+        "mint-blue",
+        "single-cell",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "clusters",
+        "scRNA-seq",
+        "cell-types"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 花本兰",
+      "url": "/palettes/sp-aakxgo3ii747/"
+    },
+    {
+      "id": "sp-he0y6mnui8qy",
+      "name": "Frost channels",
+      "description": "Use pale green, teal and ice blue for three outlines on charcoal. Show overlapping regions in separate panels.",
+      "category": "categorical",
+      "colors": [
+        "#9DBA84",
+        "#337764",
+        "#A5D1E5"
+      ],
+      "recommendedFor": [
+        "scatter"
+      ],
+      "tags": [
+        "figure-notes",
+        "mint-blue",
+        "imaging",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "channels",
+        "microscopy",
+        "segmentation"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 76,
+      "background": "dark",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 花本兰",
+      "url": "/palettes/sp-he0y6mnui8qy/"
+    },
+    {
+      "id": "sp-jkua682gvr28",
+      "name": "Rose & denim",
+      "description": "Compare two cohorts in dusty rose and deep denim. Keep the darker blue for the same group across panels.",
+      "category": "categorical",
+      "colors": [
+        "#BD747E",
+        "#243A62"
+      ],
+      "recommendedFor": [
+        "boxplot",
+        "bar"
+      ],
+      "tags": [
+        "figure-notes",
+        "blush-blue",
+        "clinical",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "print",
+        "cohorts",
+        "comparison",
+        "outcomes"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 100,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 一只灯泡君",
+      "url": "/palettes/sp-jkua682gvr28/"
+    },
+    {
+      "id": "sp-dofglc1clzyp",
+      "name": "Visit trajectories",
+      "description": "Use rose and blue for the first two groups, with ochre and plum for two more. Pair each color with a distinct line pattern.",
+      "category": "categorical",
+      "colors": [
+        "#99504F",
+        "#365F99",
+        "#BC8047",
+        "#34143B"
+      ],
+      "recommendedFor": [
+        "line"
+      ],
+      "tags": [
+        "figure-notes",
+        "blush-blue",
+        "time-series",
+        "journal-inspired",
+        "xiaohongshu",
+        "小红书",
+        "顶刊配色",
+        "visits",
+        "longitudinal",
+        "groups"
+      ],
+      "colorblindSafe": true,
+      "colorblindScore": 75,
+      "background": "white",
+      "source": "Original SciPalette research expansion · Figure Notes · Xiaohongshu inspiration by 一只灯泡君",
+      "url": "/palettes/sp-dofglc1clzyp/"
     }
   ]
 }

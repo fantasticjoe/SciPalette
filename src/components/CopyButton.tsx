@@ -1,41 +1,41 @@
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
-import { cn } from "../lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, AlertCircle, type LucideIcon } from "lucide-react";
+import { safeCopyText } from "../lib/art2pal/clipboard";
 
 interface CopyButtonProps {
-  text: string;
+  text: string | (() => { value: string; success?: string });
+  label?: string;
+  title?: string;
+  icon?: LucideIcon;
   className?: string;
 }
 
-export function CopyButton({ text, className }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+export function CopyButton({ text, label = "Copy", title, icon: Icon = Copy, className = "px-3 py-1.5 text-sm" }: CopyButtonProps) {
+  const [feedback, setFeedback] = useState<{ ok: boolean; message: string }>();
+  const timer = useRef<number>(undefined);
+  const request = useRef(0);
+
+  useEffect(() => () => {
+    request.current++;
+    window.clearTimeout(timer.current);
+  }, []);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const attempt = ++request.current;
+    const { value, success = "Copied" } = typeof text === "string" ? { value: text } : text();
+    const ok = await safeCopyText(value);
+    if (attempt !== request.current) return;
+    window.clearTimeout(timer.current);
+    setFeedback({ ok, message: ok ? success : "Copy failed" });
+    timer.current = window.setTimeout(() => setFeedback(undefined), 2200);
   };
 
+  const StatusIcon = feedback ? (feedback.ok ? Check : AlertCircle) : Icon;
   return (
-    <button
-      onClick={handleCopy}
-      className={cn(
-        "sp-button-secondary px-3 py-1.5 text-sm font-semibold",
-        "focus:outline-none focus:ring-2 focus:ring-[rgb(79_109_95_/_0.28)] focus:ring-offset-2 focus:ring-offset-[#f8f5ec]",
-        className
-      )}
-    >
-      {copied ? (
-        <>
-          <Check className="w-4 h-4" />
-          Copied
-        </>
-      ) : (
-        <>
-          <Copy className="w-4 h-4" />
-          Copy
-        </>
-      )}
+    <button type="button" onClick={handleCopy} title={title} aria-live="polite"
+      className={`sp-button-secondary ${className} ${feedback?.ok === false ? "text-danger" : ""}`}>
+      <StatusIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {feedback?.message ?? label}
     </button>
   );
 }

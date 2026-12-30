@@ -6,29 +6,29 @@ import SiteMark from "./SiteMark.astro";
 const footerColumns: NavGroup[] = ["primary", "studio", "resources"];
 ---
 
-<footer class="mt-16 border-t border-[#cfd2ca] bg-[rgb(238_233_219_/_0.72)]" aria-label="Site footer">
+<footer class="mt-16 border-t border-line bg-surface" aria-label="Site footer">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid gap-10 lg:grid-cols-[1.5fr_2.1fr]">
       <section>
-        <a href={`${siteConfig.basePath}/`} class="inline-flex items-center gap-3 font-display text-3xl font-bold leading-none text-[#212c33]">
+        <a href={`${siteConfig.basePath}/`} class="inline-flex items-center gap-3 text-2xl font-semibold leading-none text-ink">
           <SiteMark class="h-10 w-10" />
           SciPalette
         </a>
-        <p class="mt-4 max-w-xl text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
-          A quiet palette library and browser-local tool for turning color into usable scientific figures. The visual atmosphere takes its warmth from Vincent van Gogh's <span class="font-semibold text-[#212c33]">Wheat Field with Cypresses</span>.
+        <p class="mt-4 max-w-sm text-sm leading-6 text-secondary">
+          SciPalette is a library of scientific color palettes and browser-local tools for publication figures.
         </p>
-        <p class="mt-5 max-w-xl font-display text-2xl font-semibold leading-8 text-[#4f6d5f]">
-          Color is treated as evidence: expressive enough to carry attention, restrained enough to keep the data legible.
-        </p>
+        <a href="/about/#visual-source" class="mt-3 inline-block text-sm text-muted hover:underline">
+          Design origins · Wheat Field with Cypresses
+        </a>
       </section>
 
       <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-8 sm:grid-cols-3">
         {footerColumns.map((group) => (
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">{siteConfig.navGroupLabels[group]}</p>
+            <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">{siteConfig.navGroupLabels[group]}</p>
             <div class="mt-4 grid gap-2">
               {navItemsByGroup(group).map((item) => (
-                <a href={item.href} class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[rgb(33_44_51_/_0.68)] transition-colors hover:text-[#212c33]">
+                <a href={item.href} class="inline-flex w-fit items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent-strong">
                   {item.label}
                 </a>
               ))}
@@ -38,20 +38,20 @@ const footerColumns: NavGroup[] = ["primary", "studio", "resources"];
       </nav>
     </div>
 
-    <div class="mt-12 flex flex-col gap-4 border-t border-[#cfd2ca] pt-6 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.5)]">
+    <div class="mt-12 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
         Built for publication figures, single-cell maps, heatmaps, and research communication.
       </p>
       <div class="flex flex-wrap gap-4">
-        <a href="https://www.fantasticjoe.com/" class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[rgb(33_44_51_/_0.68)] transition-colors hover:text-[#212c33]">
-          <UserRound class="h-3.5 w-3.5 text-[#4f6d5f]" aria-hidden="true" />
+        <a href="https://www.fantasticjoe.com/" class="inline-flex w-fit items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent-strong">
+          <UserRound className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           fantasticjoe.com
-          <ExternalLink class="h-3 w-3" aria-hidden="true" />
+          <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
-        <a href={siteConfig.repositoryUrl} class="inline-flex w-fit items-center gap-2 text-sm font-bold text-[rgb(33_44_51_/_0.68)] transition-colors hover:text-[#212c33]">
-          <Code2 class="h-3.5 w-3.5 text-[#4f6d5f]" aria-hidden="true" />
+        <a href={siteConfig.repositoryUrl} class="inline-flex w-fit items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent-strong">
+          <Code2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           GitHub
-          <ExternalLink class="h-3 w-3" aria-hidden="true" />
+          <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
       </div>
     </div>

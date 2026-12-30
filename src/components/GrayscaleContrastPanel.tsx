@@ -2,7 +2,7 @@ import type { Palette } from "../lib/types";
 import { getGrayscaleContrastReport, rgbToGrayscaleLuminance } from "../lib/grayscale-contrast";
 
 interface GrayscaleContrastPanelProps {
-  palette: Pick<Palette, "colors">;
+  palette: Pick<Palette, "colors" | "category">;
 }
 
 function formatRatio(value: number): string {
@@ -17,11 +17,11 @@ function ColorLabel({ color }: { color: string }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
       <span
-        className="h-3.5 w-3.5 shrink-0 border border-[rgb(33_44_51_/_0.18)]"
+        className="h-3.5 w-3.5 shrink-0 border border-line"
         style={{ backgroundColor: color }}
         aria-hidden="true"
       />
-      <span className="font-mono text-xs text-[#212c33]">{color}</span>
+      <span className="font-mono text-xs text-ink">{color}</span>
     </span>
   );
 }
@@ -29,50 +29,53 @@ function ColorLabel({ color }: { color: string }) {
 export function GrayscaleContrastPanel({ palette }: GrayscaleContrastPanelProps) {
   const report = getGrayscaleContrastReport(palette.colors);
   const shownPairs = report.failingPairs.slice(0, 4);
+  const ramp = palette.category !== "categorical";
 
   return (
-    <section className="sp-panel sp-lift border-[#dadcd6] bg-[rgb(251_249_242_/_0.78)] p-6 sm:p-8" aria-labelledby="grayscale-contrast-title">
+    <section className="sp-panel border-line bg-white p-6 sm:p-8" aria-labelledby="grayscale-contrast-title">
       <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Accessibility check</p>
-          <h2 id="grayscale-contrast-title" className="font-display mt-2 text-4xl font-bold tracking-[-0.02em] text-[#212c33]">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Accessibility check</p>
+          <h2 id="grayscale-contrast-title" className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
             Grayscale contrast check
           </h2>
-          <p className="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.72)]">
-            Estimate whether colors remain separable after conversion to grayscale. This helps catch palettes that look distinct in color but collapse in print or low-saturation viewing conditions.
+          <p className="mt-3 text-[1rem] leading-7 text-secondary">
+            {ramp
+              ? "Nearby shades can merge in print. For continuous scales, check the lightness trace above. For diverging scales, label both sides of the midpoint."
+              : "Check whether independent groups remain separable in print. Use symbols or labels for groups that share a similar gray."}
           </p>
         </div>
 
         <div className="grid gap-5">
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="border border-[#dadcd6] bg-[rgb(248_245_236_/_0.68)] p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.52)]">Minimum grayscale ratio</p>
-              <p className="mt-2 font-mono text-3xl font-bold tracking-normal text-[#212c33]">{formatRatio(report.minimumRatio)}</p>
+            <div className="border border-line bg-white p-4">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">Minimum grayscale ratio</p>
+              <p className="mt-2 font-mono text-2xl font-semibold tracking-normal text-ink">{formatRatio(report.minimumRatio)}</p>
             </div>
-            <div className="border border-[#dadcd6] bg-[rgb(248_245_236_/_0.68)] p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.52)]">Threshold</p>
-              <p className="mt-2 font-mono text-3xl font-bold tracking-normal text-[#212c33]">{formatRatio(report.threshold)}</p>
+            <div className="border border-line bg-white p-4">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">Threshold</p>
+              <p className="mt-2 font-mono text-2xl font-semibold tracking-normal text-ink">{formatRatio(report.threshold)}</p>
             </div>
-            <div className="border border-[#dadcd6] bg-[rgb(248_245_236_/_0.68)] p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.52)]">Status</p>
-              <p className={`mt-2 text-3xl font-bold tracking-normal ${report.passes ? "text-[#4f6d5f]" : "text-[#8f3c2f]"}`}>
-                {report.passes ? "Pass" : "Low Contrast"}
+            <div className="border border-line bg-white p-4">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">Status</p>
+              <p className={`mt-2 text-2xl font-semibold tracking-normal ${ramp ? "text-ink" : report.passes ? "text-accent-strong" : "text-danger"}`}>
+                {report.passes ? "Separable" : ramp ? "Similar grays" : "Low contrast"}
               </p>
             </div>
           </div>
 
           <div className="grid gap-2">
-            <div className="grid grid-cols-[7.5rem_1fr_4.5rem] items-end gap-3 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.48)]">
+            <div className="grid grid-cols-[7.5rem_1fr_4.5rem] items-end gap-3 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">
               <span>Color</span>
               <span>Grayscale swatch</span>
               <span className="text-right">Luma</span>
             </div>
-            {palette.colors.map((color) => {
+            {palette.colors.map((color, index) => {
               const luminance = rgbToGrayscaleLuminance(color);
               return (
-                <div key={color} className="grid grid-cols-[7.5rem_1fr_4.5rem] items-center gap-3 text-sm font-semibold text-[rgb(33_44_51_/_0.68)]">
+                <div key={index} className="grid grid-cols-[7.5rem_1fr_4.5rem] items-center gap-3 text-sm font-semibold text-secondary">
                   <ColorLabel color={color} />
-                  <div className="h-4 border border-[#dadcd6]" style={{ background: `rgb(${luminance} ${luminance} ${luminance})` }} />
+                  <div className="h-4 border border-line" style={{ background: `rgb(${luminance} ${luminance} ${luminance})` }} />
                   <span className="text-right font-mono text-xs">{luminance}</span>
                 </div>
               );
@@ -80,14 +83,14 @@ export function GrayscaleContrastPanel({ palette }: GrayscaleContrastPanelProps)
           </div>
 
           {shownPairs.length > 0 && (
-            <div className="border-t border-[#dadcd6] pt-4">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f6d5f]">Closest grayscale pairs</p>
+            <div className="border-t border-line pt-4">
+              <p className="text-xs font-bold uppercase tracking-[0.06em] text-secondary">Closest grayscale pairs</p>
               <div className="mt-3 grid gap-2">
-                {shownPairs.map((pair) => (
-                  <div key={`${pair.first}-${pair.second}`} className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-[rgb(33_44_51_/_0.72)]">
+                {shownPairs.map((pair, index) => (
+                  <div key={index} className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-secondary">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <ColorLabel color={pair.first} />
-                      <span className="text-[rgb(33_44_51_/_0.45)]">/</span>
+                      <span className="text-muted">/</span>
                       <ColorLabel color={pair.second} />
                     </span>
                     <span>{formatRatio(pair.ratio)}</span>

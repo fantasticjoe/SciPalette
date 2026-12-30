@@ -10,28 +10,44 @@
 
 ## 简介
 
-SciPalette 是一个专为科研可视化设计的静态配色方案库。它面向论文图、单细胞分析图、医学统计图、生物信息学图和其他科研图表，提供 800+ 配色方案，可筛选、可预览、可复制、可导出。
+SciPalette 是一个专为科研可视化设计的静态配色方案库。它面向论文图、单细胞分析图、医学统计图、生物信息学图和其他科研图表，提供 940 套配色方案，可筛选、可预览、可复制、可导出。
 
 核心用户包括科研人员、生物信息学家、数据科学家和医学统计师。
 
 ### 配色来源
 
-SciPalette 的 800+ 配色方案整理自多个科研与社区配色集合：
+SciPalette 的 940 套配色来自以下集合与原创设计。
 
 - ColorLab（[lab.peptide.ink](https://lab.peptide.ink)）— 171
 - paletteer R 生态（MetBrewer、MoMAColors、wesanderson、ggsci、rcartocolor 等）— 373
 - [lcpmgh/colors](https://github.com/lcpmgh/colors) — 142
 - [color.amfe.space](https://color.amfe.space) — 49
 - 中国传统色（[bioinformatics.com.cn](https://www.bioinformatics.com.cn)）— 20
-- SciPalette 原创精选与研究扩展 — 45
+- SciPalette 原创精选与早期研究扩展 — 45
+- SciPalette 期刊风格原创设计 — 36
+- SciPalette Figure Studies 科研图原创配色 — 30
+- SciPalette Muted Journals 低饱和期刊风格配色 — 30
+- SciPalette Figure Notes 小红书科研配色笔记衍生设计 — 10
+- Fabio Crameri 的 [Scientific colour maps 8.0](https://doi.org/10.5281/zenodo.8035877) 采样色图 — 16
+- Kristen M. Thyng 的 [cmocean 4.0.3](https://matplotlib.org/cmocean/) 采样色图 — 15
+- Matthew A. Petroff 的[科研分类配色](https://github.com/mpetroff/accessible-color-cycles) — 3
 
-完整的署名与许可证链接见致谢页面 [`/credits/`](/credits/)（来源与致谢）。
+期刊风格配色由 SciPalette 独立设计，未经期刊官方背书。详见[来源与致谢](https://scipalette.fantasticjoe.com/credits/)和[采样与设计说明](docs/PALETTE_RESEARCH.md)。
 
 ## 当前功能
 
-- **800+ 配色方案**：覆盖 categorical、sequential、diverging、heatmap 四类科研配色，整理自多个科研与社区配色集合。
+- [Figure Notes](https://scipalette.fantasticjoe.com/research/figure-notes/) 从 5 篇小红书笔记整理选色思路，每篇配 2 套原创方案。可对比笔记样色与图表效果，查看中文建议、作者、原帖及可核实的论文出处。
+- [Collected palettes](https://scipalette.fantasticjoe.com/research/figure-notes/collection/) 共 150 套，独立于 940 套主库。[第三批](https://scipalette.fantasticjoe.com/research/figure-notes/collection/?batch=3) 从 23 篇论文的图例中提取了 50 套，其中 [27 套用于 UMAP](https://scipalette.fantasticjoe.com/research/figure-notes/collection/?batch=3&umap=1)，最多 36 色。可按最低色数筛选，预览小散点，核对论文图号与白底可读性。前两批收录了 42 个小红书账号在 50 篇笔记中标出的 100 套配色。[第二批](https://scipalette.fantasticjoe.com/research/figure-notes/collection/?batch=2)有 47 套平均彩度较低，其中 16 套逐色通过低饱和度检查。各批次均可下载 SVG 色卡、CSV 或 JSON。
+- [Muted Journals](https://scipalette.fantasticjoe.com/research/muted-journals/) 提供 22 套分组色、4 套顺序色阶和 4 套发散色阶。可单独筛选通过灰度检查的 8 套分组色。
+- [Figure Studies](https://scipalette.fantasticjoe.com/research/figure-studies/) 为 10 个科研场景各提供 3 套原创配色。在示例图上切换灰度与色觉模拟，可下载带 HEX 的 SVG 色卡、CSV 或 JSON。
+
+- [配色分析](https://scipalette.fantasticjoe.com/analysis/)展示 22,415 次公开二选一结果。可以按色数或会话加权比较偏好，也可以从聚类图进入配色库。详见[研究方法与复现](docs/PALETTE_QUALITY.md)。
+- [配色自查](https://scipalette.fantasticjoe.com/checker/)按图形用途检查色差、底色对比度、明度顺序和两侧平衡。配色库可[只看满足全部检查的配色](https://scipalette.fantasticjoe.com/palettes/?qc=clear)。
+
+- **940 套配色方案**：覆盖 categorical、sequential、diverging、heatmap 四类科研配色，整理自多个科研与社区配色集合。
+- [**科研选色指南**](https://scipalette.fantasticjoe.com/research/)按单细胞分析、空间数据、生存曲线、时间序列等十种场景整理示例。可将 `Research use` 与 `Journal styles` 组合，筛出[适用于生存曲线的期刊风格配色](https://scipalette.fantasticjoe.com/palettes/?journal=1&scenario=survival)。
 - **多维筛选**：支持自由文本搜索，以及按类别、图类型、颜色数量、自动计算的色盲友好性和来源集合筛选；categorical 色板按可覆盖的最小类别数筛选，因此大色板可以用于较少类别的图。
-- **科研图预览**：详情页按推荐场景展示 bar、line、scatter、UMAP、heatmap、volcano 等预览。
+- **科研图预览**：详情页按推荐场景展示 bar、line、scatter、UMAP、heatmap、volcano、箱线图和阶梯生存曲线等预览。
 - **色盲模拟预览**：详情页可切换 Original、Protanopia、Deuteranopia、Tritanopia，检查色板在常见色觉缺陷场景下的可区分度。
 - **灰度对比度检查**：详情页计算色板转为灰度后的最小对比度，帮助判断打印或低饱和环境下是否仍可区分。
 - **Art2Pal Palette**：浏览器本地从 PNG、JPEG 或 WebP 图片中提取色彩风格，并重组为 categorical、sequential、diverging、neutral 科研配色。
@@ -80,7 +96,7 @@ ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg, colour = factor(cyl))) +
 
 ## 在 AI agent 中使用（Claude Code Skill）
 
-[`skills/scipalette`](./skills/scipalette) 是一个 Claude Code 技能：用 agent 写绘图代码时，它能查询 800+ 配色并直接给出可粘贴的 matplotlib/ggplot2/hex 代码。本仓库同时是一个插件市场，一条命令即可安装：
+[`skills/scipalette`](./skills/scipalette) 是一个 Claude Code 技能：用 agent 写绘图代码时，它能查询 940 套配色并直接给出可粘贴的 matplotlib/ggplot2/hex 代码。本仓库同时是一个插件市场，一条命令即可安装：
 
 ```text
 /plugin marketplace add fantasticjoe/SciPalette
@@ -124,12 +140,15 @@ npm run test
 npm run audit:palettes
 npm run typecheck
 npm run build
+npm run test:build
 npm run preview
 ```
 
+首次运行浏览器测试前执行 `npx playwright install chromium`。构建后运行 `npm run test:e2e`，测试会自行启动本地预览。已有 Chrome 时也可以直接运行 `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`。
+
 `npm run build` 会生成 `dist/` 静态站点。线上站点从自定义域名根路径提供服务，因此静态资源和页面链接都使用根路径。
 
-`npm run audit:palettes` 会检查配色库质量门禁，包括重复色板和 research expansion categorical 色板的容量型重复，CI 会阻断不合格色板。
+`npm run audit:palettes` 会拦截结构错误、重复色板和研究扩展中的同源数量变体。运行 `npm run audit:palettes -- --details` 可查看每套配色的使用提示。偏好分析可按[离线复现步骤](docs/PALETTE_QUALITY.md)重新生成。
 
 ### 轻量配色目录
 
@@ -148,6 +167,7 @@ scipalette/
 │   │   ├── art2pal/index.astro      # Art2Pal Palette 本地图片取色工具
 │   │   ├── palettes/index.astro     # 完整配色浏览页，仅负责搜索、筛选与浏览
 │   │   ├── palettes/[id].astro      # 配色详情页，静态生成
+│   │   ├── research/index.astro     # 分场景科研选色指南
 │   │   ├── recommend/index.astro    # 本地配色推荐助手
 │   │   ├── compare/index.astro      # 配色方案对比页
 │   │   └── contribute/index.astro   # 配色投稿与论文图灵感入口
@@ -162,7 +182,7 @@ scipalette/
 │   │   ├── PaletteBrowser.tsx       # 完整配色浏览页状态组合层
 │   │   ├── PaletteRecommendationPanel.tsx # 本地配色推荐面板
 │   │   ├── PaletteComparisonPanel.tsx # 配色方案对比面板
-│   │   ├── HomeHero.tsx             # 首页首屏
+│   │   ├── HeroSection.astro        # 首页首屏
 │   │   ├── PaletteLibrarySection.tsx # 可筛选配色库区块
 │   │   ├── FeaturedPaletteSections.tsx # 首页推荐区块
 │   │   ├── PaletteFilters.tsx       # 搜索与筛选控件
@@ -193,7 +213,7 @@ scipalette/
 │   │   ├── grayscale-contrast.ts    # 灰度亮度和对比度检查
 │   │   ├── adobe-ase.ts             # Adobe ASE 二进制导出
 │   │   ├── types.ts                 # TypeScript 类型定义
-│   │   └── utils.ts                 # 通用工具
+│   │   └── research.ts              # 科研场景与期刊风格筛选
 │   └── styles/
 │       └── global.css               # Tailwind 与全局设计变量
 ├── public/
@@ -268,8 +288,11 @@ colorblindReport: ColorblindAccessibilityReport;
 
 ```bash
 npm run test
+npm run audit:palettes
 npm run typecheck
 npm run build
+npm run sync:catalog
+npm run test:build
 ```
 
 详细贡献流程请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。

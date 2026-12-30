@@ -6,7 +6,7 @@ const palette = {
   category: "categorical",
   colors: ["#002F6C", "#E05206", "#A10050", "#FFC20E", "#009877"],
   recommendedFor: ["bar", "line", "scatter", "boxplot"],
-  tags: ["categorical", "multi-group", "peptide", "curated"],
+  tags: ["journal", "clinical", "categorical", "multi-group", "peptide", "curated"],
   background: "white",
   source: "lab.peptide.ink"
 } satisfies PaletteSource;

@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { attributionGroups, totalAttributedPalettes } from "../../lib/attribution";
+import { noteReference } from "../../lib/figure-notes";
+import { paperFigures } from "../../lib/paper-figures";
+import { referencePath } from "../../lib/reference-palettes";
+import { referenceSheets } from "../../lib/reference-sheets";
 import { siteConfig } from "../../lib/site";
 
 const kindLabel: Record<string, string> = {
@@ -15,47 +19,47 @@ const kindLabel: Record<string, string> = {
   description="Attribution for the palette collections SciPalette draws from, with links and licenses for each source."
 >
   <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <section class="sp-reveal border-b border-[#dadcd6] pb-14">
+    <section class="border-b border-line pb-14">
       <div class="grid gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:items-end">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#4f6d5f]">Credits &amp; Sources</p>
-          <h1 class="font-display mt-4 max-w-3xl text-5xl font-bold leading-[0.95] text-[#212c33] sm:text-6xl">
+          <p class="text-xs font-bold uppercase tracking-[0.1em] text-secondary">Credits &amp; Sources</p>
+          <h1 class="mt-4 max-w-3xl text-4xl font-semibold leading-tight text-ink sm:text-5xl">
             Every palette is attributed to where it came from.
           </h1>
         </div>
-        <div class="max-w-2xl space-y-5 text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
+        <div class="max-w-2xl space-y-5 text-xl leading-8 text-secondary">
           <p>
-            SciPalette's library of <span class="font-semibold text-[#212c33]">{totalAttributedPalettes}</span> palettes is
+            SciPalette's library of <span class="font-semibold text-ink">{totalAttributedPalettes}</span> palettes is
             curated from several open scientific and community color collections. This page credits each source.
           </p>
-          <p class="text-[1.08rem] leading-7 text-[rgb(33_44_51_/_0.64)]">
+          <p class="text-[1.08rem] leading-7 text-muted">
             Color values themselves are facts and generally not copyrightable, but the work of assembling and naming a
             palette deserves credit. Where an upstream project applies a license, it is linked below. If you maintain one
             of these collections and would like the attribution changed,
-            <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/issues`}>open an issue</a>.
+            <a class="font-semibold text-secondary underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/issues`}>open an issue</a>.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="sp-reveal sp-reveal-delay-1 py-14">
-      <div class="grid gap-6">
+    <section class="py-14">
+      <div class="grid grid-cols-1 gap-6 wrap-anywhere">
         {attributionGroups.map((group) => (
-          <article class="grid gap-5 border-b border-[#dadcd6] pb-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+          <article id={group.key} class="grid gap-5 border-b border-line pb-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
             <div class="lg:sticky lg:top-8">
               <div class="flex flex-wrap items-center gap-3">
-                <h2 class="font-display text-3xl font-bold leading-tight text-[#212c33]">{group.name}</h2>
-                <span class="rounded-full border border-[#dadcd6] bg-[rgb(122_158_141_/_0.1)] px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#4f6d5f]">
+                <h2 class="text-2xl font-semibold leading-tight text-ink">{group.name}</h2>
+                <span class="rounded-full border border-line bg-wash px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-secondary">
                   {group.count} {group.count === 1 ? "palette" : "palettes"}
                 </span>
               </div>
-              <p class="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.5)]">
+              <p class="mt-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
                 {kindLabel[group.kind] ?? group.kind}
               </p>
               {group.url && (
                 <a
                   href={group.url}
-                  class="mt-3 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-[#4f6d5f] underline-offset-2 hover:underline"
+                  class="mt-3 inline-block max-w-full text-sm font-bold text-secondary underline-offset-2 hover:underline"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -64,22 +68,31 @@ const kindLabel: Record<string, string> = {
               )}
             </div>
 
-            <div class="grid gap-4 text-[1.08rem] leading-8 text-[rgb(33_44_51_/_0.74)]">
+            <div class="grid gap-4 text-[1.08rem] leading-8 text-secondary">
               <p>{group.description}</p>
-              <p class="text-[0.95rem] leading-7 text-[rgb(33_44_51_/_0.6)]">
-                <span class="font-bold uppercase tracking-[0.12em] text-[#4f6d5f]">License</span>
+              {["figure-studies", "muted-journals", "figure-notes"].includes(group.key) && (
+                <a class="text-sm text-accent-strong underline" href={`/research/${group.key}/`}>Explore the designs on sample plots</a>
+              )}
+              {group.key === "scientific-maps" && (
+                <a class="text-sm text-accent underline" href="/licenses/ScientificColourMaps.txt">Read the license</a>
+              )}
+              {group.key === "cmocean" && (
+                <a class="text-sm text-accent underline" href="/licenses/cmocean.txt">Read the license</a>
+              )}
+              <p class="text-[0.95rem] leading-7 text-muted">
+                <span class="font-bold uppercase tracking-[0.12em] text-secondary">License</span>
                 <span class="ml-2">{group.license}</span>
               </p>
               {group.packages && group.packages.length > 0 && (
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.5)]">
+                  <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">
                     Upstream packages
                   </p>
                   <div class="mt-3 flex flex-wrap gap-2">
                     {group.packages.map((pkg) => (
-                      <span class="inline-flex items-center gap-1.5 rounded-full border border-[#dadcd6] bg-[#fbf9f2] px-3 py-1 text-xs font-semibold text-[rgb(33_44_51_/_0.72)]">
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-secondary">
                         {pkg.name}
-                        <span class="text-[rgb(33_44_51_/_0.45)]">{pkg.count}</span>
+                        <span class="text-muted">{pkg.count}</span>
                       </span>
                     ))}
                   </div>
@@ -91,10 +104,43 @@ const kindLabel: Record<string, string> = {
       </div>
     </section>
 
-    <section class="sp-reveal sp-reveal-delay-2 pb-16">
-      <div class="border border-[#dadcd6] bg-[rgb(238_233_219_/_0.5)] p-8">
-        <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">A note on curation</p>
-        <p class="mt-3 max-w-3xl text-[1.05rem] leading-8 text-[rgb(33_44_51_/_0.72)]">
+    <section class="mb-12 grid gap-5 border-b border-line pb-10 lg:grid-cols-[0.7fr_1.3fr]" id="collected-palettes">
+      <h2 class="text-2xl font-semibold"><a href={referencePath} class="text-accent-strong underline">Collected palettes</a></h2>
+      <div>
+        <h3 class="text-lg font-semibold"><a href={referencePath + "?batch=3"} class="text-accent-strong underline">Published figures</a></h3>
+        <p class="mt-2 leading-7 text-secondary">
+          Batch 3 records colors from the vector legends in these papers. Each entry gives the figure and PDF page.
+          SciPalette supplied the names, point previews and readability checks.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm leading-6">
+          {paperFigures.map(({ source, sets }) => (
+            <li>
+              {source.author} · {source.journal} ({source.year}) ·
+              <a href={source.url} rel="noreferrer" target="_blank" class="text-accent-strong underline">{source.title}</a>
+              · {sets.length} {sets.length === 1 ? "palette" : "palettes"}
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-6 text-lg font-semibold">Xiaohongshu posts</h3>
+        <p class="mt-2 leading-7 text-secondary">
+          These Xiaohongshu posts supplied the HEX and RGB values in the Figure Notes collection.
+          SciPalette assigned the English names and research uses. Each link credits the post where we found the colors.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm leading-6" lang="zh-CN">
+          {referenceSheets.map(sheet => (
+            <li>
+              {sheet.author} · <a href={noteReference(sheet).url} rel="noreferrer" target="_blank"
+                class="text-accent-strong underline">{sheet.title}</a> · {sheet.sets.length} 套
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pb-16">
+      <div class="border border-line bg-surface p-8">
+        <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">A note on curation</p>
+        <p class="mt-3 max-w-3xl text-[1.05rem] leading-8 text-secondary">
           Imported palettes are de-duplicated against the existing library using perceptual (OKLab) distance and pass an
           automated audit that blocks exact and order-insensitive duplicates. SciPalette itself is released under the MIT
           license; imported palettes retain the attribution and licensing of their upstream sources above.

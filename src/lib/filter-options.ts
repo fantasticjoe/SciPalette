@@ -1,4 +1,4 @@
-import type { PaletteCategory, PlotType } from "./types";
+import type { Palette, PaletteCategory, PlotType } from "./types";
 
 export { sourceFilterOptions as sourceOptions } from "./attribution";
 
@@ -30,3 +30,21 @@ export const colorCountOptions = [
 ] as const;
 
 export type ColorCountOption = (typeof colorCountOptions)[number]["value"];
+
+const countRanges: Record<Exclude<ColorCountOption, "all">, [number, number]> = {
+  "2-4": [2, 4],
+  "5-8": [5, 8],
+  "9-12": [9, 12],
+  "12+": [12, Infinity],
+};
+
+export function paletteCapacity({ category, colors }: Pick<Palette, "category" | "colors">): number {
+  return category === "categorical" ? new Set(colors.map(c => c.toUpperCase())).size : colors.length;
+}
+
+/** Categorical colors can be selected from a larger set. Ramps use the full range. */
+export function matchesColorCount(count: number, range: ColorCountOption, category: PaletteCategory): boolean {
+  if (range === "all") return true;
+  const [min, max] = countRanges[range];
+  return count >= min && (category === "categorical" || count <= max);
+}

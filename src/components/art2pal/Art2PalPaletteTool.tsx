@@ -152,16 +152,16 @@ export default function Art2PalPaletteTool() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <section className="sp-reveal mb-8">
+      <section className="mb-8">
         <div className="flex max-w-4xl flex-col gap-4">
-          <p className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">
+          <p className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-secondary">
             <FlaskConical className="h-4 w-4" aria-hidden="true" />
             Art2Pal Palette
           </p>
-          <h1 className="font-display text-5xl font-bold leading-none tracking-[-0.02em] text-[#212c33] sm:text-6xl">
+          <h1 className="text-4xl font-semibold leading-none tracking-[-0.02em] text-ink sm:text-5xl">
             Turn artwork color into scientific palettes.
           </h1>
-          <p className="max-w-3xl text-lg leading-8 text-[rgb(33_44_51_/_0.72)]">
+          <p className="max-w-3xl text-lg leading-8 text-secondary">
             Upload an oil painting, artwork, or image. The browser extracts its color style locally, then rebuilds it into categorical, sequential,
             diverging, and neutral palettes for publication figures.
           </p>
@@ -187,8 +187,8 @@ export default function Art2PalPaletteTool() {
           />
 
           <section className="sp-panel rounded-lg p-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Local workflow</p>
-            <div className="mt-4 space-y-3 text-sm leading-6 text-[rgb(33_44_51_/_0.68)]">
+            <p className="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Local workflow</p>
+            <div className="mt-4 space-y-3 text-sm leading-6 text-secondary">
               <p>1. Resize image in browser before sampling.</p>
               <p>2. Cluster sampled pixels in OKLab color space.</p>
               <p>3. Filter colors for scientific contrast and readability.</p>
@@ -201,8 +201,8 @@ export default function Art2PalPaletteTool() {
           <div
             className={`sp-panel p-4 text-sm font-bold ${
               copyStatus.ok
-                ? "border-[rgb(79_109_95_/_0.28)] bg-[rgb(122_158_141_/_0.12)] text-[#2f453d]"
-                : "border-[rgb(153_87_64_/_0.28)] bg-[rgb(176_91_71_/_0.1)] text-[#7a3d2e]"
+                ? "border-accent bg-tint text-accent-strong"
+                : "border-[rgb(153_87_64_/_0.28)] bg-[rgb(176_91_71_/_0.1)] text-danger"
             }`}
             role="status"
           >
@@ -227,20 +227,20 @@ export default function Art2PalPaletteTool() {
       </div>
 
       {palettes?.messages.length ? (
-        <div className="sp-reveal mt-6 rounded-lg border border-[#dadcd6] bg-[rgb(251_249_242_/_0.78)] p-4 text-sm font-semibold text-[rgb(33_44_51_/_0.72)]">
-          <AlertTriangle className="mr-2 inline h-4 w-4 text-[#4f6d5f]" aria-hidden="true" />
+        <div className="mt-6 rounded-lg border border-line bg-white p-4 text-sm font-semibold text-secondary">
+          <AlertTriangle className="mr-2 inline h-4 w-4 text-accent" aria-hidden="true" />
           {palettes.messages.join(" ")}
         </div>
       ) : null}
 
       {!palettes && state === "idle" && (
-        <section className="sp-reveal sp-panel mt-6 rounded-lg p-5">
+        <section className="sp-panel mt-6 rounded-lg p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-[#212c33]">No image uploaded yet</h2>
-              <p className="mt-1 text-sm leading-6 text-[rgb(33_44_51_/_0.68)]">Start with an artwork image to generate local palettes and previews.</p>
+              <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">No image uploaded yet</h2>
+              <p className="mt-1 text-sm leading-6 text-secondary">Start with an artwork image to generate local palettes and previews.</p>
             </div>
-            <Sparkles className="h-8 w-8 text-[#4f6d5f]" aria-hidden="true" />
+            <Sparkles className="h-8 w-8 text-accent" aria-hidden="true" />
           </div>
         </section>
       )}

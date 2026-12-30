@@ -42,7 +42,7 @@ function ChartFrame({
 
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label} className="h-full w-full">
-      <rect width={WIDTH} height={HEIGHT} fill={palettes.neutral.colors[0] ?? "#fbf9f2"} />
+      <rect width={WIDTH} height={HEIGHT} fill={palettes.neutral.colors[0] ?? "#ffffff"} />
       <g transform={`translate(${MARGIN.left} ${MARGIN.top})`}>
         <line x1="0" y1={INNER_HEIGHT} x2={INNER_WIDTH} y2={INNER_HEIGHT} stroke={axis} strokeOpacity="0.45" />
         <line x1="0" y1="0" x2="0" y2={INNER_HEIGHT} stroke={axis} strokeOpacity="0.45" />
@@ -176,22 +176,22 @@ export function ScientificPreview({ palettes }: ScientificPreviewProps) {
   ];
 
   return (
-    <section className="sp-panel sp-lift mt-8 rounded-lg p-5">
+    <section className="sp-panel mt-8 rounded-lg p-5">
       <div className="mb-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Scientific preview</p>
-          <h2 className="font-display mt-1 text-3xl font-bold tracking-[-0.02em] text-[#212c33]">Publication-style mock plots</h2>
-          <p className="mt-1 text-sm leading-6 text-[rgb(33_44_51_/_0.66)]">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Scientific preview</p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink">Publication-style mock plots</h2>
+          <p className="mt-1 text-sm leading-6 text-secondary">
             All previews use D3 scales and generated SVG marks with the same neutral figure styling.
           </p>
         </div>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {previews.map((preview) => (
-          <article key={preview.id} className="overflow-hidden rounded-lg border border-[#dadcd6] bg-[rgb(251_249_242_/_0.76)]">
-            <div className="border-b border-[#dadcd6] px-4 py-3">
-              <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-[#212c33]">{preview.label}</h3>
-              <p className="mt-0.5 text-xs font-semibold leading-5 text-[rgb(33_44_51_/_0.58)]">{preview.description}</p>
+          <article key={preview.id} className="overflow-hidden rounded-lg border border-line bg-white">
+            <div className="border-b border-line px-4 py-3">
+              <h3 className="text-xl font-bold tracking-[-0.01em] text-ink">{preview.label}</h3>
+              <p className="mt-0.5 text-xs font-semibold leading-5 text-muted">{preview.description}</p>
             </div>
             <div className="aspect-[7/4] overflow-hidden">{preview.chart}</div>
           </article>

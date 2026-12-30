@@ -1,0 +1,184 @@
+---
+import study from "../../data/preference-study.json";
+import { surveySizes, type ChoiceSummary } from "../../lib/preference-study";
+
+const labels = [
+  ["chromaSD", "More even chroma"],
+  ["chroma", "Higher average chroma"],
+  ["lightness", "Lighter average color"],
+  ["span", "Wider lightness range"],
+  ["hueSpread", "Broader mix of hues"],
+] as const;
+
+const format = (value: number) => value.toLocaleString("en-US");
+const percent = (rate: number) => (rate * 100).toFixed(1) + "%";
+const rate = (tally: ChoiceSummary, equal: boolean) => equal ? tally.sessionRate! : tally.wins / tally.choices;
+
+function view(group: typeof study.all, equal: boolean) {
+  const rows = labels.map(([key]) => {
+    const tally = group.features[key];
+    const share = rate(tally, equal);
+    const error = equal ? tally.sessionHalfWidth! : 0;
+    return {
+      share: percent(share),
+      value: ((share - 0.4) * 500).toFixed(2) + "%",
+      margin: (error * 500).toFixed(2) + "%",
+      detail: equal
+        ? `95% interval ${percent(share - error)}–${percent(share + error)}`
+        : `${format(tally.wins)} of ${format(tally.choices)} choices`,
+    };
+  });
+  const matched = group.similarMeanChroma;
+  const cross = group.clusters[1];
+  return {
+    rows,
+    summary: `${format(group.choices)} choices · ${format(group.sessions)} sessions`,
+    matched: `With similar average chroma (within 0.01), the set with more even chroma was chosen ${percent(rate(matched, equal))} of the time across ${format(matched.choices)} comparisons in ${format(matched.sessions)} sessions.`,
+    cross: `In ${format(cross.choices)} comparisons between the two groups, the group with more even chroma and a broader mix of hues was selected ${percent(rate(cross, equal))} of the time. ${format(group.within)} comparisons within the same group are excluded from this result.`,
+    note: equal
+      ? "Each session contributes its average. Lines show approximate 95% intervals across sessions."
+      : "Each choice counts once. Sessions with more answers have more influence.",
+  };
+}
+const views = Object.fromEntries(Object.entries({ all: study.all, ...study.sizes }).flatMap(([size, group]) => [
+  [size + "-choices", view(group, false)], [size + "-sessions", view(group, true)],
+]));
+const initial = views["all-choices"];
+---
+
+<section id="choices" class="study-section" aria-labelledby="choices-title" data-views={JSON.stringify(views)}>
+  <div class="flex flex-wrap items-end justify-between gap-5">
+    <div>
+      <h2 id="choices-title" class="text-3xl font-semibold">Which features did people prefer?</h2>
+      <p class="mt-2 text-secondary">The dot shows how often the set with the named feature was chosen. At 50%, the choices split evenly.</p>
+    </div>
+    <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold" hidden data-controls>
+      <label>Set size
+        <select class="sp-control mt-1 block px-2 py-2 font-normal" id="study-size">
+          <option value="all">All sizes</option>
+          {surveySizes.map(n => <option value={n}>{n} colors</option>)}
+        </select>
+      </label>
+      <label>Weighting
+        <select class="sp-control mt-1 block px-2 py-2 font-normal" id="study-weight">
+          <option value="choices">Per choice</option>
+          <option value="sessions">Per session</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="mt-7 grid gap-8 lg:grid-cols-[1.85fr_1fr] lg:gap-14">
+    <figure aria-labelledby="choice-caption" class="min-w-0">
+      <div class="choice-row text-xs tabular-nums text-muted" aria-hidden="true">
+        <div></div>
+        <div class="flex justify-between">
+          {[40, 45, 50, 55, 60].map(tick => <span class="w-0 flex justify-center">{tick}%</span>)}
+        </div>
+      </div>
+      <ul class="mt-2 border-y border-line">
+        {labels.map(([, label], i) => (
+          <li data-row class="choice-row py-3" style={`--share:${initial.rows[i].value};--margin:0%`}>
+            <div class="choice-label">
+              <span class="text-sm font-semibold">{label}</span>
+              <span data-detail class="block text-xs tabular-nums text-muted">{initial.rows[i].detail}</span>
+            </div>
+            <div class="ruler" aria-hidden="true"><span></span></div>
+            <strong class="choice-share text-right tabular-nums" data-share>{initial.rows[i].share}</strong>
+          </li>
+        ))}
+      </ul>
+      <figcaption id="choice-caption" class="mt-4 text-sm leading-6 text-muted">
+        <strong class="font-semibold text-ink" aria-live="polite" data-summary>{initial.summary}</strong><br />
+        <span data-note>{initial.note}</span>
+      </figcaption>
+    </figure>
+    <div class="space-y-6 text-[0.97rem] leading-6 text-secondary">
+      <div>
+        <h3 class="mb-2 text-lg font-semibold text-ink">Does vividness explain it?</h3>
+        <p data-matched>{initial.matched}</p>
+      </div>
+      <div>
+        <h3 class="mb-2 text-lg font-semibold text-ink">What if we group similar sets?</h3>
+        <p data-cross>{initial.cross}</p>
+        <p class="mt-2">These groups come from the survey alone. Several features vary together, so the comparison cannot isolate a cause.</p>
+      </div>
+      <a class="inline-block font-semibold text-accent-strong underline" href="#methods">Survey design and limitations</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .choice-row {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 12rem 1fr 4rem;
+    column-gap: 1.5rem;
+  }
+  .choice-row + .choice-row { border-top: 1px solid #ededed; }
+  .ruler {
+    position: relative;
+    height: 1.5rem;
+    background: linear-gradient(90deg, var(--color-line) 1px, transparent 1px) 0 0 / 25% 100%;
+    border-right: 1px solid var(--color-line);
+  }
+  .ruler:before {
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    width: 1.5px;
+    background: var(--color-muted);
+    content: "";
+  }
+  .ruler span {
+    position: absolute;
+    background: var(--color-accent-strong);
+    top: calc(50% - 1.5px);
+    height: 3px;
+    left: calc(var(--share) - var(--margin));
+    width: calc(2 * var(--margin));
+  }
+  .ruler span:after {
+    content: "";
+    background: var(--color-accent-strong);
+    position: absolute;
+    left: calc(50% - 6px);
+    top: -4.5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 100%;
+  }
+  @media(max-width: 640px) {
+    .choice-row { grid-template-columns: 1fr auto; gap: 0.4rem; }
+    .choice-row:first-child[aria-hidden] { grid-template-columns: 0 1fr 0; padding-inline: 0.5rem; }
+    .choice-row[data-row] .ruler { grid-area: 2/1/3/3; margin-inline: 0.9rem; }
+    .choice-share { grid-column: 2; grid-row: 1; }
+  }
+</style>
+
+<script>
+  const panel = document.querySelector<HTMLElement>("#choices")!;
+  type View = {
+    rows: { share: string; value: string; margin: string; detail: string }[];
+    summary: string; note: string; matched: string; cross: string;
+  };
+  const views: Record<string, View> = JSON.parse(panel.dataset.views!);
+  const size = panel.querySelector<HTMLSelectElement>("#study-size")!;
+  const weight = panel.querySelector<HTMLSelectElement>("#study-weight")!;
+  panel.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+  function renderStudy() {
+    const view = views[size.value + "-" + weight.value];
+    panel.querySelectorAll<HTMLElement>("[data-row]").forEach((row, index) => {
+      const result = view.rows[index];
+      row.style.setProperty("--share", result.value);
+      row.style.setProperty("--margin", result.margin);
+      row.querySelector("[data-share]")!.textContent = result.share;
+      row.querySelector("[data-detail]")!.textContent = result.detail;
+    });
+    for (const key of ["summary", "note", "matched", "cross"] as const) {
+      panel.querySelector(`[data-${key}]`)!.textContent = view[key];
+    }
+  }
+  size.addEventListener("change", renderStudy);
+  weight.addEventListener("change", renderStudy);
+  renderStudy();
+</script>

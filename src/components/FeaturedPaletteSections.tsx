@@ -1,77 +1,60 @@
+import { ArrowUpRight } from "lucide-react";
 import type { FeaturedPaletteGroups } from "../lib/homepage";
-import type { Palette } from "../lib/types";
-import { Accessibility, Flame, ScanLine } from "lucide-react";
 
-interface FeaturedPaletteSectionsProps {
-  className?: string;
-  groups: FeaturedPaletteGroups;
-}
+const sections = [
+  {
+    key: "journalPalettes",
+    title: "Journal styles",
+    description: "Independent palettes for volcano plots, expression maps and survival curves.",
+  },
+  {
+    key: "singleCellPalettes",
+    title: "Single-cell analysis",
+    description: "Optimized for UMAP, t-SNE, and cluster annotation.",
+  },
+  {
+    key: "colorblindSafePalettes",
+    title: "Colorblind-safe palettes",
+    description: "These palettes passed our color vision simulation. Check the preview at your intended figure size.",
+  },
+  {
+    key: "heatmapPalettes",
+    title: "Heatmap gradients",
+    description: "Sequential and diverging palettes for expression and correlation matrices.",
+  },
+] as const;
 
-export function FeaturedPaletteSections({ className, groups }: FeaturedPaletteSectionsProps) {
-  const { singleCellPalettes, colorblindSafePalettes, heatmapPalettes } = groups;
-
+export function FeaturedPaletteSections({ groups }: { groups: FeaturedPaletteGroups }) {
   return (
-    <section className={`sp-lift mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6 lg:px-8 ${className ?? ""}`}>
-      {singleCellPalettes.length > 0 && (
-        <div>
-          <div className="mb-5">
-            <h2 className="font-display inline-flex items-center gap-2 text-4xl font-bold tracking-[-0.02em] text-[#212c33]">
-              <ScanLine className="h-6 w-6 text-[#4f6d5f]" aria-hidden="true" />
-              Single-cell analysis
-            </h2>
-            <p className="mt-1 text-[rgb(33_44_51_/_0.68)]">Optimized for UMAP, t-SNE, and cluster annotation.</p>
+    <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+      {sections.map(({ key, title, description }) => groups[key].length > 0 && (
+        <section key={key} id={key === "colorblindSafePalettes" ? "accessible" : undefined}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-2xl font-semibold">{title}</h2>
+            {key === "journalPalettes" && (
+              <a className="text-sm font-semibold text-accent hover:underline" href="/palettes/?journal=1">
+                All journal styles
+              </a>
+            )}
           </div>
-          <ShowcaseGrid palettes={singleCellPalettes.slice(0, 3)} />
-        </div>
-      )}
-
-      {colorblindSafePalettes.length > 0 && (
-        <div id="accessible">
-          <div className="mb-5">
-            <h2 className="font-display inline-flex items-center gap-2 text-4xl font-bold tracking-[-0.02em] text-[#212c33]">
-              <Accessibility className="h-6 w-6 text-[#4f6d5f]" aria-hidden="true" />
-              Colorblind-safe palettes
-            </h2>
-            <p className="mt-1 text-[rgb(33_44_51_/_0.68)]">Accessible to readers with common color vision deficiencies.</p>
-          </div>
-          <ShowcaseGrid palettes={colorblindSafePalettes.slice(0, 3)} />
-        </div>
-      )}
-
-      {heatmapPalettes.length > 0 && (
-        <div>
-          <div className="mb-5">
-            <h2 className="font-display inline-flex items-center gap-2 text-4xl font-bold tracking-[-0.02em] text-[#212c33]">
-              <Flame className="h-6 w-6 text-[#4f6d5f]" aria-hidden="true" />
-              Heatmap gradients
-            </h2>
-            <p className="mt-1 text-[rgb(33_44_51_/_0.68)]">Sequential and diverging palettes for expression and correlation matrices.</p>
-          </div>
-          <ShowcaseGrid palettes={heatmapPalettes.slice(0, 3)} />
-        </div>
-      )}
-    </section>
-  );
-}
-
-function ShowcaseGrid({ palettes }: { palettes: Palette[] }) {
-  return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {palettes.map((palette) => (
-        <article className="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.76)] p-4" key={palette.id}>
-          <div className="flex h-16 overflow-hidden border border-[rgb(33_44_51_/_0.08)]">
-            {palette.colors.slice(0, 12).map((color, index) => (
-              <div className="flex-1" style={{ backgroundColor: color }} title={color} key={`${palette.id}-${color}-${index}`} />
+          <p className="mt-1 text-muted">{description}</p>
+          <div className="mt-5 grid gap-7 md:grid-cols-3 md:gap-5">
+            {groups[key].slice(0, 3).map(palette => (
+              <a key={palette.id} href={`/palettes/${palette.id}/`} className="group min-w-0 rounded-md">
+                <div className="flex h-24 overflow-hidden rounded-md">
+                  {palette.colors.slice(0, 12).map((color, index) => (
+                    <span className="flex-1" style={{ backgroundColor: color }} title={color} key={index} />
+                  ))}
+                </div>
+                <h3 className="mt-3 flex items-center justify-between gap-2 text-lg font-semibold group-hover:text-accent-strong group-hover:underline">
+                  {palette.name}
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent group-hover:text-accent-strong" aria-hidden="true" />
+                </h3>
+                <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted">{palette.description}</p>
+              </a>
             ))}
           </div>
-          <div className="mt-4">
-            <h3 className="font-display text-2xl font-bold leading-tight text-[#212c33]">{palette.name}</h3>
-            <p className="mt-1 line-clamp-2 text-sm leading-6 text-[rgb(33_44_51_/_0.68)]">{palette.description}</p>
-            <a href={`/palettes/${palette.id}`} className="mt-4 inline-flex text-sm font-bold text-[#4f6d5f] hover:text-[#212c33]">
-              View palette
-            </a>
-          </div>
-        </article>
+        </section>
       ))}
     </div>
   );

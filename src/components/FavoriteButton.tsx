@@ -32,7 +32,7 @@ export function FavoriteButton({ paletteId, variant = "icon", className }: Favor
         type="button"
         onClick={handleClick}
         aria-pressed={active}
-        className={`sp-button-secondary px-4 py-2 text-sm ${active ? "border-[rgb(191_160_90_/_0.5)] bg-[rgb(191_160_90_/_0.16)] text-[#6f6246]" : ""} ${className ?? ""}`}
+        className={`sp-button-secondary px-4 py-2 text-sm ${active ? "border-amber-300 bg-amber-50 text-gold" : ""} ${className ?? ""}`}
       >
         <Star className="h-4 w-4" fill={active ? "currentColor" : "none"} aria-hidden="true" />
         {active ? "Saved" : "Save"}
@@ -47,7 +47,7 @@ export function FavoriteButton({ paletteId, variant = "icon", className }: Favor
       aria-pressed={active}
       aria-label={label}
       title={label}
-      className={`inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#dadcd6] bg-[rgb(248_245_236_/_0.92)] text-[#4f6d5f] shadow-sm transition-colors hover:bg-[rgb(191_160_90_/_0.16)] ${active ? "border-[rgb(191_160_90_/_0.5)] bg-[rgb(191_160_90_/_0.16)] text-[#6f6246]" : ""} ${className ?? ""}`}
+      className={`inline-flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition-colors hover:bg-amber-50 ${active ? "border-amber-300 bg-amber-50 text-gold" : "border-line bg-white text-secondary"} ${className ?? ""}`}
     >
       <Star className="h-4 w-4" fill={active ? "currentColor" : "none"} aria-hidden="true" />
     </button>

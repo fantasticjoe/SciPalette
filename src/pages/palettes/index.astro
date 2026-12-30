@@ -1,11 +1,24 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { palettes } from "../../lib/palettes";
+import { getSimilarityRepresentativeIds } from "../../lib/palette-utils";
+import { catalogProfiles } from "../../lib/catalog-analysis";
+import { profiles } from "../../lib/palette-profiles";
 import PaletteBrowser from "../../components/PaletteBrowser";
+
+const representatives = getSimilarityRepresentativeIds();
+const hiddenIds = palettes.filter(p => !representatives.has(p.id)).map(p => p.id);
+const clearIds = catalogProfiles.filter(p => p.status === "clear").map(p => p.id);
+const profileIds = Object.fromEntries(profiles.map(({ value }) => [
+  value, catalogProfiles.filter(p => p.cluster === value).map(p => p.id),
+]));
 ---
 
 <BaseLayout
-  title="Palette Library - SciPalette"
-  description="Search, filter, preview, and export all SciPalette color palettes for publication-ready scientific figures."
+  title="Scientific Color Palette Library by Research Use | SciPalette"
+  description="Filter journal-inspired palettes by scientific use, plot type and color vision accessibility. Copy HEX colors or export Python and R code."
 >
-  <PaletteBrowser client:load />
+  <main>
+    <PaletteBrowser client:load hiddenIds={hiddenIds} clearIds={clearIds} profileIds={profileIds} />
+  </main>
 </BaseLayout>

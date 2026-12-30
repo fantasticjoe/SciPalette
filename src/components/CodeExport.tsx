@@ -68,28 +68,30 @@ export function CodeExport({ palette }: CodeExportProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h3 className="font-display inline-flex items-center gap-2 text-2xl font-bold tracking-[-0.02em] text-[#212c33]">
-          <Code2 className="h-5 w-5 text-[#4f6d5f]" aria-hidden="true" />
+        <h2 className="inline-flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] text-ink">
+          <Code2 className="h-5 w-5 text-accent" aria-hidden="true" />
           Export Code
-        </h3>
+        </h2>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={handleDownloadAse} className="sp-button-secondary px-3 py-2 text-sm">
             <Download className="h-4 w-4" aria-hidden="true" />
             Download ASE
           </button>
-          <CopyButton text={code} />
+          <CopyButton key={activeTab} text={code} />
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-[#dadcd6]">
+      <div className="flex flex-wrap gap-2 border-b border-line">
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            type="button"
+            aria-pressed={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-bold transition-colors ${
+            className={`-mb-px border-b-2 px-3 py-2 text-sm font-semibold transition-colors ${
               activeTab === tab.id
-                ? "border-[#4f6d5f] text-[#2f453d]"
-                : "border-transparent text-[rgb(33_44_51_/_0.58)] hover:border-[rgb(79_109_95_/_0.26)] hover:text-[#212c33]"
+                ? "border-accent text-accent-strong"
+                : "border-transparent text-muted hover:border-edge hover:text-accent-strong"
             }`}
           >
             {tab.label}
@@ -98,7 +100,7 @@ export function CodeExport({ palette }: CodeExportProps) {
       </div>
 
       <div className="relative">
-        <pre className="overflow-x-auto rounded-md border border-[#dadcd6] bg-[rgb(248_245_236_/_0.78)] p-4 font-mono text-sm leading-6 text-[#212c33] shadow-inner">
+        <pre className="overflow-x-auto rounded-md border border-line bg-white p-4 font-mono text-sm leading-6 text-ink shadow-inner">
           {code}
         </pre>
       </div>

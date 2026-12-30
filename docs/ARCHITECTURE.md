@@ -1,11 +1,17 @@
 # Architecture Notes
 
-SciPalette is an Astro static site with React islands for interactive browsing, filtering, copying, and plot previews. Keep pull requests small by changing the layer that owns the behavior you need.
+SciPalette is an Astro static site with React islands for interactive browsing, filtering, copying, and color vision simulation. Astro renders the homepage and static D3 previews at build time. Keep pull requests small by changing the layer that owns the behavior you need.
 
 ## Runtime Shape
 
 - `src/pages/` owns routes and static generation.
-- `src/layouts/BaseLayout.astro` owns the document shell, SEO defaults, and shared page chrome.
+- `src/pages/research/index.astro` groups the journal designs and scientific maps in a static guide. Each palette links to its detail page. The use links open filtered results in the full catalog.
+- `src/pages/research/[collection]/` renders the Figure Studies, Muted Journals and Figure Notes galleries, SVG sheets, CSV and JSON from `src/lib/figure-studies.ts`. The plots render at build time. Changing the gallery preview only updates CSS color variables, leaving the original export values intact.
+- `src/lib/figure-notes.ts` records references for Figure Notes. Its source samples stay in the gallery and the original SciPalette designs live in `src/lib/palettes/note-*.ts`. A shared tag links each design to its note. The detail header and exports use the same reference.
+- `src/lib/reference-palettes.ts` combines the two post collections in `reference-sheets.ts` with the paper figures in `paper-figures.ts`. The same ordered records feed HTML, CSV, JSON and SVG on `/research/figure-notes/collection/`. Links like `?batch=3&umap=1&min=20` filter the static page. Downloads cover the whole gallery or a numbered `batch-N/` directory. `cluster-preview.ts` renders synthetic points when a preview opens and reads the same simulated colors as the swatches. The paper records include the publication, figure, PDF page, UMAP flag and checks on white.
+- `src/pages/analysis/` serves the static preference study, catalog map and quality guide. `study.json` contains survey aggregates and fitted models. `profiles.json` contains the current per-palette features and review flags. See [methods](PALETTE_QUALITY.md).
+- `src/layouts/BaseLayout.astro` owns the document shell, canonical links, social metadata, and JSON-LD.
+- `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts` publish the crawlable routes using the homepage in `package.json`. Favorites are browser-local and excluded from indexing.
 - `src/components/SiteHeader.astro` owns the global navigation.
 - `src/components/SiteFooter.astro` owns the shared closing band and footer navigation.
 - `src/components/SiteMark.astro` owns the shared SVG logo mark used by the favicon, navigation, About page, and footer.
@@ -18,10 +24,11 @@ SciPalette is an Astro static site with React islands for interactive browsing, 
 - `src/pages/compare/index.astro` owns the palette comparison route and hydrates `PaletteComparisonPanel`.
 - `src/pages/contribute/index.astro` owns the contribution route and renders `PaletteContributionPanel` plus `PaperInspirationPanel`.
 - `src/components/PaletteShowcase.tsx` owns the home-page showcase composition.
-- `src/components/PaletteBrowser.tsx` owns full-library filter state and copy actions.
+- `src/components/PaletteBrowser.tsx` owns full-library filter state. The URL stores the research scenario, journal, accessibility, color profile and quality filters. Search strings stay in the browser.
+- `src/lib/research.ts` maps research scenarios to palette metadata. `src/components/CopyButton.tsx` shares clipboard feedback across tools.
 - `src/components/PaletteRecommendationPanel.tsx` owns the browser-local recommendation controls and explanation UI.
 - `src/components/PaletteComparisonPanel.tsx` owns the browser-local palette comparison controls and summary UI.
-- `src/components/HomeHero.tsx` owns the home hero.
+- `src/components/HeroSection.astro` renders the home hero. A small script shuffles a compact sample of categorical palettes.
 - `src/components/PaletteLibrarySection.tsx` owns the filterable full palette library section.
 - `src/components/FeaturedPaletteSections.tsx` owns the curated home-page recommendation sections.
 - `src/components/PaletteDetailHeader.astro` owns palette metadata, tags, and accessibility labeling on detail pages.
@@ -53,7 +60,8 @@ SciPalette is an Astro static site with React islands for interactive browsing, 
 Use these boundaries when preparing a PR:
 
 - **New or updated palette:** edit an id-free `src/lib/palettes/<palette-name>.ts` source file and register its import plus stable route key in `src/lib/palettes/index.ts`; do not add manual `colorblindSafe`, because registration derives the score and classification.
-- **Palette quality gate:** run `npm run audit:palettes` before submitting palette changes. The audit blocks exact duplicates, order-insensitive duplicates, and research-expansion categorical count variants where a larger palette can serve the smaller group count.
+- Run `npm run audit:palettes` before submitting palettes. `src/lib/palette-audit.ts` handles blocking structural checks. `src/lib/palette-quality.ts` provides advice to the catalog, individual pages and browser-local checker. Run with `-- --details` for individual flags.
+- `src/lib/palette-clusters.ts` computes features and cluster membership. `src/lib/preference-study.ts` reduces anonymized choices. Only the optional offline script needs the survey file. Normal builds use the versioned summary in `src/data/`.
 - **External palette recommendation skill:** consume `/palettes/catalog.json` or the bundled skill snapshot. Do not require cloning, sparse-checking, importing, or scanning the full repository; the repository can grow to thousands of palette files while the skill reads only the compact published catalog.
 - **User-submitted palette workflow:** edit `.github/ISSUE_TEMPLATE/palette_request.yml`, `src/pages/contribute/index.astro`, `src/components/PaletteContributionPanel.astro`, and contribution docs. Keep submissions on GitHub Issues or PRs unless a backend is explicitly introduced later.
 - **Paper figure inspiration workflow:** edit `.github/ISSUE_TEMPLATE/paper_inspiration.yml`, `src/pages/contribute/index.astro`, `src/components/PaperInspirationPanel.astro`, and contribution docs. Keep DOI and figure references as links and citation notes unless rights are explicit.
@@ -63,7 +71,7 @@ Use these boundaries when preparing a PR:
 - **Filter labels or available filter values:** edit `src/lib/filter-options.ts`; edit `src/components/PaletteFilters.tsx` only for layout or interaction changes.
 - **Local palette recommendations:** edit `src/lib/palette-recommendations.ts` for scoring and presets, `src/pages/recommend/index.astro` for route-level framing, and `src/components/PaletteRecommendationPanel.tsx` for the browser UI. Keep recommendations local and explainable.
 - **Palette comparison view:** edit `src/lib/palette-comparison.ts` for pairwise metrics, `src/pages/compare/index.astro` for route-level framing, and `src/components/PaletteComparisonPanel.tsx` for the browser UI.
-- **Home-page hero or featured sections:** edit `src/components/PaletteShowcase.tsx`, `HomeHero`, or `FeaturedPaletteSections`; keep full-library filtering in `src/components/PaletteBrowser.tsx`.
+- **Home-page hero or featured sections:** edit `src/components/PaletteShowcase.tsx`, `HeroSection.astro`, or `FeaturedPaletteSections`; keep full-library filtering in `src/components/PaletteBrowser.tsx`.
 - **Home-page grouping rules:** edit `src/lib/homepage.ts`; keep rendering components focused on presentation.
 - **Palette detail page presentation:** edit the matching `PaletteDetail*` or `SimilarPalettesSection` component first; edit `src/pages/palettes/[id].astro` only when route data or section ordering changes.
 - **Color vision simulation and scoring:** edit `src/lib/color-vision.ts` for simulation math, labels, score thresholds, high-risk pair penalties, and automatic classification; edit `src/components/ColorVisionPreview.tsx` for interaction, and `src/components/PlotPreview.tsx` only when simulated colors need to flow into chart previews.
@@ -81,7 +89,7 @@ Use these boundaries when preparing a PR:
 - Favor clear scanning over decorative density.
 - Keep navigation plain: text links, one border, no pill-heavy treatment.
 - Use rounded panels sparingly. Do not add nested cards.
-- Preserve the warm paper background, restrained green accents, serif display type, and sans UI type.
+- Use neutral grays and white for text, borders, and surfaces. Keep the cypress-green accent, status colors, and the original palette and plot colors. Use system sans for headings and body text and monospace for code.
 - Keep controls stable across desktop and mobile; hide secondary navigation text before it crowds the brand.
 
 ## Verification
@@ -93,12 +101,18 @@ npm run test
 npm run audit:palettes
 npm run typecheck
 npm run build
+npm run test:build
+npm run test:e2e
 ```
+
+After a catalog change, update the snapshot timestamp in `src/pages/palettes/catalog.json.ts`, build, and run `npm run sync:catalog` before the build tests. This refreshes Python, R and skill snapshots together and preserves previously published lookup names by ID. For browser tests, install Chromium once with `npx playwright install chromium` or set `PLAYWRIGHT_CHANNEL=chrome` to use local Chrome.
 
 For UI changes, also preview the site locally and check:
 
 - Home page at `/`
 - Full palette browser at `/palettes/`
+- Research guide and example links at `/research/`
+- Survey controls, profile links, threshold guide and downloads at `/analysis/`
 - Recommendation assistant at `/recommend/`
 - Palette comparison at `/compare/`
 - Contribution workflow at `/contribute/`

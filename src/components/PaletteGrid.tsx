@@ -8,7 +8,7 @@ interface PaletteGridProps {
   pageSize?: number;
 }
 
-const DEFAULT_PAGE_SIZE = 60;
+const DEFAULT_PAGE_SIZE = 18;
 
 export default function PaletteGrid({ palettes, pageSize = DEFAULT_PAGE_SIZE }: PaletteGridProps) {
   const [visibleCount, setVisibleCount] = useState(pageSize);
@@ -20,15 +20,15 @@ export default function PaletteGrid({ palettes, pageSize = DEFAULT_PAGE_SIZE }: 
 
   if (palettes.length === 0) {
     return (
-      <div className="sp-fade-border border border-dashed border-[rgb(79_109_95_/_0.3)] bg-[rgb(251_249_242_/_0.72)] py-16 text-center">
-        <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[rgb(122_158_141_/_0.14)]">
-          <svg className="h-8 w-8 text-[#4f6d5f]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div className="transition-colors border border-dashed border-edge bg-white py-16 text-center">
+        <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-wash">
+          <svg className="h-8 w-8 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
           </svg>
         </div>
-        <h3 className="font-display mb-2 text-2xl font-bold text-[#212c33]">No palettes match this protocol</h3>
-        <p className="mx-auto max-w-md text-[rgb(33_44_51_/_0.68)]">
+        <h3 className="mb-2 text-xl font-semibold text-ink">No matching palettes</h3>
+        <p className="mx-auto max-w-md text-secondary">
           Relax one filter or search for a plot type such as UMAP, heatmap, or clinical.
         </p>
       </div>
@@ -41,8 +41,8 @@ export default function PaletteGrid({ palettes, pageSize = DEFAULT_PAGE_SIZE }: 
   return (
     <div>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {visiblePalettes.map((palette, index) => (
-          <PaletteCard key={palette.id} palette={palette} className={`sp-reveal sp-reveal-delay-${Math.min((index % 3) + 1, 3)}`} />
+        {visiblePalettes.map((palette) => (
+          <PaletteCard key={palette.id} palette={palette} />
         ))}
       </div>
 
@@ -55,8 +55,8 @@ export default function PaletteGrid({ palettes, pageSize = DEFAULT_PAGE_SIZE }: 
           >
             Show more palettes
           </button>
-          <p className="text-sm font-medium text-[rgb(33_44_51_/_0.6)]">
-            Showing <span className="font-bold text-[#212c33]">{visiblePalettes.length}</span> of {palettes.length}
+          <p className="text-sm font-medium text-muted">
+            Showing <span className="font-bold text-ink">{visiblePalettes.length}</span> of {palettes.length}
           </p>
         </div>
       )}

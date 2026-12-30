@@ -18,9 +18,14 @@ _SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", 
 sys.path.insert(0, _SCRIPTS)
 import palette as pal  # noqa: E402
 
-from mcp.server.fastmcp import FastMCP  # noqa: E402
+try:
+    from mcp.server.mcpserver import MCPServer
+except ModuleNotFoundError as exc:
+    if exc.name != "mcp.server.mcpserver":
+        raise
+    from mcp.server.fastmcp import FastMCP as MCPServer  # SDK 1.x
 
-mcp = FastMCP("scipalette")
+mcp = MCPServer("scipalette")
 
 PLOT_TYPES = "bar, line, scatter, umap, heatmap, volcano, boxplot"
 CATEGORIES = "categorical, sequential, diverging, heatmap"

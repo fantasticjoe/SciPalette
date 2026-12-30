@@ -1,7 +1,7 @@
 # scipalette
 
 Curated scientific color palettes for matplotlib and plotting, packaged for
-Python. Ships the full **SciPalette** catalog (800 palettes) with a tiny API for
+Python. Ships the full **SciPalette** catalog (940 palettes) with a tiny API for
 looking up palettes, extracting colors, resampling to any number of stops, and
 building matplotlib colormaps.
 
@@ -40,7 +40,7 @@ otherwise.
 import scipalette
 
 # Every palette is a dict (id, name, description, category, colors, ...)
-print(len(scipalette.palettes))           # 800
+print(len(scipalette.palettes))           # 940
 
 # Filter by category
 categorical = scipalette.list_palettes(category="categorical")
@@ -94,30 +94,20 @@ plt.rcParams["axes.prop_cycle"] = plt.cycler(
 import matplotlib.pyplot as plt
 import scipalette
 
-scipalette.register_cmaps(prefix="sci:")     # registers all 800 palettes
+scipalette.register_cmaps(prefix="sci:")     # registers all 940 palettes
 cmap = plt.get_cmap("sci:Nature Muted 8")    # now available by name
 ```
 
-## Regenerating the bundled data
+## Refreshing the bundled data
 
-The palette data shipped with this package lives in
-`src/scipalette/data/palettes.json`. It is generated from the repo's canonical
-catalog at `dist/palettes/catalog.json`.
+From the repository root, build the site and refresh all offline copies together.
+The sync script keeps legacy lookup names by stable palette ID.
 
-1. Refresh the catalog from the repository root (regenerates
-   `dist/palettes/catalog.json`):
-
-   ```bash
-   npm run build
-   ```
-
-2. Regenerate the bundled Python data:
-
-   ```bash
-   python packages/python/scripts/generate_data.py
-   ```
-
-   It prints how many palettes were written.
+```bash
+npm run build
+npm run sync:catalog
+npm run test:build
+```
 
 ## Development
 

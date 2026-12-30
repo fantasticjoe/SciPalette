@@ -1,8 +1,10 @@
-import { Palette, PaletteCategory, PlotType } from "./types";
+import type { Palette, PaletteCategory, PlotType } from "./types";
+import { matchesResearchFilters, type ResearchFilters } from "./research";
+import { matchesColorCount, paletteCapacity, type ColorCountOption } from "./filter-options";
 import { palettes } from "./palettes";
 import { getPaletteSourceGroup } from "./attribution";
-import { findPaletteDuplicates } from "./palette-deduplication";
-import { hexToRgb as parseHexColor, oklabDistance, rgbToOklab } from "./art2pal/color";
+import { findPaletteDuplicates, paletteDistance } from "./palette-deduplication";
+import { hexToRgb as parseHexColor, oklabDistance, rgbToOklab, type OklabColor } from "./art2pal/color";
 
 const SIMILARITY_COLLAPSE_DISTANCE = 0.045;
 let cachedRepresentativeIds: Set<string> | null = null;
@@ -22,7 +24,10 @@ export function getSimilarityRepresentativeIds(): Set<string> {
 
 /** Perceptual (OKLab) distance from `queryHex` to the nearest color in a palette. */
 export function getNearestColorDistance(colors: string[], queryHex: string): number {
-  const query = rgbToOklab(parseHexColor(queryHex));
+  return nearestDistance(colors, rgbToOklab(parseHexColor(queryHex)));
+}
+
+function nearestDistance(colors: string[], query: OklabColor): number {
   let nearest = Number.POSITIVE_INFINITY;
   for (const color of colors) {
     const distance = oklabDistance(rgbToOklab(parseHexColor(color)), query);
@@ -44,14 +49,7 @@ export function searchPalettesByColor(list: Palette[], queryHex: string, thresho
   }
 
   return list
-    .map((palette) => {
-      let nearest = Number.POSITIVE_INFINITY;
-      for (const color of palette.colors) {
-        const distance = oklabDistance(rgbToOklab(parseHexColor(color)), query);
-        if (distance < nearest) nearest = distance;
-      }
-      return { palette, distance: nearest };
-    })
+    .map(palette => ({ palette, distance: nearestDistance(palette.colors, query) }))
     .filter((entry) => entry.distance <= threshold)
     .sort((first, second) => first.distance - second.distance)
     .map((entry) => entry.palette);
@@ -80,14 +78,15 @@ export function filterPalettes(
   category: PaletteCategory | "all",
   plotType: PlotType | "all",
   colorblindOnly: boolean,
-  colorCount: string,
-  source: string = "all"
+  colorCount: ColorCountOption,
+  source: string = "all",
+  research: ResearchFilters = {}
 ): Palette[] {
-  let filtered = [...palettes];
+  let filtered = palettes.filter(p => matchesResearchFilters(p, research));
 
   // Search filter
   if (searchQuery.trim()) {
-    const query = searchQuery.toLowerCase();
+    const query = searchQuery.trim().toLowerCase();
     filtered = filtered.filter(
       p =>
         p.name.toLowerCase().includes(query) ||
@@ -114,50 +113,17 @@ export function filterPalettes(
     filtered = filtered.filter(p => p.recommendedFor.includes(plotType));
   }
 
-  // Colorblind filter
-  if (colorblindOnly) {
-    filtered = filtered.filter(p => p.colorblindSafe);
+  if (colorCount !== "all") {
+    filtered = filtered.filter(p => matchesColorCount(paletteCapacity(p), colorCount, p.category));
   }
 
-  // Color count filter
-  if (colorCount !== "all") {
-    filtered = filtered.filter(p => {
-      const count = p.colors.length;
-      if (p.category === "categorical") {
-        switch (colorCount) {
-          case "2-4":
-            return count >= 2;
-          case "5-8":
-            return count >= 5;
-          case "9-12":
-            return count >= 9;
-          case "12+":
-            return count >= 12;
-          default:
-            return true;
-        }
-      }
-
-      switch (colorCount) {
-        case "2-4":
-          return count >= 2 && count <= 4;
-        case "5-8":
-          return count >= 5 && count <= 8;
-        case "9-12":
-          return count >= 9 && count <= 12;
-        case "12+":
-          return count >= 12;
-        default:
-          return true;
-      }
-    });
+  // Only compute vision reports for palettes that passed the cheaper filters.
+  if (colorblindOnly) filtered = filtered.filter(p => p.colorblindSafe);
+  if (research.journalOnly) {
+    filtered.sort((a, b) => Number(b.tags.includes("journal-inspired")) - Number(a.tags.includes("journal-inspired")));
   }
 
   return filtered;
-}
-
-export function getRandomPalette(): Palette {
-  return palettes[Math.floor(Math.random() * palettes.length)];
 }
 
 export function getPaletteSimilarityScore(target: Palette, candidate: Palette): PaletteSimilarityScore {
@@ -204,45 +170,40 @@ export function getSimilarPalettes(palette: Palette, limit: number = 4): Palette
  * colors (e.g. hex codes pasted into the Palette Checker). Returns the closest
  * palettes with a 0–1 similarity score, best first.
  */
-export function findClosestPalettesByColors(colors: string[], limit = 6): { palette: Palette; similarity: number }[] {
+export function findClosestPalettesByColors(colors: string[], limit = 6, category?: PaletteCategory): { palette: Palette; similarity: number }[] {
   if (colors.length === 0) {
     return [];
   }
 
+  const input = toLabs(colors);
   return palettes
-    .map((palette) => ({ palette, similarity: getPaletteColorSimilarity(colors, palette.colors) }))
+    .filter(palette => !category || palette.category === category)
+    .map((palette) => ({ palette, similarity: colorSimilarity(input, palette.colors) }))
     .sort((a, b) => b.similarity - a.similarity || a.palette.name.localeCompare(b.palette.name))
     .slice(0, limit);
 }
 
+// Only cache immutable catalog colors. Pasted input can change on every keystroke.
+let catalogLabs: Map<string[], OklabColor[]> | undefined;
+
+function toLabs(colors: string[]): OklabColor[] {
+  const labs: OklabColor[] = [];
+  for (const color of colors) {
+    try {
+      labs.push(rgbToOklab(parseHexColor(color)));
+    } catch {
+      // Ignore invalid entries in user-provided lists.
+    }
+  }
+  return labs;
+}
+
 function getPaletteColorSimilarity(first: string[], second: string[]): number {
-  const firstLabs = first.map(hexToOklabOrNull).filter((color): color is NonNullable<typeof color> => color !== null);
-  const secondLabs = second.map(hexToOklabOrNull).filter((color): color is NonNullable<typeof color> => color !== null);
+  return colorSimilarity(catalogLabs?.get(first) ?? toLabs(first), second);
+}
 
-  if (firstLabs.length === 0 || secondLabs.length === 0) {
-    return 0;
-  }
-
-  const distance = (averageNearestDistance(firstLabs, secondLabs) + averageNearestDistance(secondLabs, firstLabs)) / 2;
+function colorSimilarity(first: OklabColor[], second: string[]): number {
+  catalogLabs ??= new Map(palettes.map(({ colors }) => [colors, toLabs(colors)]));
+  const distance = paletteDistance(first, catalogLabs.get(second) ?? toLabs(second));
   return Math.max(0, 1 - distance / 0.45);
-}
-
-function averageNearestDistance(
-  source: ReturnType<typeof rgbToOklab>[],
-  target: ReturnType<typeof rgbToOklab>[]
-): number {
-  const total = source.reduce((sum, color) => {
-    const nearest = Math.min(...target.map(candidate => oklabDistance(color, candidate)));
-    return sum + nearest;
-  }, 0);
-
-  return total / source.length;
-}
-
-function hexToOklabOrNull(hex: string): ReturnType<typeof rgbToOklab> | null {
-  try {
-    return rgbToOklab(parseHexColor(hex));
-  } catch {
-    return null;
-  }
 }

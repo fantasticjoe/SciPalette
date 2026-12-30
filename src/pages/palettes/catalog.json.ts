@@ -2,7 +2,8 @@ import type { APIRoute } from "astro";
 import { palettes } from "../../lib/palettes";
 
 export const GET: APIRoute = () => {
-  const generatedAt = new Date("2026-05-24T00:00:00.000Z").toISOString();
+  // Version the catalog snapshot, keeping identical rebuilds reproducible.
+  const generatedAt = "2026-12-27T13:16:30.000Z";
   const catalog = {
     schemaVersion: 1,
     generatedAt,

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPaletteById, palettes } from "../../lib/palettes";
+import { palettes } from "../../lib/palettes";
 import { getSimilarPalettes } from "../../lib/palette-utils";
 import { ArrowLeft } from "lucide-react";
 import { siteConfig } from "../../lib/site";
@@ -8,7 +8,11 @@ import PaletteColorSection from "../../components/PaletteColorSection.astro";
 import PaletteDetailHeader from "../../components/PaletteDetailHeader.astro";
 import PaletteExportSection from "../../components/PaletteExportSection.astro";
 import PalettePreviewSection from "../../components/PalettePreviewSection.astro";
+import { previewPaletteFor, previewTypesFor } from "../../components/PlotPreview";
 import { ColorVisionPreview } from "../../components/ColorVisionPreview";
+import { PaletteQuality } from "../../components/PaletteQuality";
+import { evaluatePaletteQuality } from "../../lib/palette-quality";
+import study from "../../data/preference-study.json";
 import { GrayscaleContrastPanel } from "../../components/GrayscaleContrastPanel";
 import { ColorResampler } from "../../components/ColorResampler";
 import SimilarPalettesSection from "../../components/SimilarPalettesSection.astro";
@@ -16,34 +20,32 @@ import SimilarPalettesSection from "../../components/SimilarPalettesSection.astr
 export function getStaticPaths() {
   return palettes.map((palette) => ({
     params: { id: palette.id },
+    props: { palette },
   }));
 }
 
-const { id } = Astro.params;
-const palette = getPaletteById(id!);
-
-if (!palette) {
-  return new Response(null, { status: 404 });
-}
-
+const { palette } = Astro.props;
+const summary = `${palette.name} is a ${palette.colors.length}-color ${palette.category} palette for ${palette.recommendedFor.join(", ") || "scientific figures"}. Preview HEX colors and export Python or R code.`;
 const similarPalettes = getSimilarPalettes(palette);
+const previews = previewTypesFor(palette);
 ---
 
-<BaseLayout title={`${palette.name} - SciPalette`} description={palette.description}>
+<BaseLayout title={`${palette.name} – ${palette.colors.length}-color ${palette.category} palette | SciPalette`} description={summary}>
   <>
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div class="sp-reveal mb-7">
-        <a href={`${siteConfig.basePath}/palettes/`} class="inline-flex items-center gap-2 text-sm font-bold text-[rgb(33_44_51_/_0.66)] transition-colors hover:text-[#212c33]">
-          <ArrowLeft class="w-4 h-4" />
+      <div class="mb-7">
+        <a href={`${siteConfig.basePath}/palettes/`} class="inline-flex items-center gap-2 text-sm font-bold text-secondary transition-colors hover:text-ink">
+          <ArrowLeft className="w-4 h-4" />
           Back to all palettes
         </a>
       </div>
       <div class="space-y-12">
         <PaletteDetailHeader palette={palette} />
         <PaletteColorSection palette={palette} />
-        <PalettePreviewSection palette={palette} />
-        <ColorVisionPreview palette={{ colors: palette.colors, recommendedFor: palette.recommendedFor }} client:visible />
-        <GrayscaleContrastPanel palette={{ colors: palette.colors }} client:visible />
+        <PalettePreviewSection palette={palette} types={previews} />
+        <PaletteQuality report={evaluatePaletteQuality(palette)} colors={palette.colors} reference={study.reference.model} />
+        <ColorVisionPreview palette={previewPaletteFor(palette)} previewType={previews[0] ?? "scatter"} client:visible={{ rootMargin: "400px" }} />
+        <GrayscaleContrastPanel palette={palette} />
         {(palette.category === "sequential" || palette.category === "diverging" || palette.category === "heatmap") && (
           <ColorResampler palette={{ colors: palette.colors }} client:visible />
         )}

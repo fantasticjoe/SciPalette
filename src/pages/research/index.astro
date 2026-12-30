@@ -1,0 +1,84 @@
+---
+import { ArrowRight } from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { referencePalettes, referencePath } from "../../lib/reference-palettes";
+import { palettes } from "../../lib/palettes";
+import { groupByResearchUse, type Scenario } from "../../lib/research";
+
+const guidance: Record<Exclude<Scenario, "all">, string> = {
+  clinical: "Keep each group’s color consistent across panels. Label the groups directly when space allows.",
+  survival: "Combine hue with a different line pattern for each group. Check where the curves overlap at early visits.",
+  "single-cell": "Use separate hues for cell types and a lightness scale for a continuous marker. Carry the same legend across panels.",
+  spatial: "Compare sections using the same scale. Check both endpoints against the background tissue.",
+  differential: "Use a neutral color near zero and distinct hues for increases and decreases. Label the reference group.",
+  expression: "Use an ordered scale for abundance. Choose a diverging map when zero represents the baseline.",
+  association: "Center signed coefficients on zero. A scale with one lightness direction works for unsigned strength.",
+  imaging: "Check faint signals on the intended background. Distinguish channels with labels as well as color.",
+  "time-series": "Keep the same colors across visits. Use line patterns to distinguish groups when trajectories cross.",
+  environment: "Use an ordered map for absolute values and a diverging map for anomalies. State the reference period.",
+};
+
+const selections = palettes.filter(p => p.tags.some(tag =>
+  ["journal-inspired", "scientific-colour-maps", "petroff", "cmocean", "figure-studies"].includes(tag)
+));
+const groups = groupByResearchUse(selections);
+---
+
+<BaseLayout
+  title="Scientific color palettes by research use | SciPalette"
+  description="Browse journal-inspired palettes and scientific color maps for clinical groups, survival curves, single-cell analysis, microscopy and climate data."
+>
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <h1 class="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">Choose colors by research use</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-7 text-secondary">
+      Compare {selections.length} palettes for {groups.length} research tasks. Journal styles are independent
+      <a class="text-accent-strong underline" href="/credits/#journal-inspired">SciPalette designs</a>.
+      The guide also includes <a class="text-accent-strong underline" href="/credits/#petroff">Petroff cycles</a>
+      and nine-stop samples from
+      <a class="text-accent-strong underline" href="/credits/#scientific-maps">Scientific colour maps</a>
+      and <a class="text-accent-strong underline" href="/credits/#cmocean">cmocean</a>.
+      Read the <a class="text-accent-strong underline" href="/analysis/">analysis of color preferences and figure quality</a> for guidance on choosing between styles.
+    </p>
+    <div class="mt-5 flex flex-wrap gap-x-7 gap-y-3 font-semibold text-accent-strong">
+      <a class="inline-flex items-center gap-1.5 hover:underline" href="/research/figure-notes/">
+        Figure Notes from Xiaohongshu <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a class="inline-flex items-center gap-1.5 hover:underline" href={referencePath}>
+        {referencePalettes.length} collected palettes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a class="inline-flex items-center gap-1.5 hover:underline" href="/research/muted-journals/">
+        Explore low-saturation journal palettes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a class="inline-flex items-center gap-1.5 hover:underline" href="/research/figure-studies/">
+        Compare Figure Studies on sample plots <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+    <nav class="my-8 grid grid-cols-2 gap-x-4 gap-y-3 text-sm font-semibold text-accent-strong md:grid-cols-3 lg:grid-cols-5" aria-label="Research uses">
+      {groups.map(group => <a class="hover:underline" href={`#${group.value}`}>{group.label}</a>)}
+    </nav>
+    {groups.map(({ value, label, items }) => (
+      <section id={value} class="grid grid-cols-1 gap-6 border-t border-line py-9 lg:grid-cols-[1fr_2fr] lg:gap-12" aria-labelledby={`title-${value}`}>
+        <div>
+          <h2 id={`title-${value}`} class="text-2xl font-semibold">{label}</h2>
+          <p class="mt-2 max-w-xl leading-6 text-secondary">{guidance[value]}</p>
+          <a href={`/palettes/?scenario=${value}`} class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline">
+            All palettes for this use <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+        <ul class="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+          {items.map(palette => (
+            <li>
+              <a href={`/palettes/${palette.id}/`} class="group block">
+                <div class="flex h-14 overflow-hidden rounded-md">
+                  {palette.colors.map(color => <span class="flex-1" style={{ backgroundColor: color }} title={color}></span>)}
+                </div>
+                <h3 class="mt-2 font-semibold group-hover:text-accent-strong group-hover:underline">{palette.name}</h3>
+                <p class="mt-0.5 text-sm text-muted">{palette.colors.length} colors · {palette.category} · {palette.background} background</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

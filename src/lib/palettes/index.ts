@@ -801,6 +801,147 @@ import peptide168 from "./peptide-168";
 import peptide169 from "./peptide-169";
 import peptide170 from "./peptide-170";
 import peptide171 from "./peptide-171";
+import journalNatureAtlasCompartments from "./journal-nature-atlas-compartments";
+import journalNatureSpatialAbundance from "./journal-nature-spatial-abundance";
+import journalNatureFoldChanges from "./journal-nature-fold-changes";
+import journalNatureConnectivityMatrix from "./journal-nature-connectivity-matrix";
+import journalScienceLongitudinalGroups from "./journal-science-longitudinal-groups";
+import journalScienceClimateAnomaly from "./journal-science-climate-anomaly";
+import journalScienceFieldObservations from "./journal-science-field-observations";
+import journalSciencePhotonIntensity from "./journal-science-photon-intensity";
+import journalCellLineageBranches from "./journal-cell-lineage-branches";
+import journalCellMarkerExpression from "./journal-cell-marker-expression";
+import journalCellPairedChannels from "./journal-cell-paired-channels";
+import journalCellClusterResiduals from "./journal-cell-cluster-residuals";
+import journalNejmSurvivalCurves from "./journal-nejm-survival-curves";
+import journalNejmTrialArms from "./journal-nejm-trial-arms";
+import journalNejmFollowUpVisits from "./journal-nejm-follow-up-visits";
+import journalLancetIncidenceByRegion from "./journal-lancet-incidence-by-region";
+import journalLancetTreatmentOutcomes from "./journal-lancet-treatment-outcomes";
+import journalLancetRiskDifference from "./journal-lancet-risk-difference";
+import journalJamaSubgroupEstimates from "./journal-jama-subgroup-estimates";
+import journalJamaAdjustedAssociation from "./journal-jama-adjusted-association";
+import journalJcoResponseGroups from "./journal-jco-response-groups";
+import journalJcoEnrichmentScores from "./journal-jco-enrichment-scores";
+import journalBmjPairedObservations from "./journal-bmj-paired-observations";
+import journalBmjEvidenceStrength from "./journal-bmj-evidence-strength";
+import scmBatlow from "./scm-batlow";
+import scmLajolla from "./scm-lajolla";
+import scmDevon from "./scm-devon";
+import scmImola from "./scm-imola";
+import scmOslo from "./scm-oslo";
+import scmHawaii from "./scm-hawaii";
+import scmActon from "./scm-acton";
+import scmNuuk from "./scm-nuuk";
+import scmVik from "./scm-vik";
+import scmBroc from "./scm-broc";
+import scmManagua from "./scm-managua";
+import scmRoma from "./scm-roma";
+import scmBam from "./scm-bam";
+import scmBerlin from "./scm-berlin";
+import scmLisbon from "./scm-lisbon";
+import scmTofino from "./scm-tofino";
+import journalNejmMatchedCohorts from "./journal-nejm-matched-cohorts";
+import journalNatureFluorescenceOverlays from "./journal-nature-fluorescence-overlays";
+import journalCellCellStateTransitions from "./journal-cell-cell-state-transitions";
+import journalScienceSamplingSites from "./journal-science-sampling-sites";
+import journalJamaOutcomeStrata from "./journal-jama-outcome-strata";
+import journalLancetRegionalComparisons from "./journal-lancet-regional-comparisons";
+import journalBmjVisitWindows from "./journal-bmj-visit-windows";
+import journalJcoResponseStrata from "./journal-jco-response-strata";
+import journalNatureResidualCorrelation from "./journal-nature-residual-correlation";
+import journalCellSpatialGradients from "./journal-cell-spatial-gradients";
+import journalScienceSensorDrift from "./journal-science-sensor-drift";
+import journalJamaAbsoluteRate from "./journal-jama-absolute-rate";
+import petroff6 from "./petroff-6";
+import petroff8 from "./petroff-8";
+import petroff10 from "./petroff-10";
+import cmoceanAlgae from "./cmocean-algae";
+import cmoceanAmp from "./cmocean-amp";
+import cmoceanBalance from "./cmocean-balance";
+import cmoceanCurl from "./cmocean-curl";
+import cmoceanDeep from "./cmocean-deep";
+import cmoceanDelta from "./cmocean-delta";
+import cmoceanDense from "./cmocean-dense";
+import cmoceanHaline from "./cmocean-haline";
+import cmoceanIce from "./cmocean-ice";
+import cmoceanMatter from "./cmocean-matter";
+import cmoceanSolar from "./cmocean-solar";
+import cmoceanTarn from "./cmocean-tarn";
+import cmoceanTempo from "./cmocean-tempo";
+import cmoceanThermal from "./cmocean-thermal";
+import cmoceanTurbid from "./cmocean-turbid";
+import figureCellLabelsOnCharcoal from "./figure-cell-labels-on-charcoal";
+import figureCenteredExpression from "./figure-centered-expression";
+import figureChannelTrio from "./figure-channel-trio";
+import figureCompartmentLabels from "./figure-compartment-labels";
+import figureDailyRhythms from "./figure-daily-rhythms";
+import figureEffectDirection from "./figure-effect-direction";
+import figureFieldTransects from "./figure-field-transects";
+import figureFoldResponse from "./figure-fold-response";
+import figureFourSurvivalCurves from "./figure-four-survival-curves";
+import figureHabitatClasses from "./figure-habitat-classes";
+import figureHabitatSuitability from "./figure-habitat-suitability";
+import figureImmuneCensus from "./figure-immune-census";
+import figureLineageAtlas from "./figure-lineage-atlas";
+import figureLiveTraces from "./figure-live-traces";
+import figureMarkerPanels from "./figure-marker-panels";
+import figureModelEstimates from "./figure-model-estimates";
+import figureMulberryJade from "./figure-mulberry-jade";
+import figurePairedTimeCourses from "./figure-paired-time-courses";
+import figurePartialCorrelation from "./figure-partial-correlation";
+import figureProteinShifts from "./figure-protein-shifts";
+import figureRecruitmentSites from "./figure-recruitment-sites";
+import figureRiskStrata from "./figure-risk-strata";
+import figureSignalIntensity from "./figure-signal-intensity";
+import figureSpatialNiches from "./figure-spatial-niches";
+import figureThreeTrialArms from "./figure-three-trial-arms";
+import figureTissueDensity from "./figure-tissue-density";
+import figureTissueMosaic from "./figure-tissue-mosaic";
+import figureTranscriptAbundance from "./figure-transcript-abundance";
+import figureTranscriptShifts from "./figure-transcript-shifts";
+import figureVioletOchre from "./figure-violet-ochre";
+import mutedSlateClay from "./muted-slate-clay";
+import mutedPlumCamel from "./muted-plum-camel";
+import mutedFourClinicSites from "./muted-four-clinic-sites";
+import mutedInkLichen from "./muted-ink-lichen";
+import mutedHarborStrata from "./muted-harbor-strata";
+import mutedIrisSurvival from "./muted-iris-survival";
+import mutedMarrowLineages from "./muted-marrow-lineages";
+import mutedGlialAtlas from "./muted-glial-atlas";
+import mutedCorticalLayers from "./muted-cortical-layers";
+import mutedStromalBands from "./muted-stromal-bands";
+import mutedLobularZones from "./muted-lobular-zones";
+import mutedShaleRose from "./muted-shale-rose";
+import mutedPineHeather from "./muted-pine-heather";
+import mutedSerumMarkers from "./muted-serum-markers";
+import mutedForestEstimates from "./muted-forest-estimates";
+import mutedDuskChannels from "./muted-dusk-channels";
+import mutedMembraneTraces from "./muted-membrane-traces";
+import mutedAuburnSeries from "./muted-auburn-series";
+import mutedTidalVisits from "./muted-tidal-visits";
+import mutedCircadianInk from "./muted-circadian-ink";
+import mutedMineralSurvey from "./muted-mineral-survey";
+import mutedEstuaryHabitats from "./muted-estuary-habitats";
+import mutedPorcelainDepth from "./muted-porcelain-depth";
+import mutedPatinaShift from "./muted-patina-shift";
+import mutedSageMulberry from "./muted-sage-mulberry";
+import mutedDuskCorrelation from "./muted-dusk-correlation";
+import mutedLoessProfile from "./muted-loess-profile";
+import mutedOchreIris from "./muted-ochre-iris";
+import mutedSilverStain from "./muted-silver-stain";
+import mutedGarnetWash from "./muted-garnet-wash";
+import noteCorticalPairs from "./note-cortical-pairs";
+import noteFrostChannels from "./note-frost-channels";
+import noteGaugeStations from "./note-gauge-stations";
+import noteIndigoEmber from "./note-indigo-ember";
+import noteLayerMap from "./note-layer-map";
+import noteMintLineages from "./note-mint-lineages";
+import noteReedToInlet from "./note-reed-to-inlet";
+import noteRoseAndDenim from "./note-rose-and-denim";
+import noteSouthernDipole from "./note-southern-dipole";
+import noteVisitTrajectories from "./note-visit-trajectories";
+
 const paletteEntries = [
   ["nature-muted-8", natureMuted8],
   ["cell-atlas-12", cellAtlas12],
@@ -1602,6 +1743,146 @@ const paletteEntries = [
   ["peptide-169", peptide169],
   ["peptide-170", peptide170],
   ["peptide-171", peptide171],
+  ["journal-nature-atlas-compartments", journalNatureAtlasCompartments],
+  ["journal-nature-spatial-abundance", journalNatureSpatialAbundance],
+  ["journal-nature-fold-changes", journalNatureFoldChanges],
+  ["journal-nature-connectivity-matrix", journalNatureConnectivityMatrix],
+  ["journal-science-longitudinal-groups", journalScienceLongitudinalGroups],
+  ["journal-science-climate-anomaly", journalScienceClimateAnomaly],
+  ["journal-science-field-observations", journalScienceFieldObservations],
+  ["journal-science-photon-intensity", journalSciencePhotonIntensity],
+  ["journal-cell-lineage-branches", journalCellLineageBranches],
+  ["journal-cell-marker-expression", journalCellMarkerExpression],
+  ["journal-cell-paired-channels", journalCellPairedChannels],
+  ["journal-cell-cluster-residuals", journalCellClusterResiduals],
+  ["journal-nejm-survival-curves", journalNejmSurvivalCurves],
+  ["journal-nejm-trial-arms", journalNejmTrialArms],
+  ["journal-nejm-follow-up-visits", journalNejmFollowUpVisits],
+  ["journal-lancet-incidence-by-region", journalLancetIncidenceByRegion],
+  ["journal-lancet-treatment-outcomes", journalLancetTreatmentOutcomes],
+  ["journal-lancet-risk-difference", journalLancetRiskDifference],
+  ["journal-jama-subgroup-estimates", journalJamaSubgroupEstimates],
+  ["journal-jama-adjusted-association", journalJamaAdjustedAssociation],
+  ["journal-jco-response-groups", journalJcoResponseGroups],
+  ["journal-jco-enrichment-scores", journalJcoEnrichmentScores],
+  ["journal-bmj-paired-observations", journalBmjPairedObservations],
+  ["journal-bmj-evidence-strength", journalBmjEvidenceStrength],
+  ["scm-batlow", scmBatlow],
+  ["scm-lajolla", scmLajolla],
+  ["scm-devon", scmDevon],
+  ["scm-imola", scmImola],
+  ["scm-oslo", scmOslo],
+  ["scm-hawaii", scmHawaii],
+  ["scm-acton", scmActon],
+  ["scm-nuuk", scmNuuk],
+  ["scm-vik", scmVik],
+  ["scm-broc", scmBroc],
+  ["scm-managua", scmManagua],
+  ["scm-roma", scmRoma],
+  ["scm-bam", scmBam],
+  ["scm-berlin", scmBerlin],
+  ["scm-lisbon", scmLisbon],
+  ["scm-tofino", scmTofino],
+  ["journal-nejm-matched-cohorts", journalNejmMatchedCohorts],
+  ["journal-nature-fluorescence-overlays", journalNatureFluorescenceOverlays],
+  ["journal-cell-cell-state-transitions", journalCellCellStateTransitions],
+  ["journal-science-sampling-sites", journalScienceSamplingSites],
+  ["journal-jama-outcome-strata", journalJamaOutcomeStrata],
+  ["journal-lancet-regional-comparisons", journalLancetRegionalComparisons],
+  ["journal-bmj-visit-windows", journalBmjVisitWindows],
+  ["journal-jco-response-strata", journalJcoResponseStrata],
+  ["journal-nature-residual-correlation", journalNatureResidualCorrelation],
+  ["journal-cell-spatial-gradients", journalCellSpatialGradients],
+  ["journal-science-sensor-drift", journalScienceSensorDrift],
+  ["journal-jama-absolute-rate", journalJamaAbsoluteRate],
+  ["petroff-6", petroff6],
+  ["petroff-8", petroff8],
+  ["petroff-10", petroff10],
+  ["cmocean-algae", cmoceanAlgae],
+  ["cmocean-amp", cmoceanAmp],
+  ["cmocean-balance", cmoceanBalance],
+  ["cmocean-curl", cmoceanCurl],
+  ["cmocean-deep", cmoceanDeep],
+  ["cmocean-delta", cmoceanDelta],
+  ["cmocean-dense", cmoceanDense],
+  ["cmocean-haline", cmoceanHaline],
+  ["cmocean-ice", cmoceanIce],
+  ["cmocean-matter", cmoceanMatter],
+  ["cmocean-solar", cmoceanSolar],
+  ["cmocean-tarn", cmoceanTarn],
+  ["cmocean-tempo", cmoceanTempo],
+  ["cmocean-thermal", cmoceanThermal],
+  ["cmocean-turbid", cmoceanTurbid],
+  ["figure-cell-labels-on-charcoal", figureCellLabelsOnCharcoal],
+  ["figure-centered-expression", figureCenteredExpression],
+  ["figure-channel-trio", figureChannelTrio],
+  ["figure-compartment-labels", figureCompartmentLabels],
+  ["figure-daily-rhythms", figureDailyRhythms],
+  ["figure-effect-direction", figureEffectDirection],
+  ["figure-field-transects", figureFieldTransects],
+  ["figure-fold-response", figureFoldResponse],
+  ["figure-four-survival-curves", figureFourSurvivalCurves],
+  ["figure-habitat-classes", figureHabitatClasses],
+  ["figure-habitat-suitability", figureHabitatSuitability],
+  ["figure-immune-census", figureImmuneCensus],
+  ["figure-lineage-atlas", figureLineageAtlas],
+  ["figure-live-traces", figureLiveTraces],
+  ["figure-marker-panels", figureMarkerPanels],
+  ["figure-model-estimates", figureModelEstimates],
+  ["figure-mulberry-jade", figureMulberryJade],
+  ["figure-paired-time-courses", figurePairedTimeCourses],
+  ["figure-partial-correlation", figurePartialCorrelation],
+  ["figure-protein-shifts", figureProteinShifts],
+  ["figure-recruitment-sites", figureRecruitmentSites],
+  ["figure-risk-strata", figureRiskStrata],
+  ["figure-signal-intensity", figureSignalIntensity],
+  ["figure-spatial-niches", figureSpatialNiches],
+  ["figure-three-trial-arms", figureThreeTrialArms],
+  ["figure-tissue-density", figureTissueDensity],
+  ["figure-tissue-mosaic", figureTissueMosaic],
+  ["figure-transcript-abundance", figureTranscriptAbundance],
+  ["figure-transcript-shifts", figureTranscriptShifts],
+  ["figure-violet-ochre", figureVioletOchre],
+  ["muted-slate-clay", mutedSlateClay],
+  ["muted-plum-camel", mutedPlumCamel],
+  ["muted-four-clinic-sites", mutedFourClinicSites],
+  ["muted-ink-lichen", mutedInkLichen],
+  ["muted-harbor-strata", mutedHarborStrata],
+  ["muted-iris-survival", mutedIrisSurvival],
+  ["muted-marrow-lineages", mutedMarrowLineages],
+  ["muted-glial-atlas", mutedGlialAtlas],
+  ["muted-cortical-layers", mutedCorticalLayers],
+  ["muted-stromal-bands", mutedStromalBands],
+  ["muted-lobular-zones", mutedLobularZones],
+  ["muted-shale-rose", mutedShaleRose],
+  ["muted-pine-heather", mutedPineHeather],
+  ["muted-serum-markers", mutedSerumMarkers],
+  ["muted-forest-estimates", mutedForestEstimates],
+  ["muted-dusk-channels", mutedDuskChannels],
+  ["muted-membrane-traces", mutedMembraneTraces],
+  ["muted-auburn-series", mutedAuburnSeries],
+  ["muted-tidal-visits", mutedTidalVisits],
+  ["muted-circadian-ink", mutedCircadianInk],
+  ["muted-mineral-survey", mutedMineralSurvey],
+  ["muted-estuary-habitats", mutedEstuaryHabitats],
+  ["muted-porcelain-depth", mutedPorcelainDepth],
+  ["muted-patina-shift", mutedPatinaShift],
+  ["muted-sage-mulberry", mutedSageMulberry],
+  ["muted-dusk-correlation", mutedDuskCorrelation],
+  ["muted-loess-profile", mutedLoessProfile],
+  ["muted-ochre-iris", mutedOchreIris],
+  ["muted-silver-stain", mutedSilverStain],
+  ["muted-garnet-wash", mutedGarnetWash],
+  ["note-gauge-stations", noteGaugeStations],
+  ["note-reed-to-inlet", noteReedToInlet],
+  ["note-cortical-pairs", noteCorticalPairs],
+  ["note-layer-map", noteLayerMap],
+  ["note-southern-dipole", noteSouthernDipole],
+  ["note-indigo-ember", noteIndigoEmber],
+  ["note-mint-lineages", noteMintLineages],
+  ["note-frost-channels", noteFrostChannels],
+  ["note-rose-and-denim", noteRoseAndDenim],
+  ["note-visit-trajectories", noteVisitTrajectories],
 ] as const satisfies ReadonlyArray<readonly [string, PaletteSource]>;
 
 export const paletteRouteKeys = paletteEntries.map(([key]) => key);
@@ -1628,15 +1909,22 @@ export function createPaletteId(routeKey: string): string {
   return `sp-${hashRouteKey(routeKey)}`;
 }
 
-function materializePalette(routeKey: string, source: PaletteSource): Palette {
-  const colorblindReport = evaluatePaletteColorblindAccessibility(source.colors);
+export function materializePalette(routeKey: string, source: PaletteSource): Palette {
+  // Static exports read every report. Interactive lists only need the visible results.
+  let report: Palette["colorblindReport"] | undefined;
 
   return {
     id: createPaletteId(routeKey),
     ...source,
-    colorblindSafe: colorblindReport.safe,
-    colorblindScore: colorblindReport.score,
-    colorblindReport,
+    get colorblindReport() {
+      return report ??= evaluatePaletteColorblindAccessibility(source.colors);
+    },
+    get colorblindSafe() {
+      return this.colorblindReport.safe;
+    },
+    get colorblindScore() {
+      return this.colorblindReport.score;
+    },
   };
 }
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { CheckCircle2, ListChecks, Sparkles } from "lucide-react";
 import { categoryOptions, colorCountOptions, plotTypeOptions } from "../lib/filter-options";
+import { scenarioOptions, type Scenario } from "../lib/research";
 import {
   getPaletteRecommendations,
   recommendationPresets,
@@ -13,6 +14,7 @@ const presetOptions = [
   { id: "singleCellClusters", label: "Single-cell clusters" },
   { id: "expressionHeatmap", label: "Expression heatmap" },
   { id: "clinicalGroups", label: "Clinical groups" },
+  { id: "survivalCurves", label: "Survival curves" },
 ] as const;
 
 const backgroundOptions: Array<{ value: Palette["background"] | "any"; label: string }> = [
@@ -39,14 +41,14 @@ export function PaletteRecommendationPanel() {
     <section className="sp-panel-muted p-5 sm:p-6" aria-labelledby="palette-recommendation-title">
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-secondary">
             <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
             Local palette recommendation
           </p>
-          <h2 id="palette-recommendation-title" className="font-display mt-2 text-4xl font-bold leading-tight tracking-[-0.02em] text-[#212c33]">
+          <h1 id="palette-recommendation-title" className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink">
             Describe the figure and get local recommendations.
-          </h2>
-          <p className="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+          </h1>
+          <p className="mt-3 text-[1rem] leading-7 text-secondary">
             Runs locally with transparent scientific heuristics. No prompt, figure, or selection leaves the browser.
           </p>
 
@@ -64,7 +66,17 @@ export function PaletteRecommendationPanel() {
             ))}
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <Control label="Research use" className="mt-5 block">
+            <select
+              value={input.scenario ?? "all"}
+              onChange={(event) => updateInput("scenario", event.target.value as Scenario)}
+              className="sp-control px-3 py-2.5 text-sm font-semibold"
+            >
+              {scenarioOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </Control>
+
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <Control label="Plot type">
               <select
                 value={input.plotType}
@@ -114,34 +126,46 @@ export function PaletteRecommendationPanel() {
             </Control>
           </div>
 
-          <label className="mt-3 sp-control flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm font-semibold transition hover:bg-[rgb(122_158_141_/_0.1)]">
+          <label className="mt-3 sp-control flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm font-semibold transition hover:bg-tint">
+            <input
+              type="checkbox"
+              checked={input.journalOnly ?? false}
+              onChange={(event) => updateInput("journalOnly", event.target.checked)}
+              className="h-4 w-4 accent-accent"
+            />
+            <span>Journal styles only</span>
+          </label>
+          <label className="mt-3 sp-control flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm font-semibold transition hover:bg-tint">
             <input
               type="checkbox"
               checked={input.colorblindOnly}
               onChange={(event) => updateInput("colorblindOnly", event.target.checked)}
-              className="h-4 w-4 rounded border-[#dadcd6] accent-[#4f6d5f] focus:ring-2 focus:ring-[rgb(79_109_95_/_0.28)]"
+              className="h-4 w-4 rounded border-line accent-accent focus:ring-2 focus:ring-accent"
             />
             <span>Require colorblind-safe palettes</span>
           </label>
 
-          <Control label="Research intent" className="mt-3">
+          <Control label="Research intent" className="mt-3 block">
             <textarea
               value={input.intent}
               onChange={(event) => updateInput("intent", event.target.value)}
               rows={3}
-              className="sp-control min-h-24 resize-y px-3 py-2.5 text-sm font-semibold leading-6 placeholder:text-[rgb(33_44_51_/_0.46)]"
+              className="sp-control min-h-24 resize-y px-3 py-2.5 text-sm font-semibold leading-6 placeholder:text-muted"
               placeholder="Example: UMAP clusters for single-cell immune annotation"
             />
           </Control>
         </div>
 
-        <div className="grid gap-3">
+        <div className="grid content-start gap-3" aria-live="polite">
+          {recommendations.length === 0 && (
+            <p className="py-4 text-secondary">No palettes match these requirements. Try a broader research use or clear a checkbox.</p>
+          )}
           {recommendations.map(({ palette, score, reasons }, index) => (
-            <article key={palette.id} className="border border-[#dadcd6] bg-[rgb(248_245_236_/_0.74)] p-4">
+            <article key={palette.id} className="border border-line bg-white p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f6d5f]">Recommendation {index + 1}</p>
-                  <h3 className="font-display mt-1 text-2xl font-bold leading-tight text-[#212c33]">{palette.name}</h3>
+                  <p className="text-xs font-bold uppercase tracking-[0.06em] text-secondary">Recommendation {index + 1}</p>
+                  <h2 className="mt-1 text-xl font-semibold leading-tight text-ink">{palette.name}</h2>
                 </div>
                 <span className="sp-chip w-fit px-2.5 py-1 text-xs">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -149,22 +173,22 @@ export function PaletteRecommendationPanel() {
                 </span>
               </div>
 
-              <div className="mt-4 flex h-12 overflow-hidden border border-[#dadcd6]">
+              <div className="mt-4 flex h-12 overflow-hidden border border-line">
                 {palette.colors.map((color) => (
                   <div key={color} className="flex-1" style={{ backgroundColor: color }} title={color} />
                 ))}
               </div>
 
-              <ul className="mt-4 grid gap-2 text-sm leading-6 text-[rgb(33_44_51_/_0.7)]">
+              <ul className="mt-4 grid gap-2 text-sm leading-6 text-secondary">
                 {reasons.map((reason) => (
                   <li key={reason} className="flex gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#4f6d5f]" aria-hidden="true" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
                     <span>{reason}</span>
                   </li>
                 ))}
               </ul>
 
-              <a href={`/palettes/${palette.id}`} className="mt-4 inline-flex text-sm font-bold text-[#4f6d5f] hover:text-[#212c33]">
+              <a href={`/palettes/${palette.id}/`} className="mt-4 inline-flex text-sm font-bold text-accent hover:text-accent-strong">
                 View palette details
               </a>
             </article>
@@ -186,7 +210,7 @@ function Control({
 }) {
   return (
     <label className={className}>
-      <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">{label}</span>
+      <span className="mb-2 block text-xs font-bold uppercase tracking-[0.06em] text-secondary">{label}</span>
       {children}
     </label>
   );
