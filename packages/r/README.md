@@ -2,7 +2,7 @@
 
 Publication-ready scientific color palettes for R — the R companion to the
 [SciPalette](https://scipalette.fantasticjoe.com) web library and
-[Python package](../python). Bundles 800+ curated, colorblind-aware palettes and
+[Python package](../python). Bundles 940 curated, colorblind-aware palettes and
 queries them offline, with perceptual (OKLab) resampling and `ggplot2` scales.
 
 ## Install
@@ -65,12 +65,13 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 
 ## Refreshing the bundled data
 
-The palette data lives in `inst/extdata/palettes.json`, generated from the site
-catalog. From the repo root:
+From the repository root, build the site and refresh all offline copies together.
+The sync script keeps legacy lookup names by stable palette ID.
 
 ```bash
-npm run build                              # refresh dist/palettes/catalog.json
-Rscript packages/r/scripts/generate_data.R
+npm run build
+npm run sync:catalog
+npm run test:build
 ```
 
 Licensed MIT. Palettes retain the attribution of their upstream sources — see the

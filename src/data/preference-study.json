@@ -1,0 +1,445 @@
+{
+  "source": {
+    "study": "Matthew A. Petroff, Accessible Color Sequences for Data Visualization",
+    "url": "https://github.com/mpetroff/accessible-color-cycles/blob/a7e0fcfed28f4ba6393a6e99bc7ab8694e5253fe/survey-results/results.db",
+    "license": "CC0-1.0",
+    "sha256": "4019a52889c7da3f3f8d895ae116de2dc68d023b460eece0f6fbb52f241230b6"
+  },
+  "reference": {
+    "paletteCount": 870,
+    "colorsSha256": "8d35895e3e4ed5b1ae9702634ce9e8936300ab260b8d25d0cbb7d1875c29b599",
+    "silhouettes": {
+      "2": 0.21264605846371684,
+      "3": 0.21528515021660066,
+      "4": 0.20550787373554028,
+      "5": 0.19089284343561114,
+      "6": 0.18790468504131388,
+      "7": 0.18860397814042135
+    },
+    "model": {
+      "mean": {
+        "lightness": 0.6555416764164261,
+        "chroma": 0.09773198119710326,
+        "span": 0.4797324666150544,
+        "chromaSD": 0.040946690935443376,
+        "hueSpread": 0.46419424597579395
+      },
+      "scale": {
+        "lightness": 0.09528355960295982,
+        "chroma": 0.04040805341280475,
+        "span": 0.18921720763325223,
+        "chromaSD": 0.018945129071537423,
+        "hueSpread": 0.2883484948434307
+      },
+      "centers": [
+        {
+          "lightness": 0.599716002557449,
+          "chroma": 0.0770862258320744,
+          "span": 0.6314710140947307,
+          "chromaSD": 0.038138153383811074,
+          "hueSpread": 0.2701273043281387
+        },
+        {
+          "lightness": 0.6432711249944378,
+          "chroma": 0.1271227534022882,
+          "span": 0.4464575641966706,
+          "chromaSD": 0.04887442158861298,
+          "hueSpread": 0.6457269562567813
+        },
+        {
+          "lightness": 0.7784158499413867,
+          "chroma": 0.06741265669844479,
+          "span": 0.2945264089959766,
+          "chromaSD": 0.028047666255589306,
+          "hueSpread": 0.3907385317457708
+        }
+      ]
+    }
+  },
+  "surveyFit": {
+    "uniqueSets": 20397,
+    "catalogCrossChoices": 11,
+    "silhouettes": {
+      "2": 0.17725802170672653,
+      "3": 0.1496706035490248,
+      "4": 0.15526465231207484,
+      "5": 0.15244603120026218
+    },
+    "model": {
+      "mean": {
+        "lightness": 0.6700512102758279,
+        "chroma": 0.13030438429364194,
+        "span": 0.389374589525027,
+        "chromaSD": 0.06378089393672025,
+        "hueSpread": 0.7901671807462065
+      },
+      "scale": {
+        "lightness": 0.018363663115707547,
+        "chroma": 0.01732139014424242,
+        "span": 0.029476412559726297,
+        "chromaSD": 0.014254088399138656,
+        "hueSpread": 0.11596268134350449
+      },
+      "centers": [
+        {
+          "lightness": 0.6614339029470474,
+          "chroma": 0.13930792279929693,
+          "span": 0.372625151772829,
+          "chromaSD": 0.07085631896434466,
+          "hueSpread": 0.744161254485827
+        },
+        {
+          "lightness": 0.6761056239474709,
+          "chroma": 0.12397860936859285,
+          "span": 0.40114253756845636,
+          "chromaSD": 0.05880978772156834,
+          "hueSpread": 0.8224903761830655
+        }
+      ]
+    },
+    "examples": {
+      "6": {
+        "distance": 1.5276101814720202,
+        "sets": [
+          [
+            "#0F7573",
+            "#82A911",
+            "#955833",
+            "#9B40E6",
+            "#C2EE09",
+            "#D4B3B3"
+          ],
+          [
+            "#4458BA",
+            "#5DA7CE",
+            "#95EBBE",
+            "#A28883",
+            "#C22217",
+            "#ED8841"
+          ]
+        ]
+      },
+      "8": {
+        "distance": 1.3041390800800041,
+        "sets": [
+          [
+            "#3753EF",
+            "#66F85B",
+            "#777FCE",
+            "#857B0A",
+            "#8C3184",
+            "#B7BCFF",
+            "#C2B2BB",
+            "#FC676D"
+          ],
+          [
+            "#08E3FC",
+            "#12A687",
+            "#6B5367",
+            "#8F93BC",
+            "#A656F1",
+            "#B9481F",
+            "#E4D59A",
+            "#F97B01"
+          ]
+        ]
+      },
+      "10": {
+        "distance": 1.3936402903555674,
+        "sets": [
+          [
+            "#1060FE",
+            "#2A8F02",
+            "#5655A0",
+            "#5CBB09",
+            "#91F711",
+            "#926275",
+            "#9281CB",
+            "#A59473",
+            "#B3CD84",
+            "#F199C3"
+          ],
+          [
+            "#007A63",
+            "#32B28F",
+            "#672AED",
+            "#81E5FD",
+            "#885FBB",
+            "#B11722",
+            "#B496E7",
+            "#B97B34",
+            "#C7E2D3",
+            "#CCCF6C"
+          ]
+        ]
+      }
+    }
+  },
+  "excluded": 8,
+  "all": {
+    "choices": 22415,
+    "sessions": 2209,
+    "firstSetWins": 11802,
+    "features": {
+      "lightness": {
+        "choices": 22415,
+        "wins": 11135,
+        "sessions": 2209,
+        "sessionRate": 0.4925698362968679,
+        "sessionHalfWidth": 0.009606282680663089
+      },
+      "chroma": {
+        "choices": 22415,
+        "wins": 11297,
+        "sessions": 2209,
+        "sessionRate": 0.5064939916351064,
+        "sessionHalfWidth": 0.010152616907146129
+      },
+      "span": {
+        "choices": 22415,
+        "wins": 10892,
+        "sessions": 2209,
+        "sessionRate": 0.4852527567354014,
+        "sessionHalfWidth": 0.009790552772981003
+      },
+      "chromaSD": {
+        "choices": 22415,
+        "wins": 12142,
+        "sessions": 2209,
+        "sessionRate": 0.5378828743983158,
+        "sessionHalfWidth": 0.010033674578571159
+      },
+      "hueSpread": {
+        "choices": 22415,
+        "wins": 11230,
+        "sessions": 2209,
+        "sessionRate": 0.5030725605539573,
+        "sessionHalfWidth": 0.009857296793445965
+      }
+    },
+    "similarMeanChroma": {
+      "choices": 7097,
+      "wins": 3881,
+      "sessions": 1866,
+      "sessionRate": 0.5347396300040245,
+      "sessionHalfWidth": 0.015737031491987866
+    },
+    "clusters": [
+      {
+        "choices": 10681,
+        "wins": 5122,
+        "sessions": 2060,
+        "sessionRate": 0.4864315551757306,
+        "sessionHalfWidth": 0.013507594293614223
+      },
+      {
+        "choices": 10681,
+        "wins": 5559,
+        "sessions": 2060,
+        "sessionRate": 0.5135684448242694,
+        "sessionHalfWidth": 0.013507594293614223
+      }
+    ],
+    "within": 11734
+  },
+  "sizes": {
+    "6": {
+      "choices": 10341,
+      "sessions": 2034,
+      "firstSetWins": 5412,
+      "features": {
+        "lightness": {
+          "choices": 10341,
+          "wins": 5141,
+          "sessions": 2034,
+          "sessionRate": 0.4924934275694483,
+          "sessionHalfWidth": 0.013270367363172783
+        },
+        "chroma": {
+          "choices": 10341,
+          "wins": 5173,
+          "sessions": 2034,
+          "sessionRate": 0.5012883242740159,
+          "sessionHalfWidth": 0.01365607920783986
+        },
+        "span": {
+          "choices": 10341,
+          "wins": 5025,
+          "sessions": 2034,
+          "sessionRate": 0.48586303706648665,
+          "sessionHalfWidth": 0.01332207291512978
+        },
+        "chromaSD": {
+          "choices": 10341,
+          "wins": 5605,
+          "sessions": 2034,
+          "sessionRate": 0.5426372782425685,
+          "sessionHalfWidth": 0.013395048863240017
+        },
+        "hueSpread": {
+          "choices": 10341,
+          "wins": 5249,
+          "sessions": 2034,
+          "sessionRate": 0.5033801407361835,
+          "sessionHalfWidth": 0.013317773228190345
+        }
+      },
+      "similarMeanChroma": {
+        "choices": 2975,
+        "wins": 1639,
+        "sessions": 1369,
+        "sessionRate": 0.5368622774064251,
+        "sessionHalfWidth": 0.021996350143140626
+      },
+      "clusters": [
+        {
+          "choices": 5221,
+          "wins": 2477,
+          "sessions": 1729,
+          "sessionRate": 0.48635142694979044,
+          "sessionHalfWidth": 0.017598899523493663
+        },
+        {
+          "choices": 5221,
+          "wins": 2744,
+          "sessions": 1729,
+          "sessionRate": 0.5136485730502094,
+          "sessionHalfWidth": 0.01759889952349366
+        }
+      ],
+      "within": 5120
+    },
+    "8": {
+      "choices": 10371,
+      "sessions": 2034,
+      "firstSetWins": 5462,
+      "features": {
+        "lightness": {
+          "choices": 10371,
+          "wins": 5136,
+          "sessions": 2034,
+          "sessionRate": 0.49577784123292473,
+          "sessionHalfWidth": 0.013449033940829518
+        },
+        "chroma": {
+          "choices": 10371,
+          "wins": 5245,
+          "sessions": 2034,
+          "sessionRate": 0.5037558169634292,
+          "sessionHalfWidth": 0.013541958698586076
+        },
+        "span": {
+          "choices": 10371,
+          "wins": 5033,
+          "sessions": 2034,
+          "sessionRate": 0.4852752259774754,
+          "sessionHalfWidth": 0.013510519652498016
+        },
+        "chromaSD": {
+          "choices": 10371,
+          "wins": 5632,
+          "sessions": 2034,
+          "sessionRate": 0.5373087740680549,
+          "sessionHalfWidth": 0.01353157241860568
+        },
+        "hueSpread": {
+          "choices": 10371,
+          "wins": 5131,
+          "sessions": 2034,
+          "sessionRate": 0.4969719572345664,
+          "sessionHalfWidth": 0.013481311037100473
+        }
+      },
+      "similarMeanChroma": {
+        "choices": 3449,
+        "wins": 1895,
+        "sessions": 1479,
+        "sessionRate": 0.5439746312807283,
+        "sessionHalfWidth": 0.02051907488151057
+      },
+      "clusters": [
+        {
+          "choices": 4811,
+          "wins": 2334,
+          "sessions": 1688,
+          "sessionRate": 0.48209801701181565,
+          "sessionHalfWidth": 0.01834694668174327
+        },
+        {
+          "choices": 4811,
+          "wins": 2477,
+          "sessions": 1688,
+          "sessionRate": 0.5179019829881844,
+          "sessionHalfWidth": 0.01834694668174327
+        }
+      ],
+      "within": 5560
+    },
+    "10": {
+      "choices": 1703,
+      "sessions": 346,
+      "firstSetWins": 928,
+      "features": {
+        "lightness": {
+          "choices": 1703,
+          "wins": 858,
+          "sessions": 346,
+          "sessionRate": 0.5137285513839628,
+          "sessionHalfWidth": 0.034346274150898824
+        },
+        "chroma": {
+          "choices": 1703,
+          "wins": 879,
+          "sessions": 346,
+          "sessionRate": 0.5150611452501376,
+          "sessionHalfWidth": 0.03519001942352771
+        },
+        "span": {
+          "choices": 1703,
+          "wins": 834,
+          "sessions": 346,
+          "sessionRate": 0.48828931543006776,
+          "sessionHalfWidth": 0.034794824939900965
+        },
+        "chromaSD": {
+          "choices": 1703,
+          "wins": 905,
+          "sessions": 346,
+          "sessionRate": 0.5541947779754801,
+          "sessionHalfWidth": 0.0344081797318507
+        },
+        "hueSpread": {
+          "choices": 1703,
+          "wins": 850,
+          "sessions": 346,
+          "sessionRate": 0.4959551860058448,
+          "sessionHalfWidth": 0.03519885833299187
+        }
+      },
+      "similarMeanChroma": {
+        "choices": 673,
+        "wins": 347,
+        "sessions": 265,
+        "sessionRate": 0.5049847712469704,
+        "sessionHalfWidth": 0.04821310918259456
+      },
+      "clusters": [
+        {
+          "choices": 649,
+          "wins": 311,
+          "sessions": 270,
+          "sessionRate": 0.4889254496333351,
+          "sessionHalfWidth": 0.04994466543750398
+        },
+        {
+          "choices": 649,
+          "wins": 338,
+          "sessions": 270,
+          "sessionRate": 0.5110745503666649,
+          "sessionHalfWidth": 0.04994466543750398
+        }
+      ],
+      "within": 1054
+    }
+  }
+}

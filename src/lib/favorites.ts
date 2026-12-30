@@ -8,32 +8,30 @@ const STORAGE_KEY = "scipalette:favorites";
 const CHANGE_EVENT = "scipalette:favorites-changed";
 const ID_PATTERN = /^sp-[0-9a-z]+$/;
 
-function hasStorage(): boolean {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+function validIds(values: unknown[]): string[] {
+  return [...new Set(values.filter((id): id is string => typeof id === "string" && ID_PATTERN.test(id)))];
 }
 
 export function getFavoriteIds(): string[] {
-  if (!hasStorage()) {
-    return [];
-  }
   try {
+    if (typeof window === "undefined") return [];
+    // Even reading the localStorage property can throw when persistence is blocked.
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string" && ID_PATTERN.test(id)) : [];
+    return Array.isArray(parsed) ? validIds(parsed) : [];
   } catch {
     return [];
   }
 }
 
-function writeFavoriteIds(ids: string[]): void {
-  if (!hasStorage()) {
-    return;
-  }
+function writeFavoriteIds(ids: string[]): boolean {
   try {
+    if (typeof window === "undefined") return false;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+    return true;
   } catch {
-    // Storage full or blocked (private mode) — favorites silently unavailable.
+    return false;
   }
 }
 
@@ -41,24 +39,21 @@ export function isFavorite(id: string): boolean {
   return getFavoriteIds().includes(id);
 }
 
-/** Toggles a palette and returns whether it is a favorite afterwards. */
+/** Returns the persisted state, even when storage rejects the write. */
 export function toggleFavorite(id: string): boolean {
+  if (!ID_PATTERN.test(id)) return false;
   const ids = getFavoriteIds();
-  const index = ids.indexOf(id);
-  if (index >= 0) {
-    ids.splice(index, 1);
-    writeFavoriteIds(ids);
-    return false;
-  }
-  ids.push(id);
-  writeFavoriteIds(ids);
-  return true;
+  const active = ids.includes(id);
+  const next = active ? ids.filter(item => item !== id) : [...ids, id];
+  return writeFavoriteIds(next) ? !active : active;
 }
 
 export function addFavorites(newIds: string[]): void {
-  const ids = getFavoriteIds();
-  const merged = [...ids, ...newIds.filter((id) => ID_PATTERN.test(id) && !ids.includes(id))];
-  writeFavoriteIds(merged);
+  writeFavoriteIds(validIds([...getFavoriteIds(), ...newIds]));
+}
+
+export function clearFavorites(): void {
+  writeFavoriteIds([]);
 }
 
 /** Subscribe to favorite changes from this tab or another; returns an unsubscriber. */
@@ -67,7 +62,7 @@ export function subscribeFavorites(callback: () => void): () => void {
     return () => {};
   }
   const onStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY) {
+    if (event.key === STORAGE_KEY || event.key === null) {
       callback();
     }
   };

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { siteConfig } from "../../lib/site";
+import { palettes } from "../../lib/palettes";
 
 const marketplaceCommands = `/plugin marketplace add fantasticjoe/SciPalette
 /plugin install scipalette@scipalette`;
@@ -30,25 +31,25 @@ const usageExamples = [
 
 <BaseLayout
   title="Agent Skill - SciPalette"
-  description="Install SciPalette as a Claude Code skill: query 800+ scientific color palettes and get paste-ready matplotlib/ggplot2 code while an AI agent writes your plotting code."
+  description={`Search ${palettes.length} scientific color palettes offline and generate matplotlib or ggplot2 code with the SciPalette skill, CLI or MCP server.`}
 >
   <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <section class="sp-reveal border-b border-[#dadcd6] pb-14">
+    <section class="border-b border-line pb-14">
       <div class="grid gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:items-end">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#4f6d5f]">Agent skill</p>
-          <h1 class="font-display mt-4 max-w-3xl text-5xl font-bold leading-[0.95] text-[#212c33] sm:text-6xl">
+          <p class="text-xs font-bold uppercase tracking-[0.1em] text-secondary">Agent skill</p>
+          <h1 class="mt-4 max-w-3xl text-4xl font-semibold leading-tight text-ink sm:text-5xl">
             Use SciPalette while you code.
           </h1>
         </div>
-        <div class="max-w-2xl space-y-5 text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
+        <div class="max-w-2xl space-y-5 text-xl leading-8 text-secondary">
           <p>
-            <span class="font-semibold text-[#212c33]">scipalette</span> is an agent skill. When an AI agent writes
-            your plotting code, it can query the full 800-palette library and drop in paste-ready colors — instead of
-            inventing hex codes or defaulting to a rainbow. It ships as a Claude Code plugin and adapts to Cursor,
+            <span class="font-semibold text-ink">scipalette</span> is an agent skill. When an AI agent writes
+            your plotting code, it can query all {palettes.length} palettes and insert the colors directly.
+            It ships as a Claude Code plugin and adapts to Cursor,
             Copilot, Codex, and any MCP client.
           </p>
-          <p class="text-[1.08rem] leading-7 text-[rgb(33_44_51_/_0.64)]">
+          <p class="text-[1.08rem] leading-7 text-muted">
             It runs locally from a single standard-library Python script — no dependencies, no network — and returns
             matplotlib, ggplot2, CSS, or plain hex, filtered by category, color count, colorblind-safety, or nearest color.
           </p>
@@ -56,99 +57,99 @@ const usageExamples = [
       </div>
     </section>
 
-    <section class="sp-reveal sp-reveal-delay-1 py-14 border-b border-[#dadcd6]">
+    <section class="py-14 border-b border-line">
       <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
         <div class="lg:sticky lg:top-8">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Install</p>
-          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Two ways in.</h2>
-          <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Install</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink">Two ways in.</h2>
+          <p class="mt-3 text-[1rem] leading-7 text-secondary">
             The plugin path is versioned and one command. Or copy the skill folder directly.
           </p>
         </div>
 
-        <div class="grid gap-8">
+        <div class="grid min-w-0 grid-cols-1 gap-8">
           <div>
-            <p class="text-sm font-bold text-[#212c33]">Option A — Claude Code plugin (recommended)</p>
-            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">This repository is a plugin marketplace. Add it once, then install:</p>
-            <pre class="mt-3 overflow-x-auto rounded-md border border-[#31404a] bg-[#212c33] p-4 text-sm leading-6 text-[#f2efe6]"><code>{marketplaceCommands}</code></pre>
-            <p class="mt-2 text-[0.9rem] leading-6 text-[rgb(33_44_51_/_0.55)]">Update later with <code class="font-mono">/plugin marketplace update scipalette</code>.</p>
+            <p class="text-sm font-bold text-ink">Option A — Claude Code plugin (recommended)</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-muted">This repository is a plugin marketplace. Add it once, then install:</p>
+            <pre class="mt-3 overflow-x-auto rounded-md border border-secondary bg-ink p-4 text-sm leading-6 text-surface"><code>{marketplaceCommands}</code></pre>
+            <p class="mt-2 text-[0.9rem] leading-6 text-muted">Update later with <code class="font-mono">/plugin marketplace update scipalette</code>.</p>
           </div>
 
           <div>
-            <p class="text-sm font-bold text-[#212c33]">Option B — copy the skill folder</p>
-            <pre class="mt-3 overflow-x-auto rounded-md border border-[#31404a] bg-[#212c33] p-4 text-sm leading-6 text-[#f2efe6]"><code>{manualCommands}</code></pre>
+            <p class="text-sm font-bold text-ink">Option B — copy the skill folder</p>
+            <pre class="mt-3 overflow-x-auto rounded-md border border-secondary bg-ink p-4 text-sm leading-6 text-surface"><code>{manualCommands}</code></pre>
           </div>
 
-          <p class="text-[0.95rem] leading-7 text-[rgb(33_44_51_/_0.62)]">
+          <p class="text-[0.95rem] leading-7 text-muted">
             Either way, the skill auto-loads and the agent invokes it when it notices color or plotting work. Source:
-            <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/skills/scipalette`} rel="noopener noreferrer" target="_blank">skills/scipalette</a>.
+            <a class="font-semibold text-secondary underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/skills/scipalette`} rel="noopener noreferrer" target="_blank">skills/scipalette</a>.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="sp-reveal sp-reveal-delay-2 py-14">
+    <section class="py-14">
       <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
         <div class="lg:sticky lg:top-8">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">In practice</p>
-          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Just ask.</h2>
-          <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">In practice</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink">Just ask.</h2>
+          <p class="mt-3 text-[1rem] leading-7 text-secondary">
             Ask in plain language; the agent runs the skill and pastes the result. Under the hood it calls one script.
           </p>
         </div>
 
-        <div class="grid gap-4">
+        <div class="grid min-w-0 grid-cols-1 gap-4">
           {usageExamples.map((example) => (
-            <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
-              <p class="text-[1.05rem] font-semibold leading-7 text-[#212c33]">{example.ask}</p>
-              <pre class="mt-3 overflow-x-auto rounded border border-[#dadcd6] bg-[#fbf9f2] p-3 text-xs leading-5 text-[rgb(33_44_51_/_0.82)]"><code>{example.run}</code></pre>
+            <div class="border border-line bg-white p-5">
+              <p class="text-[1.05rem] font-semibold leading-7 text-ink">{example.ask}</p>
+              <pre class="mt-3 overflow-x-auto rounded border border-line bg-white p-3 text-xs leading-5 text-secondary"><code>{example.run}</code></pre>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="sp-reveal py-14 border-b border-[#dadcd6]">
+    <section class="py-14 border-b border-line">
       <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
         <div class="lg:sticky lg:top-8">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Works with your agent</p>
-          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Not just Claude Code.</h2>
-          <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Works with your agent</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink">Not just Claude Code.</h2>
+          <p class="mt-3 text-[1rem] leading-7 text-secondary">
             The engine is one small script. Adapters wire it into other agent ecosystems — pick what you use.
-            See <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/skills/scipalette/adapters`} rel="noopener noreferrer" target="_blank">skills/scipalette/adapters</a>.
+            See <a class="font-semibold text-secondary underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/skills/scipalette/adapters`} rel="noopener noreferrer" target="_blank">skills/scipalette/adapters</a>.
           </p>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
-          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
-            <p class="text-sm font-bold text-[#212c33]">MCP clients</p>
-            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Cursor, Cline, Windsurf, Zed, Continue, Claude Code — add the bundled MCP server to the client's config.</p>
+          <div class="border border-line bg-white p-5">
+            <p class="text-sm font-bold text-ink">MCP clients</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-muted">Cursor, Cline, Windsurf, Zed, Continue, Claude Code — add the bundled MCP server to the client's config.</p>
           </div>
-          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
-            <p class="text-sm font-bold text-[#212c33]">Claude Code</p>
-            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Plugin marketplace or skill folder (above).</p>
+          <div class="border border-line bg-white p-5">
+            <p class="text-sm font-bold text-ink">Claude Code</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-muted">Plugin marketplace or skill folder (above).</p>
           </div>
-          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
-            <p class="text-sm font-bold text-[#212c33]">Cursor &amp; GitHub Copilot</p>
-            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Drop-in rule (<span class="font-mono">.mdc</span>) or Copilot <span class="font-mono">.instructions.md</span>.</p>
+          <div class="border border-line bg-white p-5">
+            <p class="text-sm font-bold text-ink">Cursor &amp; GitHub Copilot</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-muted">Drop-in rule (<span class="font-mono">.mdc</span>) or Copilot <span class="font-mono">.instructions.md</span>.</p>
           </div>
-          <div class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.7)] p-5">
-            <p class="text-sm font-bold text-[#212c33]">Codex CLI, Aider, Gemini CLI</p>
-            <p class="mt-1 text-[0.95rem] leading-6 text-[rgb(33_44_51_/_0.62)]">Append the generic <span class="font-mono">AGENTS.md</span> snippet to your project.</p>
+          <div class="border border-line bg-white p-5">
+            <p class="text-sm font-bold text-ink">Codex CLI, Aider, Gemini CLI</p>
+            <p class="mt-1 text-[0.95rem] leading-6 text-muted">Append the generic <span class="font-mono">AGENTS.md</span> snippet to your project.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sp-reveal pb-16">
-      <div class="border border-[#dadcd6] bg-[rgb(238_233_219_/_0.5)] p-8">
-        <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Also available</p>
-        <p class="mt-3 max-w-3xl text-[1.05rem] leading-8 text-[rgb(33_44_51_/_0.72)]">
+    <section class="pb-16">
+      <div class="border border-line bg-surface p-8">
+        <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Also available</p>
+        <p class="mt-3 max-w-3xl text-[1.05rem] leading-8 text-secondary">
           Prefer to call it from your own code? The same palettes ship as a
-          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/python`} rel="noopener noreferrer" target="_blank">Python package</a>
+          <a class="font-semibold text-secondary underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/python`} rel="noopener noreferrer" target="_blank">Python package</a>
           (with native matplotlib helpers) and an
-          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/r`} rel="noopener noreferrer" target="_blank">R package</a>
+          <a class="font-semibold text-secondary underline-offset-2 hover:underline" href={`${siteConfig.repositoryUrl}/tree/main/packages/r`} rel="noopener noreferrer" target="_blank">R package</a>
           (with ggplot2 scales). Every palette on this site is browsable, filterable, and exportable from the
-          <a class="font-semibold text-[#4f6d5f] underline-offset-2 hover:underline" href={`${siteConfig.basePath}/palettes/`}>palette library</a>.
+          <a class="font-semibold text-secondary underline-offset-2 hover:underline" href={`${siteConfig.basePath}/palettes/`}>palette library</a>.
         </p>
       </div>
     </section>

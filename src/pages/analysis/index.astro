@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Survey from "../../components/analysis/Survey.astro";
+import CatalogMap from "../../components/analysis/CatalogMap.astro";
+import FigureChecks from "../../components/analysis/FigureChecks.astro";
+import study from "../../data/preference-study.json";
+import { paletteFeatures } from "../../lib/palette-clusters";
+import { siteConfig } from "../../lib/site";
+
+const { all, reference, surveyFit } = study;
+const even = all.features.chromaSD;
+const format = (n: number) => n.toLocaleString("en-US");
+const samples = surveyFit.examples[6].sets.map(colors => ({ colors, features: paletteFeatures(colors) })).sort((a, b) => a.features.chromaSD - b.features.chromaSD);
+const markets = [
+  { name: "Indonesia", percent: 23 },
+  { name: "China", percent: 26 },
+  { name: "United States", percent: 31 },
+  { name: "Great Britain", percent: 34 },
+];
+---
+
+<BaseLayout
+  title="Color preferences, palette clusters and figure quality | SciPalette"
+  description="Explore 22,415 color choices, compare groups of scientific palettes and check which scales work for categories, trends, heatmaps and signed data."
+>
+  <main id="analysis" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header class="grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-16">
+      <div>
+        <p class="text-sm font-semibold text-accent-strong">Palette analysis</p>
+        <h1 class="mt-3 max-w-xl text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.04em] sm:text-5xl xl:text-6xl">
+          What makes a good palette?
+        </h1>
+        <p class="mt-5 max-w-xl text-lg leading-7 text-secondary">
+          In {format(all.choices)} paired choices, people picked the palette with more even chroma
+          <strong class="text-ink">{(even.wins / even.choices * 100).toFixed(1)}%</strong> of the time.
+          Chroma describes how far a color is from gray. Keeping it similar across groups can help them feel equally important.
+        </p>
+        <nav class="mt-6 grid grid-cols-2 gap-x-5 gap-y-2 text-sm font-semibold text-accent-strong sm:flex sm:flex-wrap" aria-label="Palette analysis sections">
+          <a href="#choices">Survey results</a>
+          <a href="#clusters">Palette map</a>
+          <a href="#quality">Figure checks</a>
+          <a href="#methods">Methods</a>
+          <a href="/research/muted-journals/">Compare 30 low-chroma designs →</a>
+          <a href="/research/figure-studies/">Explore 30 designs informed by the survey →</a>
+        </nav>
+      </div>
+      <figure>
+        <div class="space-y-5">
+          {samples.map(({ colors, features }, i) => (
+            <div>
+              <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="font-semibold">{i === 0 ? "More even chroma" : "More varied chroma"}</h2>
+                <span class="text-sm tabular-nums text-muted">Chroma SD {features.chromaSD.toFixed(3)}</span>
+              </div>
+              <div class="flex h-20 overflow-hidden rounded-md sm:h-24">
+                {colors.map(color => <span class="flex-1" style={{ backgroundColor: color }} title={color}><span class="sr-only">{color} </span></span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <figcaption class="mt-3 text-sm leading-5 text-muted">
+          One six-color pair from <a href="https://colorcyclesurvey.mpetroff.net/" class="underline">Petroff’s Color Cycle Survey</a>.
+          A lower standard deviation (SD) means less variation. The percentage covers all eligible pairs.
+        </figcaption>
+      </figure>
+    </header>
+    <Survey />
+    <section class="study-section grid items-center gap-7 lg:grid-cols-[1.25fr_1fr] lg:gap-16" aria-labelledby="blue">
+      <div>
+        <h2 id="blue" class="text-2xl font-semibold">What about a single favorite color?</h2>
+        <p class="mt-3 max-w-2xl leading-7 text-secondary">
+          Blue was the most popular named color in each of ten markets in
+          <a class="text-accent-strong underline" href="https://docs.cdn.yougov.com/iftwmz6zvn/International-Favourite-Colour-Website.pdf#page=1">YouGov’s 2015 results</a>.
+          In the China sample, 26% of 796 respondents chose blue. This question covered color names, so it tells us little about a specific shade or a multi-color figure.
+        </p>
+      </div>
+      <figure>
+        <figcaption class="mb-3 text-sm font-semibold">Share choosing blue in four of the ten markets</figcaption>
+        <ul class="space-y-2.5">
+          {markets.map(({ name, percent }) => (
+            <li class="grid grid-cols-[7rem_1fr_2.5rem] items-center gap-3 text-sm">
+              <span>{name}</span>
+              <span aria-hidden="true" class="bg-wash"><span class="block h-3 bg-[#3267A4]" style={{ width: percent + "%" }}></span></span>
+              <strong class="text-right font-semibold tabular-nums">{percent}%</strong>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-xs leading-5 text-muted">Great Britain excludes “Don’t know” responses. The bar color is illustrative.</p>
+      </figure>
+    </section>
+    <CatalogMap />
+    <FigureChecks />
+    <section id="methods" class="study-section" aria-labelledby="methods-heading">
+      <h2 id="methods-heading" class="text-2xl font-semibold">Methods and data</h2>
+      <div class="mt-5 grid gap-x-12 gap-y-6 text-sm leading-6 text-secondary md:grid-cols-2">
+        <div class="space-y-3">
+          <h3 class="text-lg font-semibold text-ink">Where the choices came from</h3>
+          <p>
+            We reanalyzed the <a href={study.source.url}>public CC0 results</a> from
+            <a href="https://arxiv.org/abs/2107.02270">Matthew A. Petroff’s study</a>.
+            Volunteers compared pre-screened categorical sets of 6, 8 or 10 colors in 2018–2020.
+            We used the choice between sets, excluded {study.excluded} pairs with identical colors and ignored the separate ordering task.
+          </p>
+          <p>
+            The {format(all.sessions)} session IDs may include repeat visitors. The first set was chosen in {(all.firstSetWins / all.choices * 100).toFixed(1)}% of comparisons.
+            The results describe this opt-in sample. They do not measure preferences of SciPalette visitors or the general population.
+          </p>
+          <p>
+            Each feature comparison excludes ties. Per-session rates average the shares within sessions, counting every contributing session once.
+            The approximate intervals use 1.96 standard errors of those session averages. They do not account for shared stimuli, selection bias or testing multiple features.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-lg font-semibold text-ink">How we grouped the colors</h3>
+          <p>
+            We measured mean OKLab lightness, mean OKLCH chroma, the range of lightness, population SD of chroma and chroma-weighted circular variance of hue.
+            Each palette has equal weight. Each feature is standardized before fitting k-means.
+          </p>
+          <p>
+            We selected the highest mean silhouette from 2–7 groups for {reference.paletteCount} library palettes and 2–5 groups for {format(surveyFit.uniqueSets)} distinct survey sets.
+            The respective scores of {reference.silhouettes[3].toFixed(3)} and {surveyFit.silhouettes[2].toFixed(3)} indicate substantial overlap.
+            New library entries use the same reference centers.
+          </p>
+          <p>
+            Only {surveyFit.catalogCrossChoices} survey comparisons crossed the library groups. We therefore fit the survey groups separately.
+            The example above comes from the six-color comparison closest to the two survey centers, chosen without looking at the vote.
+          </p>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-accent-strong">
+        <a href="/analysis/study.json" download>Survey aggregates (JSON)</a>
+        <a href="/analysis/profiles.json" download>Palette measurements (JSON)</a>
+        <a href={siteConfig.repositoryUrl}>Source code</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  #analysis .study-section { border-top: 1px solid var(--color-line); padding-block: clamp(2rem, 4vw, 3.25rem); }
+  #analysis nav a:hover, #analysis #methods a { text-decoration: underline; }
+  #analysis #methods a { color: var(--color-accent-strong); }
+  #analysis #methods { padding-bottom: 0; }
+</style>

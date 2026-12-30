@@ -1,6 +1,6 @@
 # scipalette — Agent Skill
 
-A self-contained [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that lets a coding agent query SciPalette's 800+ scientific color palettes and get paste-ready colors or plotting code while it writes visualization code.
+A self-contained [Agent Skill](https://docs.claude.com/en/docs/claude-code/skills) that lets a coding agent query SciPalette's 940 scientific color palettes and get paste-ready colors or plotting code while it writes visualization code.
 
 - **Zero dependencies** — one Python standard-library script (`scripts/palette.py`) + bundled data (`data/palettes.json`).
 - **No network** — the palette catalog is bundled.
@@ -59,19 +59,13 @@ python3 scripts/palette.py resample "Viridis Heatmap" 7 --format python
 
 ## Refreshing the bundled data
 
-The data is generated from the site catalog. From the repo root:
+From the repository root, build the site and refresh all offline copies together.
+The sync script keeps legacy lookup names by stable palette ID.
 
 ```bash
-npm run build   # regenerates dist/palettes/catalog.json
-python3 - <<'PY'
-import json
-cat = json.load(open("dist/palettes/catalog.json"))
-keep = ("id","name","description","category","colors","recommendedFor","tags","colorblindSafe","colorblindScore","background","source")
-out = {k: cat[k] for k in ("schemaVersion","generatedAt","count")}
-out["palettes"] = [{k: p[k] for k in keep} for p in cat["palettes"]]
-json.dump(out, open("skills/scipalette/data/palettes.json","w"), ensure_ascii=False, indent=0)
-print("wrote", out["count"], "palettes")
-PY
+npm run build
+npm run sync:catalog
+npm run test:build
 ```
 
 Related: [`packages/python`](../../packages/python) is a richer pip-installable package with the same data and native matplotlib helpers.

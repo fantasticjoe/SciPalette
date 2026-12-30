@@ -1,0 +1,48 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import { noteReference, type FigureNote } from "../lib/figure-notes";
+import { generateHexList } from "../lib/palette-format";
+import { minimumMarkContrast } from "../lib/palette-quality";
+
+interface Props {
+  note: FigureNote;
+}
+
+const { note } = Astro.props;
+const { url } = noteReference(note);
+const contrast = note.continuous ? undefined : minimumMarkContrast(note.samples, "white").min.toFixed(2);
+---
+
+<div class="min-w-0" data-reference style={note.samples.map((color, i) => `--swatch-${i}:${color}`).join(";")}>
+  <h2 id={`title-${note.key}`} class="text-balance text-2xl font-semibold leading-tight">{note.label}</h2>
+  <p class="mb-1.5 mt-4 text-sm text-muted">Selected colors from the post</p>
+  <div class="flex h-8 overflow-hidden rounded-md" aria-label="Source swatches" role="img">
+    {note.samples.map((color, i) => (
+      <span class="flex-1" style={{ backgroundColor: `var(--swatch-${i})` }} data-reference-color={color} title={color}></span>
+    ))}
+  </div>
+  {contrast && (
+    <p class="mt-1.5 text-sm text-muted">
+      Min. contrast on white <span class="font-medium tabular-nums text-secondary" data-contrast={contrast}>{contrast}:1</span>
+    </p>
+  )}
+  <code class="mt-2 block select-all text-sm leading-6">{generateHexList(note.samples)}</code>
+  <p class="mt-3 text-sm leading-6 text-secondary">{note.observation}</p>
+  <details class="mt-1 text-sm leading-6" lang="zh-CN">
+    <summary class="w-fit cursor-pointer py-1 font-semibold text-accent-strong hover:underline">中文选色建议</summary>
+    <p class="pb-2 text-secondary">{note.guidance}</p>
+  </details>
+  <p class="mt-3 text-sm leading-6 text-muted">
+    <span>Xiaohongshu · <span lang="zh-CN">{note.author}</span></span>
+    <a class="block w-fit font-medium text-accent-strong underline decoration-line underline-offset-4 hover:decoration-current"
+      href={url} lang="zh-CN" rel="noreferrer" target="_blank">
+      {note.title} <ArrowUpRight className="inline h-4 w-4" aria-hidden="true" />
+    </a>
+    {note.paper && (
+      <a class="mt-1 inline-flex items-center gap-1 text-accent-strong hover:underline"
+        href={`https://doi.org/${note.paper.doi}`} rel="noreferrer" target="_blank">
+        {note.paper.journal} paper <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+    )}
+  </p>
+</div>

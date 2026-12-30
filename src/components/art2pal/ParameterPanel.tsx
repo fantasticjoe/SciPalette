@@ -35,16 +35,16 @@ export function ParameterPanel({ categoricalCount, canRegenerate, onCategoricalC
 
   return (
     <section className="sp-panel rounded-lg p-5">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Palette controls</p>
-      <h2 className="font-display mt-1 text-3xl font-bold tracking-[-0.02em] text-[#212c33]">Tune output</h2>
+      <p className="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Palette controls</p>
+      <h2 className="mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink">Tune output</h2>
       <div className="mt-5 space-y-5">
         <label className="block">
-          <span className="flex items-center justify-between text-sm font-bold text-[#212c33]">
+          <span className="flex items-center justify-between text-sm font-bold text-ink">
             Categorical colors
             <input
               id="art2pal-categorical-count"
               name="art2pal-categorical-count"
-              className="sp-control w-16 px-2 py-1 text-center font-mono text-sm text-[#4f6d5f]"
+              className="sp-control w-16 px-2 py-1 text-center font-mono text-sm text-secondary"
               type="number"
               min={4}
               max={20}
@@ -68,10 +68,10 @@ export function ParameterPanel({ categoricalCount, canRegenerate, onCategoricalC
             max={20}
             step={1}
             value={categoricalCount}
-            className="mt-3 w-full accent-[#4f6d5f]"
+            className="mt-3 w-full accent-accent"
             onChange={(event) => setCount(Number(event.target.value))}
           />
-          <span className="mt-1 block text-xs font-medium text-[rgb(33_44_51_/_0.56)]">Use 4-20 colors for cell types, groups, or clusters. When the image has fewer distinct hues than requested categories, Art2Pal expands additional colors from the source palette.</span>
+          <span className="mt-1 block text-xs font-medium text-muted">Use 4-20 colors for cell types, groups, or clusters. When the image has fewer distinct hues than requested categories, Art2Pal expands additional colors from the source palette.</span>
         </label>
         <button type="button" className="sp-button-secondary w-full px-4 py-3 text-sm" onClick={onRegenerate} disabled={!canRegenerate}>
           <RotateCcw className="h-4 w-4" aria-hidden="true" />

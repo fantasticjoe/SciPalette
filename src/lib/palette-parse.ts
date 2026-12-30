@@ -1,47 +1,48 @@
-/**
- * Tolerant hex-color extraction for the Palette Checker: users paste anything
- * from a bare list of hex codes to Python/R/JSON snippets, and we pull out the
- * colors in order of appearance.
- */
+import { hexToRgb, rgbToHex } from "./art2pal/color";
 
 const HEX_RUN_PATTERN = /(?:#|\b)([0-9a-f]{3,8})\b/gi;
-const MAX_COLORS = 40;
+export const MAX_COLORS = 40;
 
-function normalizeHexRun(run: string): string | null {
-  if (run.length === 3) {
-    // #ABC shorthand -> #AABBCC
-    return `#${run[0]}${run[0]}${run[1]}${run[1]}${run[2]}${run[2]}`.toUpperCase();
+// Support snippets from Python, R and CSS. Require '#' for shorthand so words
+// like 'add' or years like 2024 are not interpreted as colors.
+function* hexRuns(input: string) {
+  for (const [match, run] of input.matchAll(HEX_RUN_PATTERN)) {
+    if (!match.startsWith("#") && run.length < 6) continue;
+    if (run.length === 3 || run.length === 4) {
+      yield run.split("").map(digit => digit + digit).join("").toUpperCase();
+    } else if (run.length === 6 || run.length === 8) {
+      yield run.toUpperCase();
+    }
   }
-  if (run.length === 6) {
-    return `#${run.toUpperCase()}`;
-  }
-  if (run.length === 8) {
-    // #RRGGBBAA -> drop the alpha channel
-    return `#${run.slice(0, 6).toUpperCase()}`;
-  }
-  return null;
 }
 
+/** Ordinary imports ignore alpha and duplicate colors. */
 export function parseHexColors(input: string): string[] {
-  const seen = new Set<string>();
-  const colors: string[] = [];
+  const unique = new Set<string>();
+  for (const run of hexRuns(input)) {
+    unique.add("#" + run.slice(0, 6));
+    if (unique.size === MAX_COLORS) break;
+  }
+  return [...unique];
+}
 
-  for (const match of input.matchAll(HEX_RUN_PATTERN)) {
-    // Bare 3/4-digit runs without "#" are far more likely to be ordinary
-    // numbers or words ("add", "2024") than colors; require the prefix there.
-    const hasHash = match[0].startsWith("#");
-    if (!hasHash && match[1].length < 6) {
+/** Audit what the reader sees, retaining repeats and compositing CSS alpha in sRGB. */
+export function parseCheckerColors(input: string, background: string) {
+  const surface = hexToRgb(background);
+  const colors: string[] = [];
+  let hasAlpha = false;
+  for (const run of hexRuns(input)) {
+    if (colors.length === MAX_COLORS) return { colors, hasAlpha, truncated: true };
+    const hex = "#" + run.slice(0, 6);
+    if (run.length === 6 || run.endsWith("FF")) {
+      colors.push(hex);
       continue;
     }
-    const hex = normalizeHexRun(match[1]);
-    if (hex && !seen.has(hex)) {
-      seen.add(hex);
-      colors.push(hex);
-    }
-    if (colors.length >= MAX_COLORS) {
-      break;
-    }
+    hasAlpha = true;
+    const color = hexToRgb(hex);
+    const alpha = Number.parseInt(run.slice(6), 16) / 255;
+    const blend = (key: "r" | "g" | "b") => surface[key] + (color[key] - surface[key]) * alpha;
+    colors.push(rgbToHex({ r: blend("r"), g: blend("g"), b: blend("b") }).toUpperCase());
   }
-
-  return colors;
+  return { colors, hasAlpha, truncated: false };
 }

@@ -1,5 +1,5 @@
 ---
-import { BadgeCheck, ChevronDown, FlaskConical, GitCompare, Heart, Info, Menu, Palette, Send, SlidersHorizontal, Sparkles, Star, Terminal, Waves } from "lucide-react";
+import { BadgeCheck, BookOpen, ChartNoAxesCombined, ChartScatter, ChevronDown, FlaskConical, GitCompare, Heart, Info, Menu, NotebookPen, Palette, Send, SlidersHorizontal, Sparkles, Star, SwatchBook, Terminal, Waves } from "lucide-react";
 import { siteConfig, navItemsByGroup } from "../lib/site";
 import SiteMark from "./SiteMark.astro";
 
@@ -12,6 +12,11 @@ const navIcons = {
   ramp: Waves,
   themes: SlidersHorizontal,
   favorites: Star,
+  research: BookOpen,
+  notes: NotebookPen,
+  muted: SwatchBook,
+  studies: ChartNoAxesCombined,
+  analysis: ChartScatter,
   skill: Terminal,
   contribute: Send,
   about: Info,
@@ -28,21 +33,22 @@ const dropdowns = [
 ];
 ---
 
-<header class="relative z-50 border-b border-[#dadcd6] bg-[rgb(248_245_236_/_0.94)]">
+<header class="relative z-50 border-b border-line bg-white">
   <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Primary">
-    <a href={`${siteConfig.basePath}/`} class="inline-flex items-center gap-2 font-display text-2xl font-bold leading-none text-[#212c33]">
+    <a href={`${siteConfig.basePath}/`} class="inline-flex items-center gap-2 text-xl font-semibold leading-none text-ink">
       <SiteMark class="h-8 w-8" />
       SciPalette
     </a>
-    <div class="hidden items-center gap-1 text-sm font-semibold text-[rgb(33_44_51_/_0.68)] md:flex">
+    <div class="hidden items-center gap-1 text-sm font-semibold text-secondary min-[900px]:flex">
       {primaryNav.map((item) => {
         const Icon = navIcons[item.id];
         return (
           <a
             href={item.href}
-            class="inline-flex items-center gap-1.5 px-3 py-2 transition-colors hover:bg-[rgb(122_158_141_/_0.1)] hover:text-[#212c33]"
+            aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md transition-colors hover:bg-tint hover:text-accent-strong"
           >
-            <Icon class="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {item.label}
           </a>
         );
@@ -50,21 +56,22 @@ const dropdowns = [
       {dropdowns.map((dropdown) => (
         <details class="sp-nav-more relative">
           <summary
-            class="inline-flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 transition-colors hover:bg-[rgb(122_158_141_/_0.1)] hover:text-[#212c33] [&::-webkit-details-marker]:hidden"
+            class="inline-flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 rounded-md transition-colors hover:bg-tint hover:text-accent-strong [&::-webkit-details-marker]:hidden"
             aria-label={`${dropdown.label} menu`}
           >
             {dropdown.label}
-            <ChevronDown class="h-3.5 w-3.5 transition-transform" aria-hidden="true" />
+            <ChevronDown className="h-3.5 w-3.5 transition-transform" aria-hidden="true" />
           </summary>
-          <div class="absolute right-0 top-12 z-[60] w-56 border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
+          <div class="absolute right-0 top-12 z-[60] w-56 border border-line bg-white p-2 shadow-md">
             {dropdown.items.map((item) => {
               const Icon = navIcons[item.id];
               return (
                 <a
                   href={item.href}
-                  class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-[rgb(33_44_51_/_0.72)] transition-colors hover:bg-[rgb(122_158_141_/_0.12)] hover:text-[#212c33]"
+                  aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+                  class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-secondary rounded-md transition-colors hover:bg-tint hover:text-accent-strong"
                 >
-                  <Icon class="h-4 w-4 text-[#4f6d5f]" aria-hidden="true" />
+                  <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
                   {item.label}
                 </a>
               );
@@ -73,23 +80,24 @@ const dropdowns = [
         </details>
       ))}
     </div>
-    <details class="relative md:hidden">
+    <details class="relative min-[900px]:hidden">
       <summary
         class="sp-button-secondary list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden"
         aria-label="Mobile navigation"
       >
-        <Menu class="h-4 w-4" aria-hidden="true" />
+        <Menu className="h-4 w-4" aria-hidden="true" />
         Menu
       </summary>
-      <div class="absolute right-0 top-12 z-[60] max-h-[70vh] w-60 overflow-y-auto border border-[#dadcd6] bg-[#fbf9f2] p-2 shadow-[0_18px_44px_rgb(33_44_51_/_0.12)]">
+      <div class="absolute right-0 top-12 z-[60] max-h-[70vh] w-60 overflow-y-auto border border-line bg-white p-2 shadow-md">
         {siteConfig.navigation.map((item) => {
           const Icon = navIcons[item.id];
           return (
             <a
               href={item.href}
-              class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-[rgb(33_44_51_/_0.72)] transition-colors hover:bg-[rgb(122_158_141_/_0.12)] hover:text-[#212c33]"
+              aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+              class="flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-secondary rounded-md transition-colors hover:bg-tint hover:text-accent-strong"
             >
-              <Icon class="h-4 w-4 text-[#4f6d5f]" aria-hidden="true" />
+              <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
               {item.label}
             </a>
           );
@@ -100,6 +108,11 @@ const dropdowns = [
 </header>
 
 <style is:global>
+  header a[aria-current="page"] {
+    background: var(--color-tint);
+    color: var(--color-accent-strong);
+  }
+
   .sp-nav-more[open] > summary svg {
     transform: rotate(180deg);
   }

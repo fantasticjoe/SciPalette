@@ -10,32 +10,48 @@ English | [简体中文](./README.md)
 
 ## Overview
 
-SciPalette is a static palette library built for scientific visualization. It offers 800+ palettes for research papers, single-cell atlases, medical statistics, bioinformatics figures, and other publication figures where color needs to be readable, accessible, and easy to reuse.
+SciPalette is a static palette library built for scientific visualization. It offers 940 palettes for research papers, single-cell atlases, medical statistics, bioinformatics figures, and other publication figures where color needs to be readable, accessible, and easy to reuse.
 
 Primary users include researchers, bioinformaticians, data scientists, and medical statisticians.
 
 ### Palette sources
 
-SciPalette's 800+ palettes are curated from multiple scientific and community collections:
+The 940 palettes come from these collections and original designs.
 
 - ColorLab ([lab.peptide.ink](https://lab.peptide.ink)) — 171
 - paletteer R ecosystem (MetBrewer, MoMAColors, wesanderson, ggsci, rcartocolor, …) — 373
 - [lcpmgh/colors](https://github.com/lcpmgh/colors) — 142
 - [color.amfe.space](https://color.amfe.space) — 49
 - Chinese traditional colors ([bioinformatics.com.cn](https://www.bioinformatics.com.cn)) — 20
-- Original SciPalette curated + research expansion — 45
+- Original SciPalette collection and earlier research expansion — 45
+- SciPalette journal-inspired designs — 36
+- SciPalette Figure Studies — 30
+- SciPalette Muted Journals — 30
+- SciPalette Figure Notes — 10
+- [Scientific colour maps 8.0](https://doi.org/10.5281/zenodo.8035877) by Fabio Crameri — 16 sampled maps
+- [cmocean 4.0.3](https://matplotlib.org/cmocean/) by Kristen M. Thyng — 15 sampled maps
+- [Accessible color cycles](https://github.com/mpetroff/accessible-color-cycles) by Matthew A. Petroff — 3
 
-Full attribution and license links live on the Credits page at [`/credits/`](/credits/).
+See [Credits](https://scipalette.fantasticjoe.com/credits/) and the [sampling and design notes](docs/PALETTE_RESEARCH.md). The journal-inspired palettes are independent designs without publisher endorsement.
 
 ## Features
 
-- **800+ palettes** across categorical, sequential, diverging, and heatmap families, curated from multiple scientific and community collections.
+- [Figure Notes](https://scipalette.fantasticjoe.com/research/figure-notes/) pairs five Xiaohongshu references with ten original designs. Compare selected source swatches with sample figures, read the Chinese guidance and follow the post and paper links.
+- [Collected palettes](https://scipalette.fantasticjoe.com/research/figure-notes/collection/) has 150 references separate from the 940 catalog palettes. [Batch 3](https://scipalette.fantasticjoe.com/research/figure-notes/collection/?batch=3) collects 50 palettes from 23 papers, including [27 used in UMAP plots](https://scipalette.fantasticjoe.com/research/figure-notes/collection/?batch=3&umap=1) with up to 36 colors. Set a minimum color count, preview small points and check the original figure and readability on white. Batches 1 and 2 cover 100 sets from 50 Xiaohongshu posts by 42 accounts. [Batch 2](https://scipalette.fantasticjoe.com/research/figure-notes/collection/?batch=2) includes 47 sets with low mean chroma, 16 of them muted throughout. Download one batch or all references as SVG, CSV or JSON.
+- [Muted Journals](https://scipalette.fantasticjoe.com/research/muted-journals/) offers 22 categorical palettes and eight scales in a restrained range of colors. Filter to see the eight sets that pass our grayscale check for group marks.
+- [Figure Studies](https://scipalette.fantasticjoe.com/research/figure-studies/) compares three original designs for each of ten research tasks. Preview grayscale and color vision simulations, then download the collection as a labeled SVG sheet, CSV or JSON.
+
+- [Palette analysis](https://scipalette.fantasticjoe.com/analysis/) explores 22,415 public survey choices by set size and weighting. Browse clusters of similar palettes, or download the measurements. See the [methods and reproduction guide](docs/PALETTE_QUALITY.md).
+- [Palette Checker](https://scipalette.fantasticjoe.com/checker/) screens separation, background contrast, lightness order and balance according to the intended use. The [library filter](https://scipalette.fantasticjoe.com/palettes/?qc=clear) finds palettes that meet every applicable check.
+
+- **940 palettes** across categorical, sequential, diverging, and heatmap families, curated from multiple scientific and community collections.
+- The [**research guide**](https://scipalette.fantasticjoe.com/research/) covers ten scenarios, including single-cell analysis, spatial data, survival curves and time series. Combine **Journal styles** with a scenario to find [survival curves for journal figures](https://scipalette.fantasticjoe.com/palettes/?journal=1&scenario=survival).
 - **Free-text search plus multi-dimensional filtering** by category, plot type, color count, automatically calculated colorblind-safe status, and source collection. Categorical palettes are filtered by minimum supported group count, so larger palettes can serve smaller categorical figures.
-- **Scientific plot previews** for recommended use cases such as bar, line, scatter, UMAP, heatmap, and volcano plots.
+- **Scientific plot previews** for recommended use cases such as bar, line, scatter, UMAP, heatmaps, volcano plots, box plots, and stepwise survival curves.
 - **Color vision simulation** on palette detail pages with Original, Protanopia, Deuteranopia, and Tritanopia previews.
 - **Grayscale contrast checks** on palette detail pages to estimate whether colors remain separable in print or low-saturation viewing conditions.
 - **Art2Pal Palette** extracts color style from PNG, JPEG, or WebP images locally in the browser and rebuilds it into categorical, sequential, diverging, and neutral scientific palettes.
-- **About and design philosophy** explaining SciPalette's color principles, Art2Pal's design philosophy, the site palette inspired by *Wheat Field with Cypresses*, and the Logo system shared by the browser tab, navigation, About page, and footer.
+- **About and design philosophy** explaining SciPalette's color principles, Art2Pal's design philosophy, the origins of the cypress-green accent in *Wheat Field with Cypresses*, and the Logo system shared by the browser tab, navigation, About page, and footer.
 - **One-click copying** for HEX values, plus quick Python and R copy actions on palette cards.
 - **Code and file export** for HEX, Python/matplotlib, R/ggplot2, Scanpy, Seurat, GraphPad Prism, and downloadable Adobe ASE files.
 - **Focused pages** for the palette library, recommendation assistant, comparison view, Art2Pal, contribution workflow, and About content, with direct navigation and footer links.
@@ -80,7 +96,7 @@ ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg, colour = factor(cyl))) +
 
 ## Use with an AI agent (Claude Code skill)
 
-[`skills/scipalette`](./skills/scipalette) is a Claude Code skill: while an agent writes plotting code, it queries the 800+ palettes and returns paste-ready matplotlib/ggplot2/hex output. This repository is also a plugin marketplace, so it installs in one command:
+[`skills/scipalette`](./skills/scipalette) is a Claude Code skill: while an agent writes plotting code, it queries the 940 palettes and returns paste-ready matplotlib/ggplot2/hex output. This repository is also a plugin marketplace, so it installs in one command:
 
 ```text
 /plugin marketplace add fantasticjoe/SciPalette
@@ -124,12 +140,15 @@ npm run test
 npm run audit:palettes
 npm run typecheck
 npm run build
+npm run test:build
 npm run preview
 ```
 
+Run `npx playwright install chromium` once, then `npm run test:e2e` after a build. With an existing Chrome installation use `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. Browser tests start their own local preview.
+
 `npm run build` writes the static site to `dist/`. The live site is served from the custom-domain root, so asset and page links use root-relative paths.
 
-`npm run audit:palettes` runs the palette quality gate, including duplicate checks and research-expansion categorical capacity-variant checks. CI blocks palettes that fail this audit.
+`npm run audit:palettes` blocks structural errors, duplicated sets and count variants of research designs. Use `npm run audit:palettes -- --details` for advisory figure checks. To reproduce the preference study, see [the optional offline workflow](docs/PALETTE_QUALITY.md).
 
 ### Lightweight Palette Catalog
 
@@ -148,6 +167,7 @@ scipalette/
 │   │   ├── art2pal/index.astro      # Art2Pal Palette local image-to-palette tool
 │   │   ├── palettes/index.astro     # Full palette browser page for search, filters, and browsing only
 │   │   ├── palettes/[id].astro      # Static palette detail pages
+│   │   ├── research/index.astro     # Palettes grouped by research use
 │   │   ├── recommend/index.astro    # Local palette recommendation assistant
 │   │   ├── compare/index.astro      # Palette comparison page
 │   │   └── contribute/index.astro   # Palette submission and paper inspiration entry points
@@ -162,7 +182,7 @@ scipalette/
 │   │   ├── PaletteBrowser.tsx       # Full browser-page state composition
 │   │   ├── PaletteRecommendationPanel.tsx # Local palette recommendation panel
 │   │   ├── PaletteComparisonPanel.tsx # Palette comparison panel
-│   │   ├── HomeHero.tsx             # Home hero
+│   │   ├── HeroSection.astro        # Home hero
 │   │   ├── PaletteLibrarySection.tsx # Filterable palette library section
 │   │   ├── FeaturedPaletteSections.tsx # Featured home sections
 │   │   ├── PaletteFilters.tsx       # Search and filter controls
@@ -193,7 +213,7 @@ scipalette/
 │   │   ├── grayscale-contrast.ts    # Grayscale luminance and contrast checks
 │   │   ├── adobe-ase.ts             # Adobe ASE binary export
 │   │   ├── types.ts                 # TypeScript types
-│   │   └── utils.ts                 # Shared utilities
+│   │   └── research.ts              # Research scenarios and journal filters
 │   └── styles/
 │       └── global.css               # Tailwind and global design variables
 ├── public/
@@ -268,8 +288,11 @@ After adding a palette, run:
 
 ```bash
 npm run test
+npm run audit:palettes
 npm run typecheck
 npm run build
+npm run sync:catalog
+npm run test:build
 ```
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the contribution workflow.

@@ -1,0 +1,248 @@
+---
+import { ArrowRight, Copy, Download } from "lucide-react";
+import FigureNoteSource from "../../../components/FigureNoteSource.astro";
+import { referencePalettes, referencePath } from "../../../lib/reference-palettes";
+import { scenarioOptions } from "../../../lib/research";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { PlotPreview, previewPaletteFor, previewTypesFor } from "../../../components/PlotPreview";
+import { studyPaths, type StudyCollection } from "../../../lib/figure-studies";
+import { colorVisionModes } from "../../../lib/color-vision";
+import { minimumMarkContrast } from "../../../lib/palette-quality";
+import { generateHexList } from "../../../lib/palette-format";
+
+export const getStaticPaths = studyPaths;
+type Props = StudyCollection;
+const { slug, name, title, description, studyGroups, studyRecords } = Astro.props;
+const muted = slug === "muted-journals";
+const annotated = slug === "figure-notes";
+const uses = scenarioOptions.filter(option => studyRecords.some(p => p.scenario === option.value));
+const folder = `/research/${slug}/`;
+const filename = "SciPalette-" + name.replaceAll(" ", "-");
+const printCount = studyRecords.filter(p => p.print).length;
+const byId = new Map(studyRecords.map(p => [p.id, p]));
+---
+
+<BaseLayout title={title} description={description}>
+  <main id="studies" class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+    <div class="grid gap-4 py-6 sm:gap-5 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div>
+        {!annotated && <a href="/research/" class="text-sm font-semibold text-accent-strong hover:underline">Research guide</a>}
+        <h1 class="mt-2 text-4xl font-semibold leading-tight sm:text-5xl">{name}</h1>
+        <p class="mt-3 max-w-2xl leading-6 text-secondary sm:text-lg sm:leading-7">
+          {annotated
+            ? `Compare five Xiaohongshu posts on journal figures with ${studyRecords.length} original SciPalette designs, two for each post.`
+            : muted
+            ? "30 low-saturation palettes for journal figures. Compare slate blues, warm clays and soft greens on ten types of research plots."
+            : `${studyRecords.length} original palettes for ${studyGroups.length} research tasks. Open a palette for Python, R and Illustrator exports.`}
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
+        <a class="sp-button-primary px-4 py-3" href={folder + "swatches.svg"} download={filename + ".svg"}>
+          <Download className="h-4 w-4" aria-hidden="true" /> Swatch sheet
+        </a>
+        <a class="text-accent-strong underline" href={folder + "palettes.csv"} download={filename + ".csv"}>CSV</a>
+        <a class="text-accent-strong underline" href={folder + "palettes.json"} download={filename + ".json"}>JSON</a>
+      </div>
+    </div>
+
+    {annotated && (
+      <a href={referencePath} class="group mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line p-3 text-accent-strong hover:border-accent sm:p-4">
+        <span class="flex h-10 w-36 shrink-0 overflow-hidden rounded-md" aria-hidden="true">
+          {referencePalettes.find(p => p.category === "diverging")?.colors.map(color => (
+            <span class="flex-1" style={{ backgroundColor: color }}></span>
+          ))}
+        </span>
+        <span class="flex-1 basis-52">
+          <span class="font-semibold group-hover:underline">Browse {referencePalettes.length} collected palettes</span>
+          <span class="block text-sm text-secondary">Published UMAP figures and Xiaohongshu palettes, organized by research use</span>
+        </span>
+        <ArrowRight className="h-5 w-5" aria-hidden="true" />
+      </a>
+    )}
+
+    <div id="study-controls" class="sticky top-0 z-20 border-y border-line bg-white py-3 text-sm">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div class="grid w-full grid-cols-[1.3fr_1fr] gap-2 sm:flex sm:w-auto sm:gap-4">
+          <label class="min-w-0 font-semibold sm:flex sm:items-center sm:gap-2">
+            <span class="sr-only lg:not-sr-only">Research use</span>
+            <select id="study-use" class="sp-control h-10 px-2 font-normal sm:w-auto">
+              <option value="all">All research uses</option>
+              {uses.map(({ value, label }) => <option value={value}>{label}</option>)}
+              <option value="print">Grayscale sets ({printCount})</option>
+            </select>
+          </label>
+          <label class="min-w-0 font-semibold sm:flex sm:items-center sm:gap-2">
+            <span class="sr-only lg:not-sr-only">Preview</span>
+            <select id="study-mode" class="sp-control h-10 px-2 font-normal sm:w-auto">
+              {colorVisionModes.map(mode => <option value={mode.id}>{mode.label}</option>)}
+              <option value="grayscale">Grayscale</option>
+            </select>
+          </label>
+        </div>
+        <label class="inline-flex items-center gap-2">
+          <input id="study-plots" type="checkbox" class="h-4 w-4 accent-accent-strong" checked /> Show plots
+        </label>
+        <label class="inline-flex items-center gap-2">
+          <input id="study-hex" type="checkbox" class="h-4 w-4 accent-accent-strong" /> Show HEX
+        </label>
+        <output id="study-count" class="ml-auto text-muted" aria-live="polite">{studyRecords.length} palettes</output>
+      </div>
+    </div>
+    <p class="pt-4 text-sm leading-6 text-muted">
+      {annotated
+        ? "Plots use simulated data. Contrast values, copies and downloads use the original colors."
+        : "Plots use simulated data. Copy and downloads always use the original colors."}
+      <a href="#design" class="font-semibold text-accent-strong underline">How we chose the colors</a>
+    </p>
+
+    {studyGroups.map(({ value, label, items, note }) => (
+      <section id={value} data-note={note?.noteId} aria-labelledby={`title-${value}`}
+        class:list={[
+          "study-group scroll-mt-32 border-b border-line pb-7 pt-6 sm:pb-9 sm:pt-8",
+          note && "grid items-start gap-6 lg:grid-cols-[0.87fr_2fr] lg:gap-10",
+        ]}>
+        {note ? <FigureNoteSource note={note} /> : <h2 id={`title-${value}`} class="mb-5 text-2xl font-semibold">{label}</h2>}
+        <div class:list={["grid min-w-0 gap-x-6 gap-y-8", note ? "sm:grid-cols-2" : "md:grid-cols-3"]}>
+          {items.map(p => {
+            const { print, scale, scenario } = byId.get(p.id)!;
+            const contrast = note && scale === "categorical" ? minimumMarkContrast(p.colors, p.background).min.toFixed(2) : undefined;
+            const preview = previewPaletteFor(p);
+            const colors = p.colors.map((_, i) => `var(--swatch-${i})`);
+            return (
+              <article data-study={p.id} data-scenario={scenario} data-print={String(print)} aria-labelledby={`name-${p.id}`}
+                style={p.colors.map((color, i) => `--swatch-${i}:${color}`).join(";")}>
+                <a href={`/palettes/${p.id}/`} class="group block" aria-labelledby={`name-${p.id}`}>
+                  <div class="overflow-hidden rounded-lg border border-line">
+                    <div class="flex h-16" aria-hidden="true">
+                      {p.colors.map((color, i) => (
+                        <span class="flex-1" style={{ backgroundColor: colors[i] }} data-color={color} title={color}></span>
+                      ))}
+                    </div>
+                    <div class="study-plot">
+                      <PlotPreview palette={{ ...preview, colors }} type={previewTypesFor(p)[0]} />
+                    </div>
+                  </div>
+                  <h3 id={`name-${p.id}`} class="mt-3 flex items-center gap-1.5 text-lg font-semibold group-hover:text-accent-strong group-hover:underline">
+                    {p.name} <ArrowRight className="h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
+                  </h3>
+                </a>
+                <div class="mt-0.5 text-sm leading-6 text-muted">
+                  {note && <span>{uses.find(use => use.value === scenario)?.label} · </span>}
+                  {muted && <span>{p.source?.split(" · ").at(-1)} · </span>}
+                  {p.colors.length} colors · {scale}
+                  {contrast
+                    ? <div>Min. contrast on {p.background === "dark" ? "charcoal" : "white"} <span class="font-medium tabular-nums text-secondary" data-contrast={contrast}>{contrast}:1</span></div>
+                    : <span> · {p.background} background</span>}
+                </div>
+                <p class="mt-2 text-sm leading-6 text-secondary">{p.description}</p>
+                <button type="button" data-copy aria-label={`Copy HEX for ${p.name}`}
+                  class="mt-1 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline">
+                  <Copy className="h-4 w-4" aria-hidden="true" /> Copy HEX
+                </button>
+                {print && <span class="ml-3 text-sm text-muted">Grayscale checked</span>}
+                <span class="ml-2 text-sm text-secondary" role="status"></span>
+                <code class="block select-all text-sm leading-6">{generateHexList(p.colors)}</code>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+
+    <section id="design" class="scroll-mt-28 pt-9">
+      <h2 class="text-2xl font-semibold">How we chose the colors</h2>
+      <div class="mt-4 grid gap-x-8 gap-y-4 leading-7 text-secondary md:grid-cols-3">
+        {annotated ? (
+          <p>
+            <strong class="text-ink">Sources.</strong> We searched Xiaohongshu for <span lang="zh-CN">“顶刊配色”</span> and selected five examples.
+            The small strips show selected colors printed on the covers. Copies and downloads contain our designs. Xiaohongshu may ask you to sign in.
+          </p>
+        ) : muted ? (
+          <p>
+            <strong class="text-ink">Groups.</strong> To keep the tones soft, we capped average OKLCH chroma at 0.078 per palette.
+            Differences in lightness help separate groups. Journal names describe stylistic influences. All colors are SciPalette originals.
+          </p>
+        ) : (
+          <p>
+            <strong class="text-ink">Groups.</strong> In a <a class="text-accent-strong underline" href="/analysis/#choices">paired-choice survey</a>,
+            more even chroma had a small advantage. We used it to keep peer groups visually balanced. The new designs have not been rated by those participants.
+          </p>
+        )}
+        <p>
+          <strong class="text-ink">Scales.</strong> {annotated
+            ? "Use Reed to inlet for values that increase in one direction. Use Southern dipole for signed values, placing zero on the fifth color."
+            : "Four scales change lightness in one direction. Four change it on each side of a neutral midpoint. Use the latter for signed differences and center zero on the fifth color."}
+        </p>
+        <p>
+          <strong class="text-ink">Print.</strong> The {printCount} marked pairs and trios meet our grayscale threshold of 1.8 for every pair.
+          Check the final size and paper, and add labels or line patterns where marks overlap.
+        </p>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-accent-strong">
+        <a href={`/palettes/?source=${slug}`} class="hover:underline">Filter these palettes in the library →</a>
+        {muted
+          ? <a href="/research/figure-studies/" class="hover:underline">Compare Figure Studies →</a>
+          : <a href="/research/muted-journals/" class="hover:underline">Compare Muted Journals →</a>}
+        {annotated
+          ? <a href="/research/" class="hover:underline">All research uses →</a>
+          : <a href="/research/figure-notes/" class="hover:underline">Explore Figure Notes →</a>}
+        <a href="/analysis/#quality" class="hover:underline">Read the figure checks →</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  #studies [hidden], #studies[data-compact] .study-plot { display: none; }
+  #studies article { scroll-margin-top: 7rem; }
+  @media (scripting: none) {
+    #study-controls, [data-copy] { display: none; }
+  }
+  @media (scripting: enabled) {
+    #studies:not([data-hex]) :global(code:not([data-manual])) { display: none; }
+  }
+  @media print {
+    #study-controls, [data-copy] { display: none; }
+    article { break-inside: avoid; print-color-adjust: exact; }
+  }
+</style>
+
+<script>
+  import { bindStudySwatches } from "../../../lib/study-swatches";
+
+  const root = document.querySelector<HTMLElement>("#studies")!;
+  const use = root.querySelector<HTMLSelectElement>("#study-use")!;
+  const mode = root.querySelector<HTMLSelectElement>("#study-mode")!;
+  const plots = root.querySelector<HTMLInputElement>("#study-plots")!;
+  const hex = root.querySelector<HTMLInputElement>("#study-hex")!;
+  const count = root.querySelector<HTMLOutputElement>("#study-count")!;
+  const groups = root.querySelectorAll<HTMLElement>(".study-group");
+
+  function refresh() {
+    let total = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const card of group.querySelectorAll<HTMLElement>("[data-study]")) {
+        card.hidden = use.value === "print" ? card.dataset.print !== "true" : use.value !== "all" && use.value !== card.dataset.scenario;
+        if (!card.hidden) visible++;
+      }
+      group.hidden = visible === 0;
+      total += visible;
+    }
+    count.value = total + (total === 1 ? " palette" : " palettes");
+  }
+
+  bindStudySwatches(root, mode);
+  use.addEventListener("change", () => {
+    refresh();
+    if (root.getBoundingClientRect().top < 0) root.querySelector(".study-group:not([hidden])")?.scrollIntoView();
+  });
+  function updateDisplay() {
+    root.toggleAttribute("data-compact", !plots.checked);
+    root.toggleAttribute("data-hex", hex.checked);
+  }
+  plots.addEventListener("change", updateDisplay);
+  hex.addEventListener("change", updateDisplay);
+  refresh();
+  updateDisplay();
+</script>

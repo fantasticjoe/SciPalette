@@ -6,9 +6,25 @@ import SiteFooter from "../components/SiteFooter.astro";
 export interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title = "SciPalette - Scientific Color Palettes for Publication Figures", description = "Curated color palettes for publication-ready scientific figures. Perfect for research papers, single-cell analysis, medical statistics, and scientific visualization." } = Astro.props;
+const {
+  title = "SciPalette – Scientific Color Palettes for Publication Figures",
+  description = "Find color palettes for scientific figures by research use, journal style and plot type. Preview color vision, compare palettes and export Python or R code.",
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL("/social.png", Astro.site).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": Astro.url.pathname === "/" ? "WebSite" : (Astro.url.pathname === "/palettes/" || Astro.url.pathname.startsWith("/research/")) ? "CollectionPage" : "WebPage",
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: "en",
+  image,
+};
 ---
 
 <!DOCTYPE html>
@@ -18,20 +34,35 @@ const { title = "SciPalette - Scientific Color Palettes for Publication Figures"
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content="scientific color palettes, publication figures, research visualization, single-cell analysis, colorblind-safe palettes" />
+  {noindex && <meta name="robots" content="noindex,follow" />}
+  <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script
-    is:inline
-    defer
-    src="https://track.fantasticjoe.com/script.js"
-    data-website-id="ff401d40-86b3-480c-a3d7-6202d62d1cc5"
-  ></script>
+  <meta property="og:site_name" content="SciPalette" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SciPalette scientific color swatches" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+  {import.meta.env.PROD && (
+    <script
+      is:inline
+      defer
+      src="https://track.fantasticjoe.com/script.js"
+      data-website-id="ff401d40-86b3-480c-a3d7-6202d62d1cc5"
+    ></script>
+  )}
 </head>
-<body class="sp-page-shell">
-  <div class="min-h-screen text-[#212c33]">
-    <SiteHeader />
-    <slot />
-    <SiteFooter />
-  </div>
+<body>
+  <SiteHeader />
+  <slot />
+  <SiteFooter />
 </body>
 </html>

@@ -1,7 +1,19 @@
 library(scipalette)
 
 ## catalog loads
-stopifnot(length(sp_palettes()) == 800L)
+stopifnot(length(sp_palettes()) >= 940L)
+
+stopifnot(length(sp_colors("Scientific colour maps \u00b7 batlow")) == 9L)
+stopifnot(toupper(sp_colors("Petroff cycle 6")[1]) == "#5790FC")
+stopifnot(length(sp_colors("cmocean \u00b7 thermal")) == 9L)
+stopifnot(identical(sp_colors("Mulberry & jade"), c("#520421", "#009495")))
+stopifnot("figure-studies" %in% sp_palette("Lineage atlas")$tags)
+stopifnot(identical(sp_colors("Slate & clay"), c("#32405B", "#9D7368")))
+stopifnot(identical(sp_colors("Gauge stations"), c("#182553", "#1F5E58", "#AB8748")))
+stopifnot("figure-notes" %in% sp_palette("Mint lineages")$tags)
+stopifnot("muted-journals" %in% sp_palette("Iris survival")$tags)
+stopifnot(sp_palette("Cell labels on charcoal")$background == "dark")
+stopifnot(length(sp_colors("NEJM style \u00b7 Matched cohorts")) == 2L)
 
 ## colors
 okabe <- sp_colors("Okabe-Ito")

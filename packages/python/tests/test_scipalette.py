@@ -18,7 +18,24 @@ def test_package_imports() -> None:
 
 
 def test_palette_count() -> None:
-    assert len(scipalette.palettes) == 800
+    assert len(scipalette.palettes) >= 940
+    assert len({p["id"] for p in scipalette.palettes}) == len(scipalette.palettes)
+    assert "survival" in scipalette.get_palette("NEJM style · Survival curves")["tags"]
+
+
+def test_research_collections() -> None:
+    assert scipalette.get_colors("Petroff cycle 6")[0].upper() == "#5790FC"
+    thermal = scipalette.get_colors("cmocean · thermal")
+    assert len(thermal) == 9 and thermal[0].upper() == "#042333"
+    assert "matched" in scipalette.get_palette("NEJM style · Matched cohorts")["tags"]
+    studies = [p for p in scipalette.palettes if "figure-studies" in p["tags"]]
+    assert len(studies) == 30
+    assert len([p for p in scipalette.palettes if "muted-journals" in p["tags"]]) == 30
+    assert scipalette.get_colors("Gauge stations") == ["#182553", "#1F5E58", "#AB8748"]
+    assert "小红书" in scipalette.get_palette("Mint lineages")["tags"]
+    assert scipalette.get_colors("Slate & clay") == ["#32405B", "#9D7368"]
+    assert scipalette.get_colors("Lineage atlas")[0] == "#00397F"
+    assert scipalette.get_palette("Cell labels on charcoal")["background"] == "dark"
 
 
 def test_get_palette_by_id() -> None:
@@ -81,7 +98,7 @@ def test_resample_rejects_zero() -> None:
 
 def test_list_palettes_category_filter() -> None:
     all_pals = scipalette.list_palettes()
-    assert len(all_pals) == 800
+    assert len(all_pals) == len(scipalette.palettes)
     cat = scipalette.palettes[0]["category"]
     filtered = scipalette.list_palettes(category=cat)
     assert len(filtered) >= 1

@@ -1,4 +1,8 @@
 ---
+import { figureNoteFor } from "../lib/figure-notes";
+import { scenarioOptions } from "../lib/research";
+import { paletteCapacity } from "../lib/filter-options";
+import { getPaletteSourceGroup } from "../lib/attribution";
 import { Check } from "lucide-react";
 import { BadgeList } from "./BadgeList";
 import { FavoriteButton } from "./FavoriteButton";
@@ -9,19 +13,22 @@ interface Props {
 }
 
 const { palette } = Astro.props;
+const note = figureNoteFor(palette);
+const capacity = paletteCapacity(palette);
+const sourceGroup = getPaletteSourceGroup(palette.source);
+const uses = scenarioOptions.filter(({ value }) => palette.tags.includes(value));
 ---
 
-<section class="sp-panel sp-lift border-[#dadcd6] bg-[rgb(251_249_242_/_0.78)] p-6 sm:p-8">
-  <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+<section class="sp-panel border-line bg-white p-6 sm:p-8">
+  <div class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-start sm:justify-between">
     <div>
-      <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">palette detail</p>
-      <h1 class="font-display text-5xl font-bold tracking-[-0.04em] text-[#212c33] sm:text-6xl">{palette.name}</h1>
-      <p class="mt-3 max-w-3xl text-lg leading-8 text-[rgb(33_44_51_/_0.72)]">{palette.description}</p>
+      <h1 class="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">{palette.name}</h1>
+      <p class="mt-3 max-w-3xl text-lg leading-8 text-secondary">{palette.description}</p>
     </div>
-    <div class="flex shrink-0 items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3">
       {palette.colorblindSafe && (
-        <span class="inline-flex items-center gap-1.5 border border-[rgb(79_109_95_/_0.26)] bg-[rgb(122_158_141_/_0.16)] px-3 py-1.5 text-sm font-bold text-[#2f453d]">
-          <Check class="w-4 h-4" />
+        <span class="inline-flex items-center gap-1.5 border rounded-md border-accent/30 bg-tint px-3 py-1.5 text-sm font-semibold text-accent-strong">
+          <Check className="w-4 h-4" />
           Colorblind {palette.colorblindReport.level} · {palette.colorblindScore}/100
         </span>
       )}
@@ -29,31 +36,43 @@ const { palette } = Astro.props;
     </div>
   </div>
 
-  <div class="mb-6 flex flex-wrap items-center gap-3 text-sm font-semibold text-[rgb(33_44_51_/_0.66)]">
+  <div class="mb-6 flex flex-wrap items-center gap-3 text-sm font-semibold text-secondary">
     <span class="capitalize font-medium">{palette.category}</span>
-    <span class="h-1 w-1 bg-[#4f6d5f]"></span>
-    <span>{palette.colors.length} colors</span>
-    <span class="h-1 w-1 bg-[#4f6d5f]"></span>
+    <span class="h-1 w-1 bg-accent"></span>
+    <span>{capacity === palette.colors.length ? `${capacity} colors` : `${capacity} distinct colors in ${palette.colors.length} swatches`}</span>
+    <a href="#quality" class="text-accent-strong hover:underline">Figure checks</a>
+    <span class="h-1 w-1 bg-accent"></span>
     <span class="capitalize">Best on {palette.background} background</span>
     {palette.source && (
       <>
-        <span class="h-1 w-1 bg-[#4f6d5f]"></span>
-        <span class="text-[rgb(33_44_51_/_0.56)]">{palette.source}</span>
+        <span class="h-1 w-1 bg-accent"></span>
+        <a class="text-accent hover:underline" href={`/credits/#${sourceGroup}`}>{palette.source}</a>
       </>
+    )}
+    {note && (
+      <a class="text-accent-strong underline" href={`/research/figure-notes/#${note.key}`}>Compare with the source swatches</a>
     )}
   </div>
 
+  {uses.length > 0 && (
+    <div class="mb-4 flex flex-wrap gap-2">
+      {uses.map(({ value, label }) => (
+        <a class="sp-chip px-2 py-1 text-xs hover:underline" href={`/palettes/?scenario=${value}`}>{label}</a>
+      ))}
+    </div>
+  )}
+
   {palette.recommendedFor.length > 0 && (
     <div class="mb-4">
-      <h3 class="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Recommended for</h3>
+      <h2 class="mb-2 text-xs font-bold uppercase tracking-[0.06em] text-secondary">Recommended for</h2>
       <BadgeList items={palette.recommendedFor} />
     </div>
   )}
 
   {palette.tags.length > 0 && (
     <div>
-      <h3 class="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.66)]">Tags</h3>
-      <BadgeList items={palette.tags} variant="default" />
+      <h2 class="mb-2 text-xs font-bold uppercase tracking-[0.06em] text-secondary">Tags</h2>
+      <BadgeList items={palette.tags} />
     </div>
   )}
 </section>

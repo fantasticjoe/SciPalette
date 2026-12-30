@@ -1,9 +1,11 @@
 import { palettes } from "./palettes";
+import { matchesColorCount, paletteCapacity, type ColorCountOption } from "./filter-options";
+import { matchesResearchFilters, type ResearchFilters } from "./research";
 import type { Palette, PaletteCategory, PlotType } from "./types";
 
-export type RecommendationColorCount = "all" | "2-4" | "5-8" | "9-12" | "12+";
+export type RecommendationColorCount = ColorCountOption;
 
-export interface PaletteRecommendationInput {
+export interface PaletteRecommendationInput extends ResearchFilters {
   plotType: PlotType | "all";
   category: PaletteCategory | "all";
   colorCount: RecommendationColorCount;
@@ -43,6 +45,16 @@ export const recommendationPresets: Record<string, PaletteRecommendationInput> =
     background: "white",
     intent: "clinical trial groups",
   },
+  survivalCurves: {
+    plotType: "line",
+    category: "categorical",
+    colorCount: "2-4",
+    colorblindOnly: true,
+    background: "white",
+    intent: "survival curves",
+    scenario: "survival",
+    journalOnly: true,
+  },
 };
 
 const plotLabels: Record<PlotType, string> = {
@@ -56,6 +68,12 @@ const plotLabels: Record<PlotType, string> = {
 };
 
 const intentKeywordWeights: Array<{ keywords: string[]; tags: string[]; plots: PlotType[]; categories: PaletteCategory[] }> = [
+  {
+    keywords: ["survival", "kaplan", "生存曲线"],
+    tags: ["survival", "Kaplan-Meier"],
+    plots: ["line"],
+    categories: ["categorical"],
+  },
   {
     keywords: ["single-cell", "single cell", "cell", "cluster", "annotation", "atlas"],
     tags: ["single-cell", "cell-types", "categorical"],
@@ -83,7 +101,9 @@ const intentKeywordWeights: Array<{ keywords: string[]; tags: string[]; plots: P
 ];
 
 export function getPaletteRecommendations(input: PaletteRecommendationInput, limit: number = 4): PaletteRecommendation[] {
-  const candidates = input.colorblindOnly ? palettes.filter((palette) => palette.colorblindSafe) : palettes;
+  const candidates = palettes.filter(palette =>
+    matchesResearchFilters(palette, input) && (!input.colorblindOnly || palette.colorblindSafe)
+  );
 
   return candidates
     .map((palette) => scorePalette(palette, input))
@@ -106,11 +126,9 @@ function scorePalette(palette: Palette, input: PaletteRecommendationInput): Pale
     reasons.push(`Uses a ${input.category} palette structure`);
   }
 
-  if (input.colorblindOnly && palette.colorblindSafe) {
+  if (input.colorblindOnly) {
     score += 18;
     reasons.push(`Colorblind score ${palette.colorblindScore}/100`);
-  } else if (input.colorblindOnly) {
-    score -= 12;
   }
 
   if (input.background !== "any" && palette.background === input.background) {
@@ -118,7 +136,7 @@ function scorePalette(palette: Palette, input: PaletteRecommendationInput): Pale
     reasons.push(`Designed for ${input.background} background figures`);
   }
 
-  if (matchesColorCount(palette.colors.length, input.colorCount, palette.category)) {
+  if (matchesColorCount(paletteCapacity(palette), input.colorCount, palette.category)) {
     score += 10;
     if (input.colorCount !== "all") {
       reasons.push(`Fits the requested ${input.colorCount} color range`);
@@ -139,7 +157,7 @@ function scorePalette(palette: Palette, input: PaletteRecommendationInput): Pale
   return {
     palette,
     score,
-    reasons: reasons.slice(0, 3),
+    reasons: [...new Set(reasons)].slice(0, 3),
   };
 }
 
@@ -171,34 +189,4 @@ function scoreIntent(palette: Palette, intent: string, reasons: string[]): numbe
   }
 
   return score;
-}
-
-function matchesColorCount(count: number, range: RecommendationColorCount, category: PaletteCategory): boolean {
-  if (category === "categorical") {
-    switch (range) {
-      case "2-4":
-        return count >= 2;
-      case "5-8":
-        return count >= 5;
-      case "9-12":
-        return count >= 9;
-      case "12+":
-        return count >= 12;
-      case "all":
-        return true;
-    }
-  }
-
-  switch (range) {
-    case "2-4":
-      return count >= 2 && count <= 4;
-    case "5-8":
-      return count >= 5 && count <= 8;
-    case "9-12":
-      return count >= 9 && count <= 12;
-    case "12+":
-      return count >= 12;
-    case "all":
-      return true;
-  }
 }

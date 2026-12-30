@@ -1,90 +1,71 @@
 import { useEffect, useMemo, useState } from "react";
-import { palettes } from "../lib/palettes";
-import { filterPalettes, getRandomPalette, getSimilarityRepresentativeIds, searchPalettesByColor } from "../lib/palette-utils";
-import type { PaletteCategory, PlotType } from "../lib/types";
+import { filterPalettes, searchPalettesByColor } from "../lib/palette-utils";
+import { scenarioOptions } from "../lib/research";
+import { sourceOptions } from "../lib/filter-options";
+import { profiles } from "../lib/palette-profiles";
+import { PaletteFilters, defaultFilters } from "./PaletteFilters";
 import { PaletteLibrarySection } from "./PaletteLibrarySection";
 
-export default function PaletteBrowser() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [category, setCategory] = useState<PaletteCategory | "all">("all");
-  const [plotType, setPlotType] = useState<PlotType | "all">("all");
-  const [colorblindOnly, setColorblindOnly] = useState(false);
-  const [colorCount, setColorCount] = useState("all");
-  const [source, setSource] = useState("all");
-  const [hideSimilar, setHideSimilar] = useState(false);
-  const [colorQuery, setColorQuery] = useState("");
-  const [copiedPaletteName, setCopiedPaletteName] = useState<string | null>(null);
+interface LibraryIndex {
+  hiddenIds: string[];
+  clearIds: string[];
+  profileIds: Record<string, string[]>;
+}
+
+export default function PaletteBrowser({ hiddenIds, clearIds, profileIds }: LibraryIndex) {
+  const [filters, setFilters] = useState(defaultFilters);
+  const hidden = useMemo(() => new Set(hiddenIds), [hiddenIds]);
+  const clear = useMemo(() => new Set(clearIds), [clearIds]);
 
   useEffect(() => {
-    setColorblindOnly(new URLSearchParams(window.location.search).get("accessibility") === "colorblind-safe");
+    const params = new URLSearchParams(window.location.search);
+    if (!["scenario", "accessibility", "journal", "qc", "profile", "source"].some(key => params.has(key))) return;
+    const scenario = scenarioOptions.find(option => option.value === params.get("scenario"));
+    setFilters({
+      ...defaultFilters,
+      colorblindOnly: params.get("accessibility") === "colorblind-safe",
+      journalOnly: params.get("journal") === "1",
+      checksOnly: params.get("qc") === "clear",
+      source: sourceOptions.find(option => option.value === params.get("source"))?.value ?? "all",
+      profile: profiles.find(item => item.value === params.get("profile"))?.value ?? "all",
+      scenario: scenario?.value ?? "all",
+    });
   }, []);
 
+  function changeFilters(next: typeof filters) {
+    setFilters(next);
+    // Keep linked facets stable on refresh without putting free-text queries in the URL.
+    const url = new URL(window.location.href);
+    const facets = {
+      source: next.source !== "all" ? next.source : "",
+      scenario: next.scenario !== "all" ? next.scenario : "",
+      journal: next.journalOnly ? "1" : "",
+      qc: next.checksOnly ? "clear" : "",
+      profile: next.profile !== "all" ? next.profile : "",
+      accessibility: next.colorblindOnly ? "colorblind-safe" : "",
+    };
+    for (const [key, value] of Object.entries(facets)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }
+
   const filteredPalettes = useMemo(() => {
-    let base = filterPalettes(searchQuery, category, plotType, colorblindOnly, colorCount, source);
-    if (hideSimilar) {
-      const representatives = getSimilarityRepresentativeIds();
-      base = base.filter((palette) => representatives.has(palette.id));
+    const { searchQuery, category, plotType, colorblindOnly, colorCount, source, hideSimilar, colorQuery } = filters;
+    let matches = filterPalettes(searchQuery, category, plotType, colorblindOnly, colorCount, source, filters);
+    if (hideSimilar) matches = matches.filter(p => !hidden.has(p.id));
+    if (filters.checksOnly) matches = matches.filter(p => clear.has(p.id));
+    if (filters.profile !== "all") {
+      const selected = new Set(profileIds[filters.profile]);
+      matches = matches.filter(p => selected.has(p.id));
     }
-    if (colorQuery.trim()) {
-      base = searchPalettesByColor(base, colorQuery.trim());
-    }
-    return base;
-  }, [searchQuery, category, plotType, colorblindOnly, colorCount, source, hideSimilar, colorQuery]);
-
-  const hasActiveFilters =
-    Boolean(searchQuery) ||
-    category !== "all" ||
-    plotType !== "all" ||
-    colorblindOnly ||
-    colorCount !== "all" ||
-    source !== "all" ||
-    hideSimilar ||
-    Boolean(colorQuery);
-
-  const resetFilters = () => {
-    setSearchQuery("");
-    setCategory("all");
-    setPlotType("all");
-    setColorblindOnly(false);
-    setColorCount("all");
-    setSource("all");
-    setHideSimilar(false);
-    setColorQuery("");
-  };
-
-  const handleRandomPalette = () => {
-    const random = getRandomPalette();
-    navigator.clipboard.writeText(random.colors.join(", "));
-    setCopiedPaletteName(random.name);
-    window.setTimeout(() => setCopiedPaletteName(null), 2200);
-  };
+    return colorQuery.trim() ? searchPalettesByColor(matches, colorQuery.trim()) : matches;
+  }, [filters, hidden, clear, profileIds]);
 
   return (
-    <>
-      <PaletteLibrarySection
-        className="sp-reveal"
-        filteredPalettes={filteredPalettes}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        category={category}
-        onCategoryChange={setCategory}
-        plotType={plotType}
-        onPlotTypeChange={setPlotType}
-        colorblindOnly={colorblindOnly}
-        onColorblindOnlyChange={setColorblindOnly}
-        colorCount={colorCount}
-        onColorCountChange={setColorCount}
-        source={source}
-        onSourceChange={setSource}
-        hideSimilar={hideSimilar}
-        onHideSimilarChange={setHideSimilar}
-        colorQuery={colorQuery}
-        onColorQueryChange={setColorQuery}
-        hasActiveFilters={hasActiveFilters}
-        onResetFilters={resetFilters}
-        copiedPaletteName={copiedPaletteName}
-        onCopyRandomPalette={handleRandomPalette}
-      />
-    </>
+    <PaletteLibrarySection filteredPalettes={filteredPalettes}>
+      <PaletteFilters filters={filters} onChange={changeFilters} />
+    </PaletteLibrarySection>
   );
 }

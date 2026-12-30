@@ -6,7 +6,7 @@ const palette = {
   category: "categorical",
   colors: ["#C2D0EA", "#0070B8", "#00B3B0", "#D40D8C"],
   recommendedFor: ["bar", "line", "scatter", "boxplot"],
-  tags: ["categorical", "multi-group", "amfe", "curated", "顶刊/会议真实案例", "BMJ", "对比", "医疗"],
+  tags: ["journal", "clinical", "categorical", "multi-group", "amfe", "curated", "顶刊/会议真实案例", "BMJ", "对比", "医疗"],
   background: "white",
   source: "color.amfe.space"
 } satisfies PaletteSource;

@@ -9,52 +9,52 @@ import { siteConfig } from "../lib/site";
   description="About SciPalette, a focused color resource for scientific figures, and the design philosophy behind Art2Pal."
 >
   <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <section class="sp-reveal border-b border-[#dadcd6] pb-14">
+    <section class="border-b border-line pb-14">
       <div class="grid gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:items-end">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#4f6d5f]">About SciPalette</p>
-          <h1 class="font-display mt-4 max-w-3xl text-5xl font-bold leading-[0.95] text-[#212c33] sm:text-6xl">
+          <p class="text-xs font-bold uppercase tracking-[0.1em] text-secondary">About SciPalette</p>
+          <h1 class="mt-4 max-w-3xl text-4xl font-semibold leading-tight text-ink sm:text-5xl">
             Color systems for figures that need to think clearly.
           </h1>
         </div>
-        <div class="max-w-2xl space-y-5 text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
+        <div class="max-w-2xl space-y-5 text-xl leading-8 text-secondary">
           <p>
             SciPalette is a focused color resource for scientific figures. It treats palette choice as part of evidence design: aesthetic enough to invite attention, disciplined enough to keep the data legible.
           </p>
-          <p class="text-[1.08rem] leading-7 text-[rgb(33_44_51_/_0.64)]">
+          <p class="text-[1.08rem] leading-7 text-muted">
             The project connects curated palettes, browser-local palette generation, and a small visual identity around one idea: color should help readers compare, not simply decorate a finished chart.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="sp-reveal sp-reveal-delay-1 py-14">
-      <div class="grid gap-10 border-b border-[#dadcd6] pb-14 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+    <section class="py-14">
+      <div class="grid gap-10 border-b border-line pb-14 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
         <div class="lg:sticky lg:top-8">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Logic</p>
-          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Color is not a finish. It is part of the argument.</h2>
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Logic</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink">Color is not a finish. It is part of the argument.</h2>
         </div>
 
-        <div class="grid gap-8 text-[1.08rem] leading-8 text-[rgb(33_44_51_/_0.74)]">
+        <div class="grid gap-8 text-[1.08rem] leading-8 text-secondary">
           <p>
             Color determines what a reader notices first, which groups feel distinct, where a gradient appears to change, and whether a figure can be trusted at a glance. In scientific graphics, palette choice is not cosmetic. It shapes attention, comparison, uncertainty, and the boundary between signal and noise.
           </p>
-          <div class="grid gap-4 border-y border-[#dadcd6] py-6 sm:grid-cols-3">
+          <div class="grid gap-4 border-y border-line py-6 sm:grid-cols-3">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#4f6d5f]">Problem</p>
-              <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+              <p class="text-xs font-bold uppercase tracking-[0.06em] text-secondary">Problem</p>
+              <p class="mt-3 text-[1rem] leading-7 text-secondary">
                 Many figures still rely on default rainbows, uneven ramps, or colors that fail under labels, print, projectors, and color vision differences.
               </p>
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#4f6d5f]">Method</p>
-              <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+              <p class="text-xs font-bold uppercase tracking-[0.06em] text-secondary">Method</p>
+              <p class="mt-3 text-[1rem] leading-7 text-secondary">
                 SciPalette organizes color before the figure is made, so categorical, sequential, diverging, and neutral roles can be chosen deliberately.
               </p>
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#4f6d5f]">Tool</p>
-              <p class="mt-3 text-[1rem] leading-7 text-[rgb(33_44_51_/_0.7)]">
+              <p class="text-xs font-bold uppercase tracking-[0.06em] text-secondary">Tool</p>
+              <p class="mt-3 text-[1rem] leading-7 text-secondary">
                 Art2Pal starts from an artwork or image, but it does not simply extract dominant colors. It rebuilds atmosphere into scientific palette systems.
               </p>
             </div>
@@ -69,54 +69,54 @@ import { siteConfig } from "../lib/site";
     <section class="py-14">
       <div class="grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:items-start">
         <div class="lg:pr-4">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Visual source</p>
-          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">From Wheat Field with Cypresses to interface color.</h2>
-          <p class="mt-4 text-[1.04rem] leading-7 text-[rgb(33_44_51_/_0.72)]">
-            The website atmosphere comes from Vincent van Gogh's <span class="font-semibold text-[#212c33]">Wheat Field with Cypresses</span> (麦田与柏树), translated as roles rather than copied as a literal swatch set.
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary" id="visual-source">Visual source</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink">The original SciPalette colors.</h2>
+          <p class="mt-4 text-[1.04rem] leading-7 text-secondary">
+            The original site drew its colors from Vincent van Gogh's <span class="font-semibold text-ink">Wheat Field with Cypresses</span> (麦田与柏树), shown here with the five colors it inspired. The interface now uses neutral grays so you can judge each palette on a white background.
           </p>
         </div>
 
-        <div class="grid gap-4 border border-[#dadcd6] bg-[rgb(251_249_242_/_0.72)] p-4 lg:grid-cols-[0.96fr_1.04fr] lg:gap-5 lg:p-5">
+        <div class="grid gap-4 border border-line bg-white p-4 lg:grid-cols-[0.96fr_1.04fr] lg:gap-5 lg:p-5">
           <figure class="flex min-h-full flex-col">
-            <div class="overflow-hidden border border-[#dadcd6] bg-[#f8f5ec]">
+            <div class="overflow-hidden border border-line bg-white">
               <img
                 src="/images/van-gogh-wheat-field-with-cypresses.webp"
                 alt="Vincent van Gogh's Wheat Field with Cypresses, the original painting that inspired the SciPalette website color atmosphere"
                 class="aspect-[1.258/1] w-full object-cover"
-                loading="eager"
-                fetchpriority="high"
+                loading="lazy"
+                decoding="async"
                 width="1400"
                 height="1113"
               />
             </div>
-            <figcaption class="mt-3 border-t border-[#dadcd6] pt-3">
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.52)]">Original painting</p>
-              <p class="mt-1 flex flex-col gap-1 text-sm font-semibold leading-5 text-[rgb(33_44_51_/_0.72)] sm:flex-row sm:items-center sm:justify-between">
+            <figcaption class="mt-3 border-t border-line pt-3">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Original painting</p>
+              <p class="mt-1 flex flex-col gap-1 text-sm font-semibold leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
                 <span>Wheat Field with Cypresses</span>
                 <span>Vincent van Gogh</span>
               </p>
             </figcaption>
           </figure>
 
-          <div class="grid min-h-full gap-3 sm:auto-rows-fr sm:grid-cols-2" aria-label="SciPalette website palette roles">
-            <div class="flex min-h-28 flex-col justify-between border border-[#dadcd6] bg-[#F8F5EC] p-4">
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.52)]">Paper ground</p>
-              <p class="mt-4 font-mono text-sm font-bold text-[#212c33]">#F8F5EC</p>
+          <div class="grid min-h-full gap-3 sm:auto-rows-fr sm:grid-cols-2" aria-label="Original SciPalette colors">
+            <div class="flex min-h-28 flex-col justify-between border border-line p-4" style="background-color: #F8F5EC">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Paper ground</p>
+              <p class="mt-4 font-mono text-sm font-bold text-ink">#F8F5EC</p>
             </div>
-            <div class="flex min-h-28 flex-col justify-between border border-[#dadcd6] bg-[#4F6D5F] p-4 text-[#f8f5ec]">
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(248_245_236_/_0.76)]">Cypress green</p>
+            <div class="flex min-h-28 flex-col justify-between border border-line p-4 text-white" style="background-color: #4F6D5F">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-white">Cypress green</p>
               <p class="mt-4 font-mono text-sm font-bold">#4F6D5F</p>
             </div>
-            <div class="flex min-h-28 flex-col justify-between border border-[#dadcd6] bg-[#BFA05A] p-4 text-[#212c33]">
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(33_44_51_/_0.62)]">Muted wheat</p>
+            <div class="flex min-h-28 flex-col justify-between border border-line p-4 text-ink" style="background-color: #BFA05A">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-ink">Muted wheat</p>
               <p class="mt-4 font-mono text-sm font-bold">#BFA05A</p>
             </div>
-            <div class="flex min-h-28 flex-col justify-between border border-[#dadcd6] bg-[#6F8792] p-4 text-[#f8f5ec]">
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(248_245_236_/_0.78)]">Blue-gray air</p>
+            <div class="flex min-h-28 flex-col justify-between border border-line p-4 text-black" style="background-color: #6F8792">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-black">Blue-gray air</p>
               <p class="mt-4 font-mono text-sm font-bold">#6F8792</p>
             </div>
-            <div class="flex min-h-28 flex-col justify-between border border-[#dadcd6] bg-[#212C33] p-4 text-[#f8f5ec] sm:col-span-2">
-              <p class="text-xs font-bold uppercase tracking-[0.12em] text-[rgb(248_245_236_/_0.74)]">Figure ink</p>
+            <div class="flex min-h-28 flex-col justify-between border border-line p-4 text-white sm:col-span-2" style="background-color: #212C33">
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-white">Figure ink</p>
               <p class="mt-4 font-mono text-sm font-bold">#212C33</p>
             </div>
           </div>
@@ -124,16 +124,16 @@ import { siteConfig } from "../lib/site";
       </div>
     </section>
 
-    <section class="border-y border-[#dadcd6] py-16">
+    <section class="border-y border-line py-16">
       <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
         <div class="flex justify-center lg:justify-start">
           <SiteMark class="h-64 w-64 sm:h-72 sm:w-72 lg:h-80 lg:w-80" />
         </div>
 
         <div class="lg:ml-auto lg:max-w-2xl lg:text-right">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Logo system</p>
-          <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33] sm:text-5xl">A small mark for color as evidence.</h2>
-          <p class="mt-5 text-[1.08rem] leading-8 text-[rgb(33_44_51_/_0.72)]">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Logo system</p>
+          <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink sm:text-5xl">A small mark for color as evidence.</h2>
+          <p class="mt-5 text-[1.08rem] leading-8 text-secondary">
             The SciPalette mark condenses the same visual source into a figure-like symbol. Four ordered vertical forms read as palette bars, the cypress becomes the final upright mark, and the small curve in the upper left keeps the identity tied to data, comparison, and figure-making rather than decoration alone.
           </p>
         </div>
@@ -142,32 +142,32 @@ import { siteConfig } from "../lib/site";
 
     <section class="grid gap-8 py-14 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#4f6d5f]">Author and project</p>
-        <h2 class="font-display mt-3 text-4xl font-bold leading-tight text-[#212c33]">Built by a researcher who also cares how figures are read.</h2>
+        <p class="text-xs font-bold uppercase tracking-[0.1em] text-secondary">Author and project</p>
+        <h2 class="mt-3 text-2xl font-semibold leading-tight text-ink">Built by a researcher who also cares how figures are read.</h2>
       </div>
       <div class="grid gap-6 md:grid-cols-2">
-        <article class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.72)] p-6">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Author</p>
-          <h3 class="font-display mt-3 text-3xl font-bold text-[#212c33]">Zhouyue Zhu</h3>
-          <p class="mt-4 text-[1.02rem] leading-7 text-[rgb(33_44_51_/_0.72)]">
+        <article class="border border-line bg-white p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Author</p>
+          <h3 class="mt-3 text-2xl font-semibold text-ink">Zhouyue Zhu</h3>
+          <p class="mt-4 text-[1.02rem] leading-7 text-secondary">
             Zhouyue Zhu is a Biomedical Informatics student at the ZJU-UoE Institute. His work sits between bioinformatics, visual communication, photography, and the practical problem of making complex results easier to see.
           </p>
-          <a href="https://www.fantasticjoe.com/" class="mt-5 inline-flex text-sm font-bold text-[#4f6d5f] hover:text-[#212c33]">
+          <a href="https://www.fantasticjoe.com/" class="mt-5 inline-flex text-sm font-bold text-secondary hover:text-ink">
             Visit fantasticjoe.com
           </a>
         </article>
 
-        <article class="border border-[#dadcd6] bg-[rgb(251_249_242_/_0.72)] p-6">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Open project</p>
-          <h3 class="font-display mt-3 text-3xl font-bold text-[#212c33]">A lightweight front-end resource.</h3>
-          <p class="mt-4 text-[1.02rem] leading-7 text-[rgb(33_44_51_/_0.72)]">
+        <article class="border border-line bg-white p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Open project</p>
+          <h3 class="mt-3 text-2xl font-semibold text-ink">A lightweight front-end resource.</h3>
+          <p class="mt-4 text-[1.02rem] leading-7 text-secondary">
             The library is built for UMAP, t-SNE, heatmaps, bar plots, sequential ramps, diverging scales, and colorblind-aware figure design. It stays close to the browser and avoids accounts, databases, and unnecessary infrastructure.
           </p>
           <div class="mt-5 flex flex-wrap gap-3">
-            <a href="/art2pal/" class="inline-flex text-sm font-bold text-[#4f6d5f] hover:text-[#212c33]">
+            <a href="/art2pal/" class="inline-flex text-sm font-bold text-secondary hover:text-ink">
               Open Art2Pal
             </a>
-            <a href={siteConfig.repositoryUrl} class="inline-flex text-sm font-bold text-[#4f6d5f] hover:text-[#212c33]">
+            <a href={siteConfig.repositoryUrl} class="inline-flex text-sm font-bold text-secondary hover:text-ink">
               View GitHub
             </a>
           </div>

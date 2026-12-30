@@ -6,7 +6,7 @@ const palette = {
   category: "categorical",
   colors: ["#BC3C29", "#0072B5", "#E18727", "#20854E", "#7876B1", "#6F99AD", "#FFDC91", "#EE4C97"],
   recommendedFor: ["bar", "line", "scatter", "boxplot", "umap"],
-  tags: ["publication", "categorical", "multi-group", "lcpmgh", "journal"],
+  tags: ["clinical", "publication", "categorical", "multi-group", "lcpmgh", "journal"],
   background: "white",
   source: "ggsci R package — lcpmgh/colors"
 } satisfies PaletteSource;

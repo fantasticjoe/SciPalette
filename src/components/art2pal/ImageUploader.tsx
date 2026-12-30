@@ -44,18 +44,18 @@ export function ImageUploader({ previewUrl, isBusy, statusLabel, error, imageInf
   };
 
   return (
-    <section className="sp-panel sp-lift rounded-lg p-5">
+    <section className="sp-panel rounded-lg p-5">
       <div className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Local image input</p>
-        <h2 className="font-display mt-1 text-3xl font-bold tracking-[-0.02em] text-[#212c33]">Upload artwork</h2>
-        <p className="mt-1 text-sm leading-6 text-[rgb(33_44_51_/_0.68)]">Image processing stays in this browser tab. Nothing is uploaded or stored.</p>
+        <p className="text-xs font-bold uppercase tracking-[0.08em] text-secondary">Local image input</p>
+        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink">Upload artwork</h2>
+        <p className="mt-1 text-sm leading-6 text-secondary">Image processing stays in this browser tab. Nothing is uploaded or stored.</p>
       </div>
 
       <label
         className={`flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed p-4 text-center transition-colors ${
           isDragging
-            ? "border-[#4f6d5f] bg-[rgb(122_158_141_/_0.18)]"
-            : "border-[rgb(79_109_95_/_0.3)] bg-[rgb(251_249_242_/_0.72)] hover:bg-[rgb(122_158_141_/_0.1)]"
+            ? "border-accent bg-tint"
+            : "border-edge bg-white hover:bg-tint"
         }`}
         onDragOver={(event) => {
           event.preventDefault();
@@ -83,12 +83,12 @@ export function ImageUploader({ previewUrl, isBusy, statusLabel, error, imageInf
           <img src={previewUrl} alt="Uploaded artwork preview" className="max-h-80 w-full rounded-md object-contain" />
         ) : (
           <span className="flex flex-col items-center gap-3">
-            <ImageUp className="h-10 w-10 text-[#4f6d5f]" aria-hidden="true" />
-            <span className="font-display text-2xl font-bold text-[#212c33]">Choose, drop, or paste an artwork image</span>
-            <span className="max-w-sm text-sm leading-6 text-[rgb(33_44_51_/_0.64)]">
+            <ImageUp className="h-10 w-10 text-accent" aria-hidden="true" />
+            <span className="text-xl font-semibold text-ink">Choose, drop, or paste an artwork image</span>
+            <span className="max-w-sm text-sm leading-6 text-muted">
               PNG, JPEG, or WebP. Drag &amp; drop or paste from the clipboard also works. Large files are resized before sampling.
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[rgb(33_44_51_/_0.5)]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
               <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
               Ctrl/Cmd + V
             </span>
@@ -98,14 +98,14 @@ export function ImageUploader({ previewUrl, isBusy, statusLabel, error, imageInf
 
       <div className="mt-4 min-h-6">
         {isBusy ? (
-          <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#4f6d5f]">
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-secondary">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             {statusLabel}
           </p>
         ) : (
-          <p className="text-sm font-medium text-[rgb(33_44_51_/_0.6)]">{imageInfo ?? statusLabel}</p>
+          <p className="text-sm font-medium text-muted">{imageInfo ?? statusLabel}</p>
         )}
-        {error && <p className="mt-2 text-sm font-semibold text-[#9a3f35]">{error}</p>}
+        {error && <p className="mt-2 text-sm font-semibold text-danger">{error}</p>}
       </div>
     </section>
   );

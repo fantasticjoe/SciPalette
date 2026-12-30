@@ -15,9 +15,9 @@ export function ExportPanel({ colors, palette, format, onFormatChange, onCopy }:
   const inputId = `art2pal-export-${colors.join("-").replaceAll("#", "")}`;
 
   return (
-    <div className="mt-4 min-w-0 border-t border-[#dadcd6] pt-4">
+    <div className="mt-4 min-w-0 border-t border-line pt-4">
       <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <label className="w-full text-xs font-bold uppercase tracking-[0.14em] text-[rgb(33_44_51_/_0.58)] sm:w-auto" htmlFor={inputId}>
+        <label className="w-full text-xs font-bold uppercase tracking-[0.06em] text-muted sm:w-auto" htmlFor={inputId}>
           Export format
           <select
             id={inputId}
@@ -38,7 +38,7 @@ export function ExportPanel({ colors, palette, format, onFormatChange, onCopy }:
           Copy palette
         </button>
       </div>
-      <pre className="max-h-44 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-md border border-[#dadcd6] bg-[rgb(33_44_51_/_0.04)] p-3 text-xs leading-5 text-[#212c33]">
+      <pre className="max-h-44 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-md border border-line bg-line p-3 text-xs leading-5 text-ink">
         <code>{output}</code>
       </pre>
     </div>

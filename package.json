@@ -27,26 +27,31 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "audit:palettes": "tsc -p tsconfig.test.json && node .tmp/art2pal-tests/scripts/audit-palettes.js",
-    "test": "tsc -p tsconfig.test.json && node --test .tmp/art2pal-tests/tests/*.test.js",
-    "typecheck": "tsc --noEmit"
+    "audit:palettes": "tsc -p tsconfig.test.json && node .tmp/tests/scripts/audit-palettes.js",
+    "analyze:preferences": "tsc -p tsconfig.test.json && node scripts/analyze-preferences.mjs",
+    "test": "tsc -p tsconfig.test.json && node --test .tmp/tests/tests/*.test.js",
+    "typecheck": "astro check && tsc --noEmit",
+    "test:build": "node --test tests/build.test.mjs",
+    "sync:catalog": "node scripts/sync-catalog.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/react": "^5",
     "astro": "^5",
-    "clsx": "^2.1.1",
     "d3": "^7.9.0",
     "lucide-react": "^1.16.0",
     "react": "19.2.4",
-    "tailwind-merge": "^3.6.0"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.0",
-    "@tailwindcss/vite": "^4",
     "@types/d3": "^7.4.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "parse5": "^7.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

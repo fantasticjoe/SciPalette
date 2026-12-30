@@ -8,6 +8,7 @@ tools are registered with the MCP server, and that each returns sensible data.
 Run locally:  pip install mcp && python3 smoke_test.py
 Exits non-zero on any failure (used by CI).
 """
+import asyncio
 import os
 import re
 import sys
@@ -38,6 +39,21 @@ check(all(isinstance(r.get("colors"), list) and r["colors"] for r in rec), "reco
 g = server.get_palette("Okabe-Ito", fmt="python")
 check(len(g["colors"]) >= 8 and all(HEX.match(c) for c in g["colors"]), "get_palette should return valid hex colors")
 check("prop_cycle" in g.get("code", ""), "get_palette python format should emit matplotlib code")
+check(server.get_palette("NEJM style · Survival curves")["colors"] == ["#003C69", "#D56937"],
+      "get_palette should resolve the new journal designs")
+check(len(server.get_palette("Scientific colour maps · batlow")["colors"]) == 9,
+      "get_palette should resolve sampled scientific colour maps")
+check(len(server.get_palette("cmocean · thermal")["colors"]) == 9,
+      "get_palette should resolve oceanographic color maps")
+check(server.get_palette("Petroff cycle 6")["colors"][0] == "#5790FC",
+      "get_palette should retain the published cycle order")
+check(server.get_palette("Mulberry & jade")["colors"] == ["#520421", "#009495"],
+      "get_palette should preserve Figure Studies group order")
+check(server.get_palette("Slate & clay")["colors"] == ["#32405B", "#9D7368"],
+      "get_palette should preserve Muted Journals group order")
+
+check(server.get_palette("Gauge stations")["colors"] == ["#182553", "#1F5E58", "#AB8748"],
+      "get_palette should use the redesigned Figure Notes values")
 
 # list_palettes filter
 lst = server.list_palettes(category="diverging", colorblind_safe=True, limit=5)
@@ -58,14 +74,9 @@ try:
 except Exception:
     pass
 
-# tools registered with the MCP server (best effort across mcp versions)
-try:
-    import asyncio
-
-    tool_names = {t.name for t in asyncio.run(server.mcp.list_tools())}
-    check(EXPECTED_TOOLS <= tool_names, f"MCP server should register {sorted(EXPECTED_TOOLS)} (got {sorted(tool_names)})")
-except Exception as exc:  # pragma: no cover - introspection API varies by version
-    print(f"note: could not introspect registered tools ({exc}); function checks still ran")
+# A failed registration must fail CI even when direct calls work.
+tool_names = {t.name for t in asyncio.run(server.mcp.list_tools())}
+check(EXPECTED_TOOLS <= tool_names, f"MCP server should register {sorted(EXPECTED_TOOLS)} (got {sorted(tool_names)})")
 
 if failures:
     print("MCP smoke test FAILED:")

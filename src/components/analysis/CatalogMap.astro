@@ -1,0 +1,139 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import study from "../../data/preference-study.json";
+import { profiles } from "../../lib/palette-profiles";
+import { catalogProfiles } from "../../lib/catalog-analysis";
+
+const groups = profiles.map((profile, index) => {
+  const rows = catalogProfiles.filter(p => p.cluster === profile.value).sort((a, b) => a.distance - b.distance);
+  return { ...profile, rows, nearest: rows[0], center: study.reference.model.centers[index] };
+});
+const x = (l: number) => +(55 + 560 * (l - 0.3) / 0.7).toFixed(1);
+const y = (c: number) => +(325 - 300 * c / 0.3).toFixed(1);
+const score = study.reference.silhouettes[3].toFixed(3);
+---
+
+<section id="clusters" class="study-section" aria-labelledby="cluster-title">
+  <h2 id="cluster-title" class="text-3xl font-semibold">A map of {catalogProfiles.length} library palettes</h2>
+  <p class="mt-3 max-w-3xl leading-7 text-secondary">
+    Each dot represents a palette. K-means groups similar palettes by five features. This view plots two of them.
+    Points can overlap because the model also considers lightness range, variation in chroma and the mix of hues.
+  </p>
+  <div class="mt-6 grid items-center gap-9 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+    <figure class="min-w-0">
+      <div class="mb-3 flex flex-wrap items-center gap-1.5 text-sm font-semibold" hidden data-map-controls role="group" aria-label="Highlight a color profile">
+        <button type="button" class="profile-toggle" data-focus="all" aria-pressed="true">All</button>
+        {groups.map(g => (
+          <button type="button" class="profile-toggle" data-focus={g.value} aria-pressed="false">
+            <span class="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: g.color }}></span>
+            {g.label}
+          </button>
+        ))}
+      </div>
+      <p class="mt-5 text-sm font-medium text-secondary">Mean chroma</p>
+      <svg viewBox="0 0 636 370" role="img" aria-labelledby="map-title map-desc" class="w-full" id="catalog-map">
+        <title id="map-title">Mean lightness and chroma of SciPalette palettes</title>
+        <desc id="map-desc">{groups.map(g => g.label + " has " + g.rows.length + " palettes.").join(" ")} Open each profile to explore its members.</desc>
+        {[0, 0.1, 0.2, 0.3].map(n => (
+          <g>
+            <line x1="55" x2="615" y1={y(n)} y2={y(n)} stroke="#dedede" />
+            <text x="41" y={y(n)+6} text-anchor="end">{n.toFixed(1)}</text>
+          </g>
+        ))}
+        {[0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1].map(n => (
+          <g>
+            <line x1={x(n)} x2={x(n)} y1="25" y2="325" stroke="#ededed" />
+            <text x={x(n)} y="354" text-anchor="middle">{n.toFixed(1)}</text>
+          </g>
+        ))}
+        {groups.map(g => (
+          <g data-group={g.value} fill={g.color} fill-opacity="0.58">
+            {g.rows.map(p => <circle data-point={p.id} cx={x(p.features.lightness)} cy={y(p.features.chroma)} r="3.3"><title>{p.name}</title></circle>)}
+            <circle cx={x(g.center.lightness)} cy={y(g.center.chroma)} r="8" stroke="white" stroke-width="2.5" fill-opacity="1" />
+          </g>
+        ))}
+      </svg>
+      <p class="text-center text-sm font-medium text-secondary">Mean lightness</p>
+      <figcaption class="mt-4 text-sm leading-6 text-muted" aria-live="polite" data-map-caption>
+        The larger points show the group centers. The three profiles overlap (silhouette {score}). These are descriptions of style, without a popularity ranking.
+      </figcaption>
+    </figure>
+    <ul class="divide-y divide-line">
+      {groups.map(g => (
+        <li class="py-5 first:pt-0 last:pb-0">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg font-semibold flex items-center gap-2">
+              <span class="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: g.color }}></span>
+              {g.label}
+            </h3>
+            <a class="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-accent-strong hover:underline" href={`/palettes/?profile=${g.value}`}>
+              {g.rows.length} palettes <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <p class="mt-1 text-sm leading-6 text-secondary">{g.description}</p>
+          <a class="group mt-3 block" href={`/palettes/${g.nearest.id}/`}>
+            <div class="flex h-11 overflow-hidden rounded-md">
+              {g.nearest.colors.map(color => <span class="flex-1" style={{ backgroundColor: color }} title={color}></span>)}
+            </div>
+            <p class="mt-1.5 text-sm text-muted">Closest to center · <span class="font-medium text-ink group-hover:underline">{g.nearest.name}</span></p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <details class="mt-7 border-t border-line pt-4 text-sm">
+    <summary class="font-semibold text-accent-strong">Compare all five features at the group centers</summary>
+    <div class="overflow-x-auto">
+      <table class="mt-3 w-full text-left tabular-nums">
+        <thead><tr>
+          {["Color profile", "Mean lightness", "Mean chroma", "Lightness range", "Chroma SD", "Hue spread"].map(label => <th scope="col">{label}</th>)}
+        </tr></thead>
+        <tbody>
+          {groups.map(({label, center}) => (
+            <tr>
+              <th scope="row">{label}</th>
+              {[center.lightness, center.chroma, center.span, center.chromaSD, center.hueSpread].map(value => <td>{value.toFixed(3)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style is:global>
+  #clusters .profile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid var(--color-line);
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.4rem;
+  }
+  #clusters .profile-toggle[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-surface); }
+  #catalog-map text { fill: var(--color-muted); font-size: 17px; font-variant-numeric: tabular-nums; }
+  #catalog-map [data-group].dimmed { opacity: 0.09; pointer-events: none; }
+  #clusters th, #clusters td { border-top: 1px solid var(--color-line); padding: 0.6rem; }
+  #clusters th { font-weight: 600; }
+</style>
+
+<script>
+  const map = document.getElementById("clusters")!;
+  const controls = map.querySelector<HTMLElement>("[data-map-controls]")!;
+  const caption = map.querySelector<HTMLElement>("[data-map-caption]")!;
+  const overview = caption.textContent;
+  controls.hidden = false;
+  controls.querySelectorAll<HTMLButtonElement>("button").forEach(button => {
+    button.addEventListener("click", () => {
+      const group = button.dataset.focus;
+      controls.querySelectorAll("button").forEach(other => other.setAttribute("aria-pressed", String(button === other)));
+      map.querySelectorAll<SVGGElement>("[data-group]").forEach(points => {
+        points.classList.toggle("dimmed", group !== "all" && group !== points.dataset.group);
+        if (group === points.dataset.group) {
+          caption.textContent = `${button.textContent?.trim()} · ${points.querySelectorAll("[data-point]").length} highlighted palettes. The larger dot shows their center.`;
+        }
+      });
+      if (group === "all") caption.textContent = overview;
+    });
+  });
+</script>

@@ -1,0 +1,359 @@
+---
+import { ArrowLeft, ArrowUpRight, Copy, Download } from "lucide-react";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { colorVisionModes } from "../../../../lib/color-vision";
+import { generateHexList } from "../../../../lib/palette-format";
+import { evaluatePaletteQuality } from "../../../../lib/palette-quality";
+import { byBatch, mutedLimits, referenceBatches, referencePalettes as items, referencePath, swatchRows } from "../../../../lib/reference-palettes";
+import { scenarioOptions } from "../../../../lib/research";
+
+const batches = referenceBatches.map(batch => ({ batch, items: byBatch(batch) }));
+const figures = items.filter(p => p.origin === "paper");
+const papers = new Set(figures.map(p => p.source.doi)).size;
+const umapCount = figures.filter(p => p.umap).length;
+const minimumCounts = [10, 15, 20, 30];
+const counts = [...new Set(items.map(p => p.colors.length))].sort((a, b) => a - b);
+const lowCount = items.filter(p => p.lowChroma).length;
+const mutedCount = items.filter(p => p.muted).length;
+const uses = new Map(scenarioOptions.map(({ value, label }) => [value, label]));
+const scales = { categorical: "Categorical", sequential: "Sequential", diverging: "Diverging" };
+---
+
+<BaseLayout
+  title={`Collected palettes – ${items.length} scientific color palettes for UMAP and more | SciPalette`}
+  description="Find UMAP palettes with up to 36 colors from published figures and browse Xiaohongshu collections. Check small points, follow DOIs and download HEX values."
+>
+  <main id="collection" class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+    <header class="grid items-end gap-4 py-6 sm:py-9 lg:grid-cols-[1fr_auto]">
+      <div>
+        <a class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline" href="/research/figure-notes/">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Figure Notes
+        </a>
+        <h1 class="mt-2 text-4xl font-semibold sm:text-5xl">Collected palettes</h1>
+        <p class="mt-3 max-w-2xl leading-6 text-secondary sm:text-lg sm:leading-7">
+          {figures.length} palettes from {papers} papers, including
+          <a href={referencePath + "?batch=3&umap=1"} class="whitespace-nowrap text-accent-strong underline">{umapCount} used in UMAP plots</a>,
+          plus {items.length - figures.length} from Xiaohongshu.
+          <a class="whitespace-nowrap text-accent-strong underline" href="#selection">How we selected them</a>
+        </p>
+      </div>
+      <div id="downloads" data-root={referencePath} class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold lg:max-w-72">
+        <p class="w-full text-muted" id="export-count">Download all {items.length} palettes</p>
+        <a href={referencePath + "swatches.svg"} class="sp-button-primary px-4 py-3" download="SciPalette-Collected.svg">
+          <Download className="h-4 w-4" aria-hidden="true" /> Swatch sheet
+        </a>
+        <a href={referencePath + "palettes.csv"} class="text-accent-strong underline" download="SciPalette-Collected.csv">CSV</a>
+        <a href={referencePath + "palettes.json"} class="text-accent-strong underline" download="SciPalette-Collected.json">JSON</a>
+      </div>
+    </header>
+
+    <div id="collection-tools" class="border-y border-line bg-white py-3 text-sm md:sticky md:top-0 md:z-10">
+      <div class="grid grid-cols-2 gap-2 md:grid-cols-[1.5fr_1.3fr_1fr_1fr_1fr] lg:gap-3">
+        <input id="search-sets" type="search" class="sp-control col-span-2 h-10 px-3 md:col-span-1"
+          aria-label="Search collected palettes" placeholder="Name, DOI, author or HEX" />
+        <select aria-label="Research use" data-filter="scenario" class="sp-control h-10 px-2">
+          {scenarioOptions.map(use => <option value={use.value}>{use.label}</option>)}
+        </select>
+        <select aria-label="Scale type" data-filter="scale" class="sp-control h-10 px-2">
+          <option value="all">All scales</option>
+          {Object.entries(scales).map(([key, label]) => <option value={key}>{label}</option>)}
+        </select>
+        <select aria-label="Color count" id="size" class="sp-control h-10 px-2">
+          <option value="all">Any count</option>
+          <optgroup label="At least">
+            {minimumCounts.map(n => <option value={n + "+"}>{n}+ colors</option>)}
+          </optgroup>
+          <optgroup label="Exact count">
+            {counts.map(n => <option value={n}>{n} colors</option>)}
+          </optgroup>
+        </select>
+        <select aria-label="Preview" id="preview-mode" class="sp-control h-10 px-2">
+          {colorVisionModes.map(mode => <option value={mode.id}>{mode.label}</option>)}
+          <option value="grayscale">Grayscale</option>
+        </select>
+      </div>
+      <div class="mt-2 grid grid-cols-2 items-center gap-2 sm:grid-cols-3 lg:mt-3 lg:grid-cols-[10rem_10rem_13rem_1fr] lg:gap-3">
+        <select aria-label="Collection batch" id="batch" data-filter="batch" class="sp-control h-10 min-w-0 px-2">
+          <option value="all" data-total={items.length} data-low={lowCount} data-muted={mutedCount}>All batches ({items.length})</option>
+          {batches.map(({ batch, items: sets }) => (
+            <option value={batch} data-total={sets.length} data-low={sets.filter(p => p.lowChroma).length}
+              data-muted={sets.filter(p => p.muted).length}>
+              {batch === 3 ? "3 · Papers" : "Batch " + batch} ({sets.length})
+            </option>
+          ))}
+        </select>
+        <select aria-label="Source type" data-filter="origin" class="sp-control h-10 max-w-full px-2">
+          <option value="all">All sources</option>
+          <option value="paper">Paper figures</option>
+          <option value="research">Research posts</option>
+          <option value="design">Design palettes</option>
+        </select>
+        <select aria-label="Color intensity" id="intensity" class="sp-control col-span-2 h-10 min-w-0 px-2 sm:col-span-1">
+          <option value="all">All intensities</option>
+          <option value="low">Low mean chroma ({lowCount})</option>
+          <option value="muted">Muted throughout ({mutedCount})</option>
+        </select>
+        <div class="col-span-full flex flex-wrap items-center gap-x-3 gap-y-2 lg:col-span-1 xl:gap-x-5">
+          <label class="flex items-center gap-2">
+            <input id="umap" type="checkbox" class="size-4 accent-accent-strong" /> UMAP only
+          </label>
+          <label class="flex items-center gap-2">
+            <input id="show-hex" type="checkbox" class="size-4 accent-accent-strong" /> Show HEX
+          </label>
+          <button type="button" id="reset-sets" class="font-semibold text-accent-strong hover:underline">Reset filters</button>
+          <output aria-live="polite" class="ml-auto tabular-nums text-muted">{items.length} palettes</output>
+        </div>
+      </div>
+    </div>
+
+    <div id="empty-sets" class="py-10 text-center text-secondary" hidden>
+      No palettes match. Clear a filter or try a different color.
+    </div>
+    <div id="sets" class="my-7 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(p => {
+        const report = evaluatePaletteQuality(p);
+        const figure = p.origin === "paper" ? p : undefined;
+        const rows = swatchRows(p.colors);
+        const contrast = report.checks.find(check => check.key === "background");
+        const surface = p.background === "dark" ? "charcoal" : "white";
+        const even = p.colors.length % 2 === 0;
+        const mid = Math.ceil(p.colors.length / 2);
+        const scale = p.category === "sequential" && p.colors.length === 2
+          ? "Gradient endpoints" : scales[p.category];
+        const guide = contrast
+          ? `Min. ${contrast.value} on ${surface}`
+          : p.category === "diverging"
+          ? (even ? `Zero between stops ${mid} and ${mid + 1}` : `Zero at stop ${mid}`)
+          : report.lightness[0] < report.lightness.at(-1)! ? "Dark to light" : "Light to dark";
+        return (
+          <article id={p.id} data-study data-batch={p.batch} data-origin={p.origin} data-scenario={p.scenario} data-scale={p.category}
+            data-umap={figure?.umap ? "true" : undefined} data-size={p.colors.length} data-low={String(p.lowChroma)} data-muted={String(p.muted)} aria-labelledby={"name-" + p.id}
+            style={p.colors.map((hex, i) => `--swatch-${i}:${hex}`).join(";")} class="min-w-0">
+            <div class="flex h-24 flex-col overflow-hidden rounded-lg ring-1 ring-inset ring-black/5" aria-hidden="true">
+              {rows.map((colors, row) => (
+                <div class="flex flex-1">
+                  {colors.map((hex, col) =>
+                    <span class="flex-1" title={hex} data-color={hex} style={{ backgroundColor: `var(--swatch-${row * rows[0].length + col})` }}></span>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <h2 class="text-lg font-semibold" id={"name-" + p.id}>{p.name}</h2>
+              <button type="button" data-copy aria-label={`Copy HEX for ${p.name}`}
+                class="flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline">
+                <Copy className="h-4 w-4" aria-hidden="true" /> Copy HEX
+              </button>
+            </div>
+            <p class="text-sm leading-6 text-secondary">
+              {figure?.umap ? "UMAP" : uses.get(p.scenario)} · {p.colors.length} colors{p.muted ? " · Muted" : p.lowChroma ? " · Low mean chroma" : ""}
+            </p>
+            {figure ? (
+              <a class="text-sm leading-6 text-accent-strong hover:underline" href={figure.source.url}
+                target="_blank" rel="noreferrer" data-citation>
+                {figure.source.journal} · {figure.position.split(" · ")[0]}
+                <ArrowUpRight className="inline h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <p class="text-sm leading-6 text-muted">{scale} · {guide}</p>
+            )}
+            <span role="status" class="block text-sm text-accent-strong"></span>
+            <code class="mt-1 block select-all text-sm leading-6">{generateHexList(p.colors)}</code>
+            {figure && (
+              <details data-clusters class="mt-1 text-sm leading-6">
+                <summary class="w-fit py-1 font-medium text-accent-strong hover:underline">Preview {p.colors.length} groups</summary>
+                <canvas width="0" height="0" class="w-full bg-white" role="img" aria-label={`Numbered point clouds for ${p.name}, in swatch order`}></canvas>
+                <p class="text-xs text-muted">Synthetic points numbered in swatch order.</p>
+              </details>
+            )}
+            <details data-checks class="mt-1 text-sm leading-6">
+              <summary class="w-fit py-1 font-medium text-accent-strong hover:underline">
+                Source and checks{figure?.quality === "review" && <span class="font-normal text-secondary"> · Review</span>}
+              </summary>
+              <div class="mt-1 border-l-2 border-line pl-3 text-secondary">
+                {figure ? (
+                  <div data-citation>
+                    <p>{p.source.author} · {figure.source.year} · {p.position}</p>
+                    <a href={p.source.url} class="text-accent-strong underline" rel="noreferrer" target="_blank">{p.source.title}</a>
+                    <p class="break-words">DOI {figure.source.doi}</p>
+                    <a href={`https://pmc-oa-opendata.s3.amazonaws.com/${figure.source.pmcid}.1/${figure.source.pmcid}.1.pdf#page=${figure.page}`}
+                      class="text-accent-strong underline" rel="noreferrer" target="_blank">
+                      Open PDF · p. {figure.page}
+                    </a>
+                  </div>
+                ) : (
+                  <>
+                    <p class="text-muted">Batch {p.batch} · {p.origin === "research" ? "Research post" : "Design palette"}</p>
+                    <a href={p.source.url} lang="zh-CN" class="text-accent-strong underline" rel="noreferrer" target="_blank">
+                      {p.source.title} <ArrowUpRight className="inline h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <p><span lang="zh-CN">{p.source.author}</span> · {p.position}</p>
+                  </>
+                )}
+                <dl class="mt-2 tabular-nums">
+                  {report.checks.slice(1).map(check => (
+                    <div class="mt-1 grid grid-cols-[1fr_auto] gap-x-2">
+                      <dt>{check.label}</dt><dd>{check.value}</dd>
+                      {!check.pass && <dd class="col-span-2 text-muted">{check.hint}</dd>}
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </details>
+            {figure && (
+              <p class="text-sm leading-5 text-muted">
+                {guide}{figure.flags.includes("background") ? " · Outline pale points" : ""}
+                {(figure.flags.includes("separation") || figure.flags.includes("simulation")) && " · Label similar groups"}
+              </p>
+            )}
+          </article>
+        );
+      })}
+    </div>
+    <section class="scroll-mt-36 border-t border-line pt-8" id="selection">
+      <h2 class="text-2xl font-semibold">How we selected these palettes</h2>
+      <div class="mt-4 grid gap-5 leading-7 text-secondary md:grid-cols-3">
+        <p>
+          We read vector colors from legends and keyed bars in paper PDFs, in source order. We rounded each sRGB channel to 8 bits.
+          Publishing can change the colors in the authors’ plotting code. The UMAP filter includes only sets used in a published UMAP.
+          We transcribed the other sets from HEX or RGB labels on Xiaohongshu, which may require sign-in.
+        </p>
+        <p>
+          We screened for near duplicates across references and the <a class="text-accent-strong underline" href="/palettes/">catalog</a>.
+          Review flags mark close pairs, gaps under color vision simulation or contrast below 3:1 for points on white.
+          Paper references retain those colors. Label clusters directly and check the plot at print size.
+          For ramps we checked lightness order, spacing and midpoint balance.
+        </p>
+        <p>
+          Low mean chroma caps the average OKLCH chroma at {mutedLimits.mean}. Muted throughout also limits
+          every color to {mutedLimits.peak} chroma and {mutedLimits.saturation * 100}% HSL saturation.
+          Names and research uses are our suggestions. Journal names in post titles describe the authors’ references.
+          <a href="/credits/#collected-palettes" class="text-accent-strong underline">See all credits</a>.
+        </p>
+      </div>
+      <p class="mt-5 text-sm text-muted">Vision previews affect swatches and point clouds. Copies keep the original HEX values. Downloads include the entire selected batch.</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  #collection [hidden] { display: none; }
+  @media (scripting: none) {
+    #collection-tools, [data-copy], [data-clusters] { display: none; }
+  }
+  @media screen and (scripting: enabled) {
+    #collection:not([data-hex]) code:not([data-manual]) { display: none; }
+  }
+  @media print {
+    #collection-tools, [data-copy], [data-clusters] { display: none; }
+    article { break-inside: avoid; print-color-adjust: exact; }
+  }
+</style>
+
+<script>
+  import { bindClusterPreviews } from "../../../../lib/cluster-preview";
+  import { bindStudySwatches } from "../../../../lib/study-swatches";
+
+  const root = document.querySelector<HTMLElement>("#collection")!;
+  const tools = root.querySelector<HTMLElement>("#collection-tools")!;
+  const search = tools.querySelector<HTMLInputElement>("#search-sets")!;
+  const filters = Array.from(tools.querySelectorAll<HTMLSelectElement>("[data-filter]"));
+  const umap = tools.querySelector<HTMLInputElement>("#umap")!;
+  const size = tools.querySelector<HTMLSelectElement>("#size")!;
+  const batch = tools.querySelector<HTMLSelectElement>("#batch")!;
+  const downloads = root.querySelector<HTMLElement>("#downloads")!;
+  const intensity = tools.querySelector<HTMLSelectElement>("#intensity")!;
+  const hex = tools.querySelector<HTMLInputElement>("#show-hex")!;
+  const count = tools.querySelector("output")!;
+  const empty = root.querySelector<HTMLElement>("#empty-sets")!;
+  const grid = root.querySelector<HTMLElement>("#sets")!;
+  const items = Array.from(grid.querySelectorAll("article"), card => ({
+    card,
+    terms: Array.from(card.querySelectorAll("h2, code, [lang], [data-citation]"), node => node.textContent).join(" ").toLowerCase(),
+  }));
+
+  function showBatch() {
+    const { total, low, muted } = batch.selectedOptions[0].dataset;
+    const all = batch.value === "all";
+    const folder = all ? "" : "batch-" + batch.value + "/";
+    const title = all ? "all " + total + " palettes" : "batch " + batch.value + " · " + total + " palettes";
+    downloads.querySelector("#export-count")!.textContent = "Download " + title;
+    for (const link of downloads.querySelectorAll<HTMLAnchorElement>("a[download]")) {
+      const file = link.pathname.split("/").at(-1)!;
+      link.href = downloads.dataset.root! + folder + file;
+      link.download = (all ? "SciPalette-Collected" : "SciPalette-Batch-" + batch.value) + "." + file.split(".").at(-1);
+    }
+    intensity.options[1].text = "Low mean chroma (" + low + ")";
+    intensity.options[2].text = "Muted throughout (" + muted + ")";
+    const url = new URL(location.href);
+    if (all) url.searchParams.delete("batch");
+    else url.searchParams.set("batch", batch.value);
+    if (umap.checked) url.searchParams.set("umap", "1");
+    else url.searchParams.delete("umap");
+    if (size.value.endsWith("+")) url.searchParams.set("min", size.value.slice(0, -1));
+    else url.searchParams.delete("min");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
+
+  function filterSets() {
+    const query = search.value.trim().toLowerCase();
+    const minimum = size.value.endsWith("+") ? Number(size.value.slice(0, -1)) : 0;
+    let visible = 0;
+    for (const { card, terms } of items) {
+      card.hidden = !terms.includes(query)
+        || (umap.checked && card.dataset.umap !== "true")
+        || (minimum ? Number(card.dataset.size) < minimum : size.value !== "all" && card.dataset.size !== size.value)
+        || (intensity.value !== "all" && card.dataset[intensity.value] !== "true")
+        || filters.some(select => select.value !== "all" && select.value !== card.dataset[select.dataset.filter!]);
+      if (!card.hidden) visible++;
+    }
+    count.value = visible + (visible === 1 ? " palette" : " palettes");
+    empty.hidden = visible !== 0;
+  }
+
+  function refreshResults() {
+    filterSets();
+    if (tools.getBoundingClientRect().top <= 0) {
+      const target = visibleTop();
+      if (target < -1) window.scrollBy(0, target);
+    }
+  }
+
+  function visibleTop() {
+    return (empty.hidden ? grid : empty).getBoundingClientRect().top - tools.offsetHeight - 16;
+  }
+
+  const mode = tools.querySelector<HTMLSelectElement>("#preview-mode")!;
+  bindStudySwatches(root, mode);
+  bindClusterPreviews(root, mode);
+  tools.querySelector("#reset-sets")!.addEventListener("click", () => {
+    search.value = "";
+    intensity.value = "all";
+    size.value = "all";
+    umap.checked = false;
+    filters.forEach(select => { select.value = "all"; });
+    showBatch();
+    refreshResults();
+  });
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("batch");
+  const minimum = params.get("min") + "+";
+  if (Array.from(size.options).some(option => option.value === minimum)) size.value = minimum;
+  umap.checked = params.get("umap") === "1";
+  if (requested && Array.from(batch.options).some(option => option.value === requested)) batch.value = requested;
+  batch.addEventListener("change", showBatch);
+  for (const input of [umap, size]) {
+    input.addEventListener("change", () => {
+      showBatch();
+      refreshResults();
+    });
+  }
+  filters.forEach(select => select.addEventListener("change", refreshResults));
+  search.addEventListener("input", refreshResults);
+  intensity.addEventListener("change", refreshResults);
+  const updateHex = () => root.toggleAttribute("data-hex", hex.checked);
+  hex.addEventListener("change", updateHex);
+  updateHex();
+  showBatch();
+  filterSets();
+</script>

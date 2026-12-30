@@ -1,7 +1,7 @@
 /**
  * Pure palette formatting/color helpers with no dependency on the palette
  * catalog. Client islands that render on every palette detail page import
- * from here so they do not pull the full 800-palette dataset (and its
+ * from here so they do not pull the full palette dataset (and its
  * colorblind evaluation) into their JS bundle.
  */
 import type { Palette, PaletteCardData } from "./types";

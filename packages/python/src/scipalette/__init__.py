@@ -1,6 +1,6 @@
 """SciPalette: curated scientific color palettes for matplotlib and plotting.
 
-This package bundles the SciPalette catalog (800 palettes) and exposes a small
+This package bundles the SciPalette catalog (940 palettes) and exposes a small
 API for looking up palettes, extracting their colors, resampling them to an
 arbitrary number of stops, and converting them into matplotlib colormaps.
 

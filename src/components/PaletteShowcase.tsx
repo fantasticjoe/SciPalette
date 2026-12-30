@@ -3,28 +3,14 @@ import { getFeaturedPaletteGroups } from "../lib/homepage";
 import { FeaturedPaletteSections } from "./FeaturedPaletteSections";
 
 export default function PaletteShowcase() {
-  const featuredGroups = getFeaturedPaletteGroups(palettes);
-
   return (
     <>
-      <FeaturedPaletteSections className="sp-reveal sp-reveal-delay-1" groups={featuredGroups} />
-
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="border-y border-[#dadcd6] py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f6d5f]">Complete library</p>
-              <h2 className="font-display mt-1 text-4xl font-bold tracking-[-0.02em] text-[#212c33]">
-                Browse every palette on a dedicated page.
-              </h2>
-            </div>
-            <a href="/palettes/" className="sp-button-primary w-fit px-5 py-3 text-sm">
-              Open palette library
-            </a>
-          </div>
-        </div>
-      </section>
-
+      <FeaturedPaletteSections groups={getFeaturedPaletteGroups(palettes)} />
+      <div className="text-center">
+        <a href="/palettes/" className="sp-button-secondary px-5 py-3 text-sm">
+          Browse all {palettes.length} palettes
+        </a>
+      </div>
     </>
   );
 }

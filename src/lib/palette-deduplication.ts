@@ -51,8 +51,10 @@ export function createPaletteFingerprint(colors: string[], options: PaletteFinge
 }
 
 export function getPaletteColorDistance(first: string[], second: string[]): number {
-  const firstLabs = first.map(hexToOklab);
-  const secondLabs = second.map(hexToOklab);
+  return paletteDistance(first.map(hexToOklab), second.map(hexToOklab));
+}
+
+export function paletteDistance(firstLabs: OklabColor[], secondLabs: OklabColor[]): number {
 
   if (firstLabs.length === 0 || secondLabs.length === 0) {
     return Number.POSITIVE_INFINITY;
@@ -73,19 +75,24 @@ export function findPaletteDuplicates(
   const exactDuplicateIds = new Set<string>();
   const coveredNearDuplicateIds = new Set<string>();
 
+  // Normalize each palette once before the pairwise comparisons.
+  const prepared = paletteList.map(({ colors }) => ({
+    ordered: createPaletteFingerprint(colors),
+    unordered: createPaletteFingerprint(colors, { ignoreOrder: true }),
+    labs: colors.map(hexToOklab),
+  }));
+
   for (let firstIndex = 0; firstIndex < paletteList.length; firstIndex += 1) {
+    const first = paletteList[firstIndex];
+    if (exactDuplicateIds.has(first.id)) continue;
+    const left = prepared[firstIndex];
+
     for (let secondIndex = firstIndex + 1; secondIndex < paletteList.length; secondIndex += 1) {
-      const first = paletteList[firstIndex];
       const second = paletteList[secondIndex];
+      const right = prepared[secondIndex];
 
-      if (exactDuplicateIds.has(first.id)) {
-        continue;
-      }
-
-      const exactFingerprint = createPaletteFingerprint(first.colors);
-      const secondExactFingerprint = createPaletteFingerprint(second.colors);
-
-      if (exactFingerprint === secondExactFingerprint) {
+      if (left.ordered === right.ordered) {
+        const exactFingerprint = left.ordered;
         const canonical = exactCanonicalByFingerprint.get(exactFingerprint) ?? first;
         exactCanonicalByFingerprint.set(exactFingerprint, canonical);
         if (canonical.id !== second.id) {
@@ -96,15 +103,12 @@ export function findPaletteDuplicates(
         continue;
       }
 
-      if (exactDuplicateIds.has(first.id) || exactDuplicateIds.has(second.id)) {
+      if (exactDuplicateIds.has(second.id)) {
         continue;
       }
 
-      const unorderedFingerprint = createPaletteFingerprint(first.colors, { ignoreOrder: true });
-      const secondUnorderedFingerprint = createPaletteFingerprint(second.colors, { ignoreOrder: true });
-
-      if (unorderedFingerprint === secondUnorderedFingerprint) {
-        orderInsensitive.push(createDuplicatePair(first, second, 0, unorderedFingerprint));
+      if (left.unordered === right.unordered) {
+        orderInsensitive.push(createDuplicatePair(first, second, 0, left.unordered));
         coveredNearDuplicateIds.add(second.id);
         continue;
       }
@@ -113,7 +117,7 @@ export function findPaletteDuplicates(
         continue;
       }
 
-      const distance = getPaletteColorDistance(first.colors, second.colors);
+      const distance = paletteDistance(left.labs, right.labs);
       if (distance <= nearDuplicateDistance) {
         near.push(createDuplicatePair(first, second, distance));
         coveredNearDuplicateIds.add(second.id);
@@ -129,11 +133,15 @@ function hexToOklab(color: string): OklabColor {
 }
 
 function averageNearestDistance(source: OklabColor[], target: OklabColor[]): number {
-  const total = source.reduce((sum, color) => {
-    const nearest = Math.min(...target.map((candidate) => oklabDistance(color, candidate)));
-    return sum + nearest;
-  }, 0);
-
+  let total = 0;
+  for (const color of source) {
+    let nearest = Infinity;
+    for (const candidate of target) {
+      nearest = Math.min(nearest, oklabDistance(color, candidate));
+      if (nearest === 0) break;
+    }
+    total += nearest;
+  }
   return total / source.length;
 }
 

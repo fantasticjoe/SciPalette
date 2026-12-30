@@ -1,52 +1,99 @@
 ---
-import { Database, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Shuffle } from "lucide-react";
 import { palettes } from "../lib/palettes";
-import { getFeaturedPaletteGroups, getPaletteCategoryCount } from "../lib/homepage";
-import SpecimenSheet from "./SpecimenSheet";
+import { getPaletteCategoryCount } from "../lib/homepage";
 
-const categoryCount = getPaletteCategoryCount(palettes);
-const accessibleCount = getFeaturedPaletteGroups(palettes).colorblindSafePalettes.length;
-// Full-looking, varied specimens for the randomized showcase.
-const specimenPool = palettes.filter(
-  (palette) => palette.category === "categorical" && palette.colors.length >= 8
-);
+const specimens = palettes
+  .filter(palette => palette.category === "categorical" && palette.colors.length >= 8)
+  .map(({ id, name, colors }) => ({ id, name, colors: colors.slice(0, 12), count: colors.length }));
+const first = specimens[0];
+const accessibleCount = palettes.filter(palette => palette.colorblindSafe).length;
 ---
 
-<section class="sp-lift sp-reveal relative overflow-hidden border-b border-[#dadcd6] bg-[#f8f5ec]">
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-16 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:pb-24 lg:pt-24">
-    <div class="flex flex-col justify-center">
-      <div class="sp-chip mb-7 w-fit px-3 py-1 text-sm">
-        <Palette className="h-4 w-4" />
-        Publication-ready palettes for research figures
-      </div>
-      <h1 class="font-display max-w-4xl text-5xl font-bold leading-[0.96] tracking-[-0.035em] text-[#212c33] sm:text-6xl lg:text-7xl">
-        Scientific color, composed for publication.
+<section class="border-b border-line">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-8 lg:py-20">
+    <div>
+      <h1 class="max-w-xl text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.04em] sm:text-5xl xl:text-6xl">
+        Color palettes for scientific figures
       </h1>
-      <p class="mt-7 max-w-2xl text-xl leading-8 text-[rgb(33_44_51_/_0.72)]">
-        A quiet library of curated palettes for papers, single-cell atlases, clinical comparisons, heatmaps, and accessible scientific visualization.
+      <p class="mt-5 max-w-xl text-lg leading-7 text-secondary">
+        Choose colors for a single-cell map, a survival curve or a heatmap. Preview your plot and copy the colors or plotting code.
       </p>
-      <p class="mt-3 max-w-2xl text-base leading-7 text-[rgb(33_44_51_/_0.62)]">
-        为论文图、单细胞图、医学统计图和科研可视化整理的高质量配色方案库
+      <p lang="zh-CN" class="mt-2 max-w-xl text-sm leading-6 text-muted">
+        按科研场景和期刊风格选色，预览图表并导出 Python 或 R 代码。
       </p>
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a
-          href="/palettes/"
-          class="sp-button-primary px-6 py-3 text-sm shadow-[0_14px_32px_rgb(33_44_51_/_0.12)]"
-        >
-          <Database className="h-5 w-5" />
-          Explore Palettes
+      <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        <a href="/palettes/" class="sp-button-primary px-5 py-3">
+          Explore Palettes <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
+        <a href="/research/" class="font-semibold text-accent-strong hover:underline">Browse by research use</a>
+        <a href="/analysis/" class="font-semibold text-accent-strong hover:underline">Palette analysis</a>
       </div>
     </div>
 
-    <div class="relative">
-      <SpecimenSheet
-        client:load
-        palettes={specimenPool}
-        paletteCount={palettes.length}
-        categoryCount={categoryCount}
-        accessibleCount={accessibleCount}
-      />
-    </div>
+    {first && (
+      <div id="specimen" class="min-w-0" data-specimens={JSON.stringify(specimens)}>
+        <div class="mb-4 flex items-center justify-between gap-3">
+          <div class="min-w-0" aria-live="polite" aria-atomic="true">
+            <a href={`/palettes/${first.id}/`} class="flex items-center gap-2 text-xl font-semibold tracking-tight hover:text-accent-strong hover:underline">
+              <span class="truncate" data-name>{first.name}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+            </a>
+            <p class="mt-1 text-sm text-muted" data-count>{first.count}-color categorical palette</p>
+          </div>
+          <button type="button" hidden class="sp-button-secondary shrink-0 px-3 py-2 text-sm" data-shuffle>
+            <Shuffle className="h-4 w-4" aria-hidden="true" /> Shuffle
+          </button>
+        </div>
+        <button type="button" disabled aria-label="Show another palette" class="flex h-40 w-full overflow-hidden rounded-lg disabled:cursor-default sm:h-52 lg:h-60" data-swatches>
+          {first.colors.map(color => <span class="flex-1" style={{ backgroundColor: color }} title={color}></span>)}
+        </button>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm tabular-nums text-muted">
+          <span><strong class="font-semibold text-ink">{palettes.length}</strong> palettes</span>
+          <span><strong class="font-semibold text-ink">{getPaletteCategoryCount(palettes)}</strong> families</span>
+          <a class="text-accent hover:underline" href="/palettes/?accessibility=colorblind-safe">
+            <strong class="font-semibold text-ink">{accessibleCount}</strong> colorblind-safe
+          </a>
+        </div>
+      </div>
+    )}
   </div>
 </section>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>("#specimen");
+  if (sheet) {
+    const specimens: { id: string; name: string; colors: string[]; count: number }[] =
+      JSON.parse(sheet.dataset.specimens!);
+    const swatches = sheet.querySelector<HTMLButtonElement>("[data-swatches]")!;
+    const button = sheet.querySelector<HTMLButtonElement>("[data-shuffle]")!;
+    const link = sheet.querySelector("a")!;
+    let index = 0;
+
+    function shuffle() {
+      // A non-zero offset avoids a retry loop and never repeats the current palette.
+      index = (index + 1 + Math.floor(Math.random() * (specimens.length - 1))) % specimens.length;
+      const { id, name, count, colors } = specimens[index];
+      link.href = `/palettes/${id}/`;
+      link.querySelector("[data-name]")!.textContent = name;
+      sheet!.querySelector("[data-count]")!.textContent = count > colors.length
+        ? `First ${colors.length} of ${count} colors`
+        : `${count}-color categorical palette`;
+      swatches.replaceChildren(...colors.map(color => {
+        const swatch = document.createElement("span");
+        swatch.style.backgroundColor = color;
+        swatch.className = "flex-1";
+        swatch.title = color;
+        return swatch;
+      }));
+    }
+
+    if (specimens.length > 1) {
+      button.hidden = false;
+      button.addEventListener("click", shuffle);
+      swatches.disabled = false;
+      swatches.addEventListener("click", shuffle);
+      shuffle();
+    }
+  }
+</script>

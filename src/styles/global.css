@@ -1,148 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
-:root {
-  color-scheme: light;
-  --sp-ink: #212c33;
-  --sp-muted: rgb(33 44 51 / 0.72);
-  --sp-soft: rgb(33 44 51 / 0.56);
-  --sp-paper: #f8f5ec;
-  --sp-panel: rgb(248 245 236 / 0.8);
-  --sp-strong: rgb(251 249 242 / 0.92);
-  --sp-wash: rgb(122 158 141 / 0.16);
-  --sp-line: #dadcd6;
-  --sp-line-strong: rgb(79 109 95 / 0.26);
-  --sp-green: #4f6d5f;
-  --sp-green-deep: #2f453d;
-  --sp-shadow: 0 24px 70px rgb(33 44 51 / 0.08);
-  --sp-shadow-soft: 0 16px 42px rgb(33 44 51 / 0.05);
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", "Noto Serif SC", serif;
-  --font-ui: "Source Sans 3", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+/* Keep text and surfaces achromatic so adjacent swatches can be compared. */
+@theme {
+  --color-ink: #171717;
+  --color-secondary: #424242;
+  --color-muted: #616161;
+  --color-line: #dedede;
+  --color-edge: #b5b5b5;
+  --color-surface: #f7f7f7;
+  --color-wash: #ededed;
+  --color-accent: #4f6d5f;
+  --color-accent-strong: #2f5344;
+  --color-tint: #e9f3ee;
+  --color-gold: #805509;
+  --color-danger: #953b30;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  margin: 0;
-  background: var(--sp-paper);
-  color: var(--sp-ink);
-  font-family: var(--font-ui);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code,
-pre {
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
-}
-
-.font-display {
-  font-family: var(--font-display);
-}
-
-::selection {
-  background: rgb(122 158 141 / 0.28);
-}
-
-button,
-a,
-input,
-select {
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sp-reveal {
-    animation: sp-reveal 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-color: var(--color-edge) white;
   }
 
-  .sp-reveal-delay-1 {
-    animation-delay: 80ms;
+  body {
+    background: white;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
   }
 
-  .sp-reveal-delay-2 {
-    animation-delay: 140ms;
+  h1, h2, h3 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.025em;
   }
 
-  .sp-reveal-delay-3 {
-    animation-delay: 200ms;
-  }
+  p { text-wrap: pretty; }
+  a { text-underline-offset: 0.2em; }
+  button:enabled, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, select { min-width: 0; }
+  ::selection { background: var(--color-ink); color: white; }
 
-  .sp-lift {
-    transition:
-      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-  }
-
-  .sp-lift:hover {
-    transform: translateY(-2px);
-  }
-
-  .sp-fade-border {
-    transition: border-color 180ms ease, background-color 180ms ease;
-  }
-
-  @keyframes sp-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-      filter: blur(2px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto;
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .sp-page-shell {
-    background:
-      radial-gradient(circle at top left, rgb(122 158 141 / 0.08), transparent 28%),
-      radial-gradient(circle at top right, rgb(79 109 95 / 0.05), transparent 22%),
-      var(--sp-paper);
-  }
-
-  .sp-page-shell main > * {
-    position: relative;
-  }
-
-  .sp-panel {
-    border: 1px solid var(--sp-line);
-    background: var(--sp-strong);
-    box-shadow: var(--sp-shadow-soft);
-  }
-
+  .sp-panel,
   .sp-panel-muted {
-    border: 1px solid var(--sp-line);
-    background: rgb(251 249 242 / 0.74);
+    border: 1px solid var(--color-line);
+    background: white;
+    border-radius: 0.625rem;
   }
+
+  .sp-panel-muted { background: var(--color-surface); }
 
   .sp-button-primary,
   .sp-button-secondary,
@@ -151,71 +66,62 @@ html {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.5rem;
-    font-weight: 700;
-    transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease,
-      box-shadow 180ms ease;
+    border-radius: 0.45rem;
+    font-weight: 600;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
   }
 
   .sp-button-primary {
-    background: var(--sp-ink);
-    color: var(--sp-paper);
+    background: var(--color-accent-strong);
+    color: white;
   }
 
-  .sp-button-primary:hover {
-    background: var(--sp-green-deep);
-  }
+  .sp-button-primary:hover { background: #203d32; }
 
-  .sp-button-secondary {
-    border: 1px solid var(--sp-line);
-    background: rgb(251 249 242 / 0.86);
-    color: var(--sp-ink);
-  }
-
-  .sp-button-secondary:hover {
-    border-color: rgb(79 109 95 / 0.32);
-    background: rgb(122 158 141 / 0.12);
+  .sp-button-secondary,
+  .sp-button-subtle {
+    border: 1px solid var(--color-line);
+    background: white;
+    color: var(--color-ink);
   }
 
   .sp-button-subtle {
-    border: 1px solid var(--sp-line);
     background: transparent;
-    color: var(--sp-green);
+    color: var(--color-accent-strong);
   }
 
+  .sp-button-secondary:hover,
   .sp-button-subtle:hover {
-    background: rgb(122 158 141 / 0.1);
+    background: var(--color-tint);
+    border-color: var(--color-accent);
   }
 
   .sp-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    border: 1px solid rgb(79 109 95 / 0.24);
-    border-radius: 999px;
-    background: rgb(122 158 141 / 0.14);
-    color: var(--sp-green);
-    font-weight: 700;
+    border-radius: 0.25rem;
+    background: var(--color-tint);
+    color: var(--color-accent-strong);
+    font-weight: 600;
   }
 
   .sp-control {
     width: 100%;
-    border: 1px solid var(--sp-line);
+    border: 1px solid var(--color-edge);
     border-radius: 0.375rem;
-    background: rgb(251 249 242 / 0.92);
-    color: var(--sp-ink);
-    outline: none;
-    transition:
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      background-color 180ms ease;
+    background: white;
+    color: var(--color-ink);
   }
 
-  .sp-control:focus {
-    border-color: rgb(79 109 95 / 0.45);
-    box-shadow: 0 0 0 2px rgb(79 109 95 / 0.14);
+  .sp-control:focus-within { border-color: var(--color-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
 }
